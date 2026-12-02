@@ -1,0 +1,114 @@
+# Vidframe Prompt Specification (Seedance 2.5 / AI Cinema Markdown)
+
+Authoritative structural and formatting standard for multi-segment AI video production documents.
+
+## 1. Document-Level Hierarchy
+
+Follow this top-to-bottom layout:
+
+1. `# <Project Title>（<Total Duration> <Style Tag>）`
+2. `> **规格总览**：...` (aspect ratio, final edit length, shot count, target model, canvas budget, asset summary)
+3. `## 全片 XX 秒成片排布总表` (Markdown table: `顺序 | 成片时段 | 成片取值 | 镜头内容 | 素材来源或补镜方式 | 核心衔接与画面要点`)
+4. `## 新增补镜与成片落位对照表` (when producing bridge/insert canvases: canvas timestamp vs edit extract window)
+5. `### 通用基准资产` (character turnaround sheets, local verified clean clips, and where each sheet IS and IS NOT allowed)
+6. One `#` H1 section per generation canvas (`# 第一段｜...（画布设 **6 秒** · 成片取 `X.Xs` · N 镜头）`)
+7. Optional `## 附录：剪辑转场逻辑与干净节点速查`
+
+**Separator rule:** Place horizontal rules (`---`) **only** between `#` H1 sections and directly before `## 附录`. Do not scatter `---` between `##` H2 sub-sections inside the same canvas.
+
+## 2. Still-Frame Section Format
+
+```markdown
+## 镜头 1 首帧｜<简明镜头标题>（9:16 · 新生成 / 直接复用）
+
+**推荐连接的节点**
+- 第 1 槽：<参考图名称及锁定要素>
+- <辅助参考图及用途>
+- **禁连项**：<必须排除的参考图、人物三件套、旧穿模/带字幕素材、机位污染源>
+
+**首帧静态prompt**
+```text
+<Single rich photorealistic cinema-still paragraph: camera/lens/grain, exact vertical/horizontal framing with x/y percentage regions, subject pose/proportions/materials, grounded contact shadows, lighting direction, zero text/subtitles/watermarks.>
+```
+```
+
+**Strict formatting rules:**
+- Zero blank lines between `**推荐连接的节点**` and the first `-` bullet.
+- Zero blank lines between `**首帧静态prompt**` and ```` ```text ````.
+- Every still section must include a `- **禁连项**：` line.
+
+## 3. Video Generation Section Format
+
+```markdown
+## 第X段视频生成（画布设 **6 秒** · 2 镜头）
+
+**推荐连接的节点**
+- 第 1 槽（Shot 1 首帧锁死）：<图 1>
+- 第 2 槽（Shot 2 参考图）：<图 2>
+- **禁连项**：<严禁连入的无关角色图、旧音轨/硬字幕视频、串风格参考图>
+
+**视频prompt**
+```text
+GLOBAL STYLE
+One 6.00-second photorealistic vertical 9:16 live-action cinema reel, 24 fps, shot on ARRI Alexa Mini LF... zero subtitles or watermarks.
+
+SCENE
+<Concise narrative beat overview and hard-cut transition logic.>
+
+CHARACTERS
+<Role name (Shot N): exact match to Image N, physical height/build, wardrobe/material texture, action boundary.>
+
+LOCATION
+<Shot 1 / Shot 2 concrete physical environment, spatial regions (`x`/`y` %), props, backdrop depth.>
+
+LOCKS
+- EXACT IMAGE-TO-SHOT ASSIGNMENT LOCK: Assign Image 1 strictly to Shot 1 (0.0–X.Xs) and Image 2 strictly to Shot 2 (X.X–6.0s) with one clean hard cut at X.XXs.
+- <PHYSICAL SOLIDITY / FOCUS / LIP-SYNC / ZERO-GRAPHIC LOCK>: <Positive target + hard boundary.>
+
+FIRST FRAME AND BLOCKING
+Opens identically on Image 1 (<brief description of exact frame-0 state>).
+
+Shot 1 (0.0–X.Xs): <Timestamped action progression (`0.00s to 0.40s`, `0.40s to ...`) including primary action, secondary/crowd reaction, prop/environment feedback, and ending buffer before hard cut.>
+Shot 2 (X.X–6.0s): <Timestamped action progression ending with clean hold/buffer cleanly through 6.00s.>
+
+OPTICS / CAMERA
+<Lens focal length, T-stop, mounting height, pitch, movement choreography, speed-ramp, focus tracking.>
+
+LIGHTING
+<Key/backlight color temperatures, practical sources, specular vs matte behavior, shadow falloff.>
+
+AUDIO
+<Timestamped dry physical foley, environmental sound, and exact vocal onset/end timestamps if dialogue exists.> Strictly dry natural ambient foley only.
+```
+```
+
+**Strict formatting rules:**
+- Zero blank lines between `**视频prompt**` and ```` ```text ````.
+- All **9 uppercase section headers** must appear in exact order:
+  1. `GLOBAL STYLE`
+  2. `SCENE`
+  3. `CHARACTERS`
+  4. `LOCATION`
+  5. `LOCKS`
+  6. `FIRST FRAME AND BLOCKING`
+  7. `OPTICS / CAMERA`
+  8. `LIGHTING`
+  9. `AUDIO`
+- `LOCKS` uses `- ALL-CAPS LOCK:` bullets.
+- `FIRST FRAME AND BLOCKING` opens with `Opens identically on ...` (or `Locked directly on ...`), followed by a blank line and `Shot 1 (0.0–X.Xs):`.
+- `AUDIO` ends verbatim with `Strictly dry natural ambient foley only.`
+- Canvas duration in the `##` heading (`画布设 **N 秒**`) must match `One N.00-second` and the final `Shot` end timestamp (`N.0s`).
+
+## 4. Reference Slot & Media Isolation Rules
+
+Prevent style, character, angle, and audio cross-contamination:
+
+1. **Character sheet isolation**: Never attach main-character turnaround sheets to any canvas where that character does not appear.
+2. **Angle/perspective isolation**: When generating an extreme angle (e.g., `45°` helicopter aerial or `18mm` upward worm's-eye POV), never connect eye-level or street-level reference photos—describe shared prop textures in text and keep reference images for human visual QA only.
+3. **Media-style canvas separation**: Separate incompatible visual aesthetics (e.g., CRT surveillance, ENG broadcast helicopter, chest-mounted bodycam, theatrical live action) into isolated canvases (typically 5s–6s each) instead of cramming 4 incompatible styles into one 12s generation.
+4. **Audio/subtitle isolation**: When re-recording lip-sync or clean plates, never connect previously exported videos that contain burned-in subtitles or mistimed voice tracks.
+5. **Post-production graphic callouts**: Place NLE graphic overlays directly below the video prompt block as a blockquote:
+   ```markdown
+   > **【后期叠加：<贴片名称> · `X.XX 秒`】**
+   > 在成片 `00:XX.XX–00:XX.XX` 由剪辑软件无损叠加 `<具体文字/角标>`，100% 规避模型生出乱码文字。
+   ```
