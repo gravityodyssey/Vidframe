@@ -1,5 +1,7 @@
 # Vidframe
 
+[English](#vidframe) | [中文说明](#中文说明)
+
 **AI Cinema Video, Cover Creative Director & Seedance 2.5 Prompt Skill** — an Agent Skill for authoring, linting, and debugging commercial short-form AI video storyboards, high-CTR multi-platform covers (`16:9` / `4:3` / `3:4`), still-frame prompts, and image-to-video (I2V) prompts.
 
 ## Features
@@ -55,5 +57,67 @@ python scripts/lint_prompt_doc.py path/to/storyboard.md
 python scripts/lint_prompt_doc.py path/to/apparel-prompts.md --mode apparel
 
 # Inspect a generated video clip (overview + 10fps lip close-up + audio timeline)
+python scripts/inspect_video.py path/to/clip.mp4 --out ./inspect_out --preset lips
+```
+
+---
+
+## 中文说明
+
+**AI 影视短片导演、高点击率封面创意指导与 Seedance 2.5 提示词 Skill** —— 用于编写、自动质检与诊断商业短片 AI 分镜、多平台高点击率封面（`16:9` / `4:3` / `3:4`）、9:16 服装白瓷人模展示提示词包，以及静帧与图生视频（I2V）提示词。
+
+### 核心功能
+
+- **结构化提示词规范（`references/prompt-spec.md`）**：面向 Seedance 2.5 与商业 AI 短片的权威 Markdown 编排标准——强制规范参考图槽位分配、`- **禁连项**：` 防串污染隔离规则、提示词标题下零空行约束，以及 `GLOBAL STYLE` 至 `AUDIO` 共 9 段大写视频提示词区块。
+- **高点击率封面创意指导（`references/thumbnail-director.md`）**：融合头部创作者视觉冲突策略、ARRI 实拍质感与 `160x90 px` 缩略图可读性门禁，支持 `16:9` / `4:3` / `3:4` 原生三层构图重排、反促销牛皮癣配色规范与 `0–4` 词极简文案提炼。
+- **静帧与视频物理纪律（`references/still-vs-video-rules.md`）**：在保留 `16mm 鱼眼`、`18mm 低机位广角` 等风格化镜头的同时避免路人肢体畸变，锁定玻璃等 3D 透明障碍物的遮挡前后关系、禁止凭空捏造道具，并设计两阶段动态运镜。
+- **口型同步与时序护栏（`references/lipsync-and-timing.md`）**：基于中文口语发音音节测算语速预算，合理匹配 `5s` / `6s` / `8s` 画布时长，通过 `ZERO EARLY-SPEECH` 三重锁防止人未张嘴声先出，并分离干净 AI 底片与剪辑软件后期贴片文字。
+- **9:16 服装白瓷人模展示工作流（`references/apparel-mannequin-showcase.md`）**：面向森马（Semir）及商业服装的极简节点画布工作流（`5 张 9:16 静帧首帧图 → 5 条 >=4s 动作优先独立 I2V + 1 条 15s 五镜直出 Seedance 2.5`，零 BGM），严格隔离**女装**（可旋转圆弧米色洞石展台 + 女 BJD 白瓷人模）与**男装**（固定静止的深灰板岩配拉丝不锈钢矩形地台 + 单色雕塑感男白瓷人模），确保中近景以主推外套工艺为核心、拒绝固定五镜模板、防范发丝穿模 / 下摆穿帮 / 衍生零售衣架杆，并严格锁定原生 `9:16` 满画幅像素。
+- **自动化验证与诊断脚本（`scripts/`）**：
+  - `scripts/inspect_video.py`：基于 FFmpeg/FFprobe 的视频诊断工具，可输出 `5fps` 全景拼图、`10fps` 唇部 / 面部 / 自定义区域（ROI）特写拼图、提取后的 `audio.mp3`，以及 `0.001s` 精度发声区间与 `0.1s` RMS 分贝时间线。
+  - `scripts/lint_prompt_doc.py`：Markdown 提示词自动质检脚本，默认自动识别模式，支持校验影视分镜（`--mode cinema`）、封面提示词及 9:16 服装白瓷人模提示词（`--mode apparel`）。
+
+### 目录结构
+
+```text
+vidframe/
+├── SKILL.md
+├── README.md
+├── .gitignore
+├── references/
+│   ├── prompt-spec.md
+│   ├── thumbnail-director.md
+│   ├── apparel-mannequin-showcase.md
+│   ├── still-vs-video-rules.md
+│   └── lipsync-and-timing.md
+└── scripts/
+    ├── inspect_video.py
+    └── lint_prompt_doc.py
+```
+
+### 安装方式
+
+#### Antigravity（全局 Skill）
+
+```powershell
+git clone https://github.com/gravityodyssey/Vidframe.git "$HOME\.gemini\config\skills\vidframe"
+```
+
+#### 工作区 / 跨运行时 Skill（`.agents/skills/`）
+
+```bash
+git clone https://github.com/gravityodyssey/Vidframe.git .agents/skills/vidframe
+```
+
+### 脚本用法
+
+运行环境：Python 3.10+（使用视频诊断脚本时需在 `PATH` 中安装 `ffmpeg` 和 `ffprobe`）。
+
+```bash
+# 检查影视分镜或服装白瓷人模提示词文档（默认自动识别模式）
+python scripts/lint_prompt_doc.py path/to/storyboard.md
+python scripts/lint_prompt_doc.py path/to/apparel-prompts.md --mode apparel
+
+# 诊断已生成的视频片段（全景拼图 + 10fps 唇部特写 + 音频时间线）
 python scripts/inspect_video.py path/to/clip.mp4 --out ./inspect_out --preset lips
 ```
