@@ -2,12 +2,14 @@
 name: vidframe
 description: >-
   Use when creating, revising, or debugging AI video storyboards, still-frame prompts,
-  cover/thumbnail creative concepts & prompts (16:9, 4:3, 3:4), or image-to-video (I2V)
-  prompts for Seedance 2.5 and commercial short-form films, or when diagnosing generated
-  clips/covers with NPC distortion, hand/glass clipping, weak motion impact, lip-sync
-  desync (early audio), spam-flyer clutter, low CTR readability, reference slot pollution,
-  or AI text garbling. Also trigger on "Vidframe", "首帧静态prompt", "封面静态prompt",
-  "视频prompt", or "补镜".
+  cover/thumbnail creative concepts & prompts (16:9, 4:3, 3:4), image-to-video (I2V)
+  prompts for Seedance 2.5 and commercial short-form films, or 9:16 Semir (森马) / brand
+  apparel porcelain-mannequin showcase videos (5 stills + 5 I2V + 15s merged Seedance 2.5),
+  or when diagnosing generated clips/covers with NPC distortion, hand/glass clipping,
+  weak motion impact, lip-sync desync, spam-flyer clutter, reference slot pollution,
+  9:16 black-bar stretch, hair-through-hood clipping, retail pole stands, or AI text
+  garbling. Also trigger on "Vidframe", "森马", "白瓷人模", "服装展示视频", "平铺图",
+  "首帧静态prompt", "封面静态prompt", "视频prompt", or "补镜".
 ---
 
 # Vidframe — AI Cinema Video, Thumbnail & Prompt Director
@@ -18,10 +20,11 @@ Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-
 
 ## Workflow
 
-### Branch Check — Video Storyboard vs. Cover / Thumbnail
+### Branch Check — Cinema Storyboard vs. Cover / Thumbnail vs. Apparel Mannequin Showcase
 
 - **Creating or redesigning video covers / thumbnails** (`16:9` YouTube/Bilibili, `4:3` / `3:4` Douyin, Xiaohongshu): Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first. Complete the 6-point Creative Strategy Brief (`STOP THE SCROLL -> COMMUNICATE THE IDEA -> CREATE CURIOSITY`), lock one visual conflict + character-object interaction, apply extreme visual contrast and native ratio re-blocking, pass the `160 × 90 px` mobile readability gate, keep copy at `0–4` distilled words in natural negative space (zero casino-flyer stacks/arrows/open-mouth slop), then run Phase 3 linting before delivery.
-- **Creating, revising, or debugging storyboards & I2V videos**: Follow Phases 1–4 below.
+- **Creating or revising Semir (`森马`) / brand apparel 9:16 porcelain-mannequin showcase prompts** (minimal node canvas: `5 × 9:16 stills -> 5 × >=4s single-paragraph I2V + 1 × 15s 5-shot Seedance 2.5`, zero BGM/audio, zero 9-block cinema tags): Read **[references/apparel-mannequin-showcase.md](references/apparel-mannequin-showcase.md)** first. Select the exact track (`womenswear` circular travertine turntable + female BJD vs. `menswear` **static** rectangular slate-and-steel plinth + monochrome sculpted white male mannequin), enforce hero-outerwear dominance in all close-ups/medium shots, design non-templated 5-shot choreography with bold `>= 4s` motion and strict `9:16` full-bleed locks, and lint saved prompt docs with `python scripts/lint_prompt_doc.py "<doc.md>" --mode apparel`.
+- **Creating, revising, or debugging cinema storyboards & I2V videos**: Follow Phases 1–4 below.
 
 ### Phase 1 — Lock Project Non-Negotiables (Before Writing Any Shot)
 
@@ -80,3 +83,5 @@ When a user reports defects in a generated clip (lip-sync lag, clipping, flat ca
 | Reference slot cross-contamination | List explicit slot order and `- **禁连项**：` per segment; isolate character sheets, flat angles, old-audio videos, and mismatched visual media styles. |
 | Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
 | Cover reads like casino flyer or clickbait | Use ONE 3-layer real-world visual conflict + character-object grip passing the `160x90 px` test, deadpan truth over open-mouth shock, and `0–4` distilled matte words in natural negative space (never brushed-gold price lists or black sidebars). |
+| Apparel mannequin clips hair, spawns pole stand, or stretches 9:16 | Sweep long hair forward clear of resting hood; omit `floor/podium/plinth/ceiling/stand/pole/bust` in medium/close-ups; crop portraits to collarbone (`100mm`) with forward push (never pull-back); omit `38mm` from I2V prompts and verify still pixels are native `9:16` (not GPT `1052×1455`). |
+| Apparel video looks static, templated, or rotates a fixed menswear plinth | Enforce `>= 4s` per single I2V clip (`15s` merged), bold motion (`50°–70°` spin / `25°–40°` arc / full-span dolly), bespoke non-templated 5-shot design, ~85% hero-outerwear focus in close-ups/mediums, and **zero plinth rotation** on menswear rectangular slate plinths (100% camera-driven). |

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 Vidframe Prompt Document Linter (lint_prompt_doc.py)
-Validates Seedance 2.5 / AI Cinema Markdown prompt documents for:
-  1. Exact Markdown formatting (zero blank lines under prompt headers, 禁连项 present)
-  2. All 9 mandatory uppercase video prompt blocks & AUDIO tail
-  3. Canvas duration alignment between headings and video prompt timestamps
-  4. Still-frame prompt anatomy/distortion hygiene & stylized-lens safe-zone checks
-  5. Mandarin spoken dialogue lip-sync overload & early-speech lock checks
+Validates Seedance 2.5 / AI Cinema Markdown prompt documents (`--mode cinema`)
+and 9:16 apparel porcelain-mannequin prompt packs (`--mode apparel`, auto-detected):
+  1. Cinema mode: Markdown formatting, 9 mandatory uppercase video blocks, AUDIO tail,
+     canvas duration alignment, still/cover hygiene, and Mandarin lip-sync timing
+  2. Apparel mode: 9:16 aspect locks, >=4s single-I2V floor, zero BGM/audio/engine terms,
+     no 38mm in video prompts, medium/close-up floor/podium/plinth/ceiling/stand bans,
+     menswear static-plinth/monochrome isolation, rigidity locks, and motion amplitude checks
 """
 
 import argparse
@@ -533,11 +534,345 @@ def lint_video_prompt(
                     )
 
 
+APPAREL_FORBIDDEN_GLOBAL = [
+    (r"\b(?:BGM|soundtrack|background music|sound effects?|ambient foley|dry natural ambient foley)\b", "BGM/audio/foley"),
+    (r"\b(?:Unreal Engine|Octane Render|Raytracing|V-Ray|Cinema 4D|Blender Cycles)\b", "game-engine/3D buzzword"),
+    (r"^\s*(?:GLOBAL STYLE|FIRST FRAME AND BLOCKING|OPTICS / CAMERA|AUDIO)\s*$", "9-block cinema tag"),
+]
+
+APPAREL_CLOSEUP_FORBIDDEN = re.compile(
+    r"\b(?:floor|podium|plinth|ceiling|metal\s+pole|display\s+stand|pedestal|bust|waist\s+cut-off)\b",
+    re.IGNORECASE,
+)
+
+APPAREL_STILL_NEGATIVE_TRIGGERS = re.compile(
+    r"\b(?:no\s+podium|never\s+bare\s+legs|no\s+hood|no\s+skirt|no\s+floor|no\s+ceiling)\b",
+    re.IGNORECASE,
+)
+
+APPAREL_HUMAN_MOTION = re.compile(
+    r"\b(?:breathing|blinking|head\s+turn|hair\s+sway|eye\s+shift|eye\s+movement)\b",
+    re.IGNORECASE,
+)
+
+APPAREL_NEGATION_WINDOW = re.compile(
+    r"(?:zero|no|without|never|free\s+of|strictly\s+zero)\b",
+    re.IGNORECASE,
+)
+
+APPAREL_WEAK_MOTION = re.compile(
+    r"\b(?:[1-9]|1[0-2])\s*-?\s*degrees?\b|\bmicro-tilt\b|\bmicro-arc\b",
+    re.IGNORECASE,
+)
+
+APPAREL_BOOT_ORIGIN = re.compile(
+    r"(?:starting|rising|tilting\s+down|dipping)\s+(?:directly\s+)?(?:from|onto|toward)\s+(?:the\s+)?(?:boots|shoes)",
+    re.IGNORECASE,
+)
+
+
+def detect_document_mode(text: str) -> str:
+    has_cinema_headers = bool(
+        re.search(r"^\*\*(?:首帧静态prompt|封面静态prompt|视频prompt)\*\*\s*$", text, re.MULTILINE)
+    )
+    has_apparel_headers = bool(
+        re.search(r"^#{2,4}\s+(?:首帧\s*0?\d+|视频节点\s*0?\d+|.*5\s*镜合并)", text, re.MULTILINE)
+    )
+    if has_apparel_headers and not has_cinema_headers:
+        return "apparel"
+    return "cinema"
+
+
+def lint_apparel_common(body: str, start_line: int, section: str, findings: list[Finding]) -> None:
+    for pat, label in APPAREL_FORBIDDEN_GLOBAL:
+        m = re.search(pat, body, re.IGNORECASE | re.MULTILINE)
+        if m:
+            findings.append(
+                Finding(
+                    "ERROR",
+                    start_line,
+                    section,
+                    f"Forbidden apparel-workflow token ({label}): '{m.group(0).strip()}'.",
+                )
+            )
+    if "9:16" not in body:
+        findings.append(
+            Finding(
+                "ERROR",
+                start_line,
+                section,
+                "Missing explicit '9:16' aspect-ratio lock inside prompt body.",
+            )
+        )
+
+
+def lint_apparel_document(path: Path) -> tuple[list[Finding], dict]:
+    raw = path.read_text(encoding="utf-8-sig")
+    lines = raw.splitlines()
+    findings: list[Finding] = []
+    stats = {"still_prompts": 0, "video_prompts": 0, "node_blocks": 0}
+
+    is_menswear = bool(
+        re.search(r"男装|男白模|male\s+(?:display\s+)?mannequin|male\s+porcelain|menswear", raw, re.IGNORECASE)
+    )
+    is_long_coat = bool(re.search(r"below-knee|mid-calf|knee-level", raw, re.IGNORECASE))
+
+    cur_heading = "(top)"
+    i = 0
+    n = len(lines)
+    while i < n:
+        stripped = lines[i].strip()
+        if re.match(r"^#{2,4}\s+", stripped):
+            cur_heading = stripped
+            i += 1
+            continue
+
+        if stripped.startswith("```"):
+            code_start = i + 1
+            k = code_start
+            while k < n and lines[k].strip() != "```":
+                k += 1
+            if k >= n:
+                findings.append(Finding("ERROR", code_start, cur_heading, "Unclosed code fence."))
+                break
+            body = "\n".join(lines[code_start:k]).strip()
+            line_no = code_start + 1
+
+            is_still = bool(re.search(r"首帧\s*0?\d+", cur_heading)) and not bool(
+                re.search(r"视频节点|合并|直出", cur_heading)
+            )
+            is_i2v = bool(re.search(r"视频节点\s*0?\d+", cur_heading))
+            is_merged = bool(re.search(r"5\s*镜合并|多镜直出|Seedance", cur_heading, re.IGNORECASE))
+
+            if is_still:
+                stats["still_prompts"] += 1
+                if re.search(r"参考[：:]", cur_heading):
+                    stats["node_blocks"] += 1
+                lint_apparel_common(body, line_no, cur_heading, findings)
+
+                is_fullbody = bool(re.search(r"全身|全景", cur_heading))
+                is_rear = bool(re.search(r"背面|后背|后左|后右", cur_heading))
+
+                if not is_fullbody:
+                    m_forb = APPAREL_CLOSEUP_FORBIDDEN.search(body)
+                    if m_forb:
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                f"Medium/close-up still contains forbidden token '{m_forb.group(0)}' (causes pull-back or retail pole stand).",
+                            )
+                        )
+
+                m_neg = APPAREL_STILL_NEGATIVE_TRIGGERS.search(body)
+                if m_neg:
+                    findings.append(
+                        Finding(
+                            "WARN",
+                            line_no,
+                            cur_heading,
+                            f"Negative trigger phrasing '{m_neg.group(0)}' in still prompt; replace with positive physical description.",
+                        )
+                    )
+
+                if is_menswear:
+                    if re.search(r"circular[\w\s-]{0,30}turntable|travertine\s+turntable", body, re.IGNORECASE):
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                "Menswear track uses static rectangular slate-and-steel plinth, not a circular travertine turntable.",
+                            )
+                        )
+                    if re.search(
+                        r"dark-brown\s+almond\s+eyes|nude-beige\s+lips|female\s+BJD|chest-length\s+silky\s+dark-brown",
+                        body,
+                        re.IGNORECASE,
+                    ):
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                "Menswear still contains female BJD facial/hair identity terms (male mannequin is monochrome sculpted white).",
+                            )
+                        )
+
+                if is_rear and is_fullbody and is_long_coat and re.search(r"mini\s+skirt|pleated\s+skirt", body, re.IGNORECASE):
+                    findings.append(
+                        Finding(
+                            "WARN",
+                            line_no,
+                            cur_heading,
+                            "Rear full-body still of a long coat mentions a mini/pleated skirt (risks hallucinating a skirt peeking below knee hem).",
+                        )
+                    )
+
+            elif is_i2v:
+                stats["video_prompts"] += 1
+                lint_apparel_common(body, line_no, cur_heading, findings)
+
+                m_dur = re.search(r"(\d+(?:\.\d+)?)\s*(?:s\b|秒)", cur_heading, re.IGNORECASE)
+                if m_dur and float(m_dur.group(1)) < 4.0:
+                    findings.append(
+                        Finding(
+                            "ERROR",
+                            line_no,
+                            cur_heading,
+                            f"Single I2V duration ({m_dur.group(1)}s) is below the mandatory 4s minimum floor.",
+                        )
+                    )
+
+                if "\n\n" in body:
+                    findings.append(
+                        Finding(
+                            "WARN",
+                            line_no,
+                            cur_heading,
+                            "Single I2V prompt should be one continuous action-first English paragraph.",
+                        )
+                    )
+
+                if re.search(r"\b38mm\b", body, re.IGNORECASE):
+                    findings.append(
+                        Finding(
+                            "ERROR",
+                            line_no,
+                            cur_heading,
+                            "Video prompt contains '38mm' (keep 38mm in full-body stills only; omit from I2V to avoid letterbox bars/stretching).",
+                        )
+                    )
+
+                is_fullbody_v = bool(re.search(r"全身|全景", cur_heading))
+                if not is_fullbody_v:
+                    m_forb = APPAREL_CLOSEUP_FORBIDDEN.search(body)
+                    if m_forb:
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                f"Medium/close-up I2V contains forbidden token '{m_forb.group(0)}'.",
+                            )
+                        )
+
+                for m_boot in APPAREL_BOOT_ORIGIN.finditer(body):
+                    pre = body[max(0, m_boot.start() - 35) : m_boot.start()]
+                    if not APPAREL_NEGATION_WINDOW.search(pre):
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                f"Camera motion starts from or dips toward footwear: '{m_boot.group(0)}'.",
+                            )
+                        )
+
+                m_weak = APPAREL_WEAK_MOTION.search(body)
+                if m_weak:
+                    findings.append(
+                        Finding(
+                            "WARN",
+                            line_no,
+                            cur_heading,
+                            f"Small movement amplitude '{m_weak.group(0)}' may look nearly static in Seedance 2.5.",
+                        )
+                    )
+
+                for m_hm in APPAREL_HUMAN_MOTION.finditer(body):
+                    pre = body[max(0, m_hm.start() - 75) : m_hm.start()]
+                    if not APPAREL_NEGATION_WINDOW.search(pre):
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                f"Unguarded human motion term '{m_hm.group(0)}' violates 100% rigid mannequin lock.",
+                            )
+                        )
+
+                if is_menswear:
+                    if re.search(r"motorized[\w\s-]{0,30}turntable|turntable\s+rotat|circular[\w\s-]{0,30}turntable", body, re.IGNORECASE):
+                        findings.append(
+                            Finding(
+                                "ERROR",
+                                line_no,
+                                cur_heading,
+                                "Menswear video triggers turntable rotation on a static rectangular slate plinth (use camera-driven motion only).",
+                            )
+                        )
+
+            elif is_merged:
+                stats["video_prompts"] += 1
+                lint_apparel_common(body, line_no, cur_heading, findings)
+
+                if re.search(r"\b38mm\b", body, re.IGNORECASE):
+                    findings.append(
+                        Finding(
+                            "ERROR",
+                            line_no,
+                            cur_heading,
+                            "Merged Seedance prompt contains '38mm' (omit 38mm from video prompts to avoid letterbox bars/stretching).",
+                        )
+                    )
+
+                shots = re.findall(r"Shot\s+\d+\s*\((\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)s", body)
+                if len(shots) != 5:
+                    findings.append(
+                        Finding(
+                            "WARN",
+                            line_no,
+                            cur_heading,
+                            f"Expected 5 timestamped shots in merged Seedance prompt, found {len(shots)}.",
+                        )
+                    )
+                else:
+                    end_sec = max(float(en) for _, en in shots)
+                    if end_sec < 13.0 or end_sec > 15.0:
+                        findings.append(
+                            Finding(
+                                "WARN",
+                                line_no,
+                                cur_heading,
+                                f"Merged Seedance duration ends at {end_sec}s (expected 13–15s).",
+                            )
+                        )
+
+                if is_menswear and re.search(
+                    r"motorized[\w\s-]{0,30}turntable|turntable\s+rotat|circular[\w\s-]{0,30}turntable",
+                    body,
+                    re.IGNORECASE,
+                ):
+                    findings.append(
+                        Finding(
+                            "ERROR",
+                            line_no,
+                            cur_heading,
+                            "Menswear merged prompt references turntable rotation on a static rectangular slate plinth.",
+                        )
+                    )
+
+            i = k + 1
+            continue
+
+        i += 1
+
+    return findings, stats
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="Lint Seedance 2.5 / Vidframe Markdown prompt documents for formatting, hygiene, and lip-sync timing."
+        description="Lint Seedance 2.5 / Vidframe Markdown prompt documents for cinema, cover, and apparel mannequin workflows."
     )
     parser.add_argument("file", help="Path to Markdown prompt document")
+    parser.add_argument(
+        "--mode",
+        choices=("auto", "cinema", "apparel"),
+        default="auto",
+        help="Validation mode (default: auto-detect from headings)",
+    )
     parser.add_argument(
         "--strict",
         action="store_true",
@@ -550,11 +885,16 @@ def main():
         print(f"[ERROR] File not found: {doc_path}", file=sys.stderr)
         sys.exit(2)
 
-    findings, stats = lint_document(doc_path)
+    raw_text = doc_path.read_text(encoding="utf-8-sig")
+    mode = detect_document_mode(raw_text) if args.mode == "auto" else args.mode
+    if mode == "apparel":
+        findings, stats = lint_apparel_document(doc_path)
+    else:
+        findings, stats = lint_document(doc_path)
     errors = [f for f in findings if f.level == "ERROR"]
     warns = [f for f in findings if f.level == "WARN"]
 
-    print(f"=== VIDFRAME PROMPT LINT: {doc_path.name} ===")
+    print(f"=== VIDFRAME PROMPT LINT ({mode.upper()}): {doc_path.name} ===")
     print(
         f"Scanned: {stats['still_prompts']} still prompt(s) | {stats['video_prompts']} video prompt(s) | {stats['node_blocks']} node block(s)"
     )
