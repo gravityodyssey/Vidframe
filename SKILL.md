@@ -2,19 +2,26 @@
 name: vidframe
 description: >-
   Use when creating, revising, or debugging AI video storyboards, still-frame prompts,
-  or image-to-video (I2V) prompts for Seedance 2.5 and commercial short-form films,
-  or when diagnosing generated clips with NPC distortion, hand/glass clipping,
-  weak motion impact, lip-sync desync (early audio), reference slot pollution, or
-  AI text garbling. Also trigger on "Vidframe", "首帧静态prompt", "视频prompt", or "补镜".
+  cover/thumbnail creative concepts & prompts (16:9, 4:3, 3:4), or image-to-video (I2V)
+  prompts for Seedance 2.5 and commercial short-form films, or when diagnosing generated
+  clips/covers with NPC distortion, hand/glass clipping, weak motion impact, lip-sync
+  desync (early audio), spam-flyer clutter, low CTR readability, reference slot pollution,
+  or AI text garbling. Also trigger on "Vidframe", "首帧静态prompt", "封面静态prompt",
+  "视频prompt", or "补镜".
 ---
 
-# Vidframe — AI Cinema Video & Prompt Director
+# Vidframe — AI Cinema Video, Thumbnail & Prompt Director
 
-Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) with cinema blocking, strict still-vs-video discipline, objective frame/audio diagnosis, and automated prompt linting.
+Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-CTR video covers/thumbnails with cinema blocking, still-vs-video discipline, World-Class Thumbnail creative strategy, objective frame/audio diagnosis, and automated prompt linting.
 
-**Core principle:** Static stills and I2V motion are two distinct craft disciplines; diagnose generated clips with extracted frames and audio timestamps before editing prompts.
+**Core principle:** Static stills, high-CTR covers, and I2V motion are distinct craft disciplines; strategize one dominant visual conflict first, enforce clean format specs, and diagnose clips with extracted frames and audio timestamps before editing prompts.
 
 ## Workflow
+
+### Branch Check — Video Storyboard vs. Cover / Thumbnail
+
+- **Creating or redesigning video covers / thumbnails** (`16:9` YouTube/Bilibili, `4:3` / `3:4` Douyin, Xiaohongshu): Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first. Complete the 6-point Creative Strategy Brief (`STOP THE SCROLL -> COMMUNICATE THE IDEA -> CREATE CURIOSITY`), lock one visual conflict + character-object interaction, apply extreme visual contrast and native ratio re-blocking, pass the `160 × 90 px` mobile readability gate, keep copy at `0–4` distilled words in natural negative space (zero casino-flyer stacks/arrows/open-mouth slop), then run Phase 3 linting before delivery.
+- **Creating, revising, or debugging storyboards & I2V videos**: Follow Phases 1–4 below.
 
 ### Phase 1 — Lock Project Non-Negotiables (Before Writing Any Shot)
 
@@ -72,3 +79,4 @@ When a user reports defects in a generated clip (lip-sync lag, clipping, flat ca
 | Audio starts early while mouth stays shut | Calculate Mandarin duration (`~5.5–7.0` syllables/s), size canvas to 6s when needed, and enforce `ZERO EARLY-SPEECH` triple lock across `LOCKS`, `BLOCKING`, and `AUDIO`. |
 | Reference slot cross-contamination | List explicit slot order and `- **禁连项**：` per segment; isolate character sheets, flat angles, old-audio videos, and mismatched visual media styles. |
 | Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
+| Cover reads like casino flyer or clickbait | Use ONE 3-layer real-world visual conflict + character-object grip passing the `160x90 px` test, deadpan truth over open-mouth shock, and `0–4` distilled matte words in natural negative space (never brushed-gold price lists or black sidebars). |

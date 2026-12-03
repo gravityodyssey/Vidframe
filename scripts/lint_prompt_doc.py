@@ -54,6 +54,17 @@ PROPORTION_GUARDS = re.compile(
 )
 
 
+COVER_SLOP_PATTERNS = [
+    (r"\b(?:brushed-?(?:brass\s+)?gold|metallic\s+gold)\s+(?:display|text|typography|font|foil)\b", "metallic gold text"),
+    (r"\b(?:red\s+arrows?|yellow\s+circles?|starburst\s+badges?)\b", "clickbait graphic overlay"),
+    (r"\bopen-mouth(?:ed)?\s+(?:surprise|shock|face)\b", "open-mouth clickbait cliché"),
+    (r"\b(?:divider\s+lines?|hairline\s+divider|artificial\s+dark\s+sidebar)\b", "ad-flyer panel/divider"),
+    (r"\b(?:purple|violet)\s+(?:tint|haze|gradient|glow)\b", "violet/purple tint slop"),
+]
+
+COVER_HEADING_RE = re.compile(r"(?:封面|thumbnail|cover)", re.IGNORECASE)
+
+
 @dataclass
 class Finding:
     level: str  # ERROR or WARN
@@ -148,7 +159,7 @@ def find_dialogue_window(video_text: str) -> tuple[float, float] | None:
 
 
 def lint_document(path: Path) -> tuple[list[Finding], dict]:
-    lines = path.read_text(encoding="utf-8").splitlines()
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
     findings: list[Finding] = []
     stats = {"still_prompts": 0, "video_prompts": 0, "node_blocks": 0}
 
@@ -194,7 +205,7 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
                 )
             while j < n:
                 s = lines[j].strip()
-                if s.startswith("#") or s in ("**首帧静态prompt**", "**视频prompt**", "---"):
+                if s.startswith("#") or s in ("**首帧静态prompt**", "**封面静态prompt**", "**视频prompt**", "---"):
                     break
                 if "**禁连项**" in s:
                     has_ban = True
@@ -211,9 +222,10 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
             i = j
             continue
 
-        # Check **首帧静态prompt** and **视频prompt** blocks
-        if stripped in ("**首帧静态prompt**", "**视频prompt**"):
+        # Check **首帧静态prompt**, **封面静态prompt**, and **视频prompt** blocks
+        if stripped in ("**首帧静态prompt**", "**封面静态prompt**", "**视频prompt**"):
             is_video = stripped == "**视频prompt**"
+            is_cover = stripped == "**封面静态prompt**" or bool(COVER_HEADING_RE.search(cur_h2))
             header_line = i + 1
             j = i + 1
             if j < n and lines[j].strip() == "":
@@ -259,6 +271,8 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
             if not is_video:
                 stats["still_prompts"] += 1
                 lint_still_prompt(body, code_start + 1, cur_h2, findings)
+                if is_cover:
+                    lint_cover_prompt(body, code_start + 1, cur_h2, findings)
             else:
                 stats["video_prompts"] += 1
                 expected_sec = cur_h2_sec if cur_h2_sec is not None else cur_h1_sec
@@ -311,6 +325,48 @@ def lint_still_prompt(body: str, start_line: int, section: str, findings: list[F
                 "Still-frame prompt lacks explicit zero-text / zero-subtitles / zero-watermarks guardrail.",
             )
         )
+
+
+def lint_cover_prompt(body: str, start_line: int, section: str, findings: list[Finding]) -> None:
+    for pat, label in COVER_SLOP_PATTERNS:
+        for m in re.finditer(pat, body, re.IGNORECASE):
+            prefix = body[max(0, m.start() - 35) : m.start()]
+            if NEGATION_PREFIX.search(prefix):
+                continue
+            ctx = body[max(0, m.start() - 40) : min(len(body), m.end() + 40)]
+            findings.append(
+                Finding(
+                    "WARN",
+                    start_line,
+                    section,
+                    f"Cover anti-slop warning ('{label}'): '...{ctx.strip()}...'",
+                )
+            )
+
+    # Enforce 1-4 short words typography discipline if baked-in quotes exist
+    quotes = re.findall(r'"([^"\n]{2,80})"', body)
+    total_quotes = list(dict.fromkeys(q.strip() for q in quotes if not q.strip().startswith("#")))
+    if len(total_quotes) > 1:
+        findings.append(
+            Finding(
+                "WARN",
+                start_line,
+                section,
+                f"Cover specifies {len(total_quotes)} separate quoted text blocks ({total_quotes}); keep max 1 distilled headline (0-4 words).",
+            )
+        )
+    for q in total_quotes:
+        cjk = re.findall(r"[\u4e00-\u9fff]", q)
+        words = q.split()
+        if len(cjk) > 6 or (not cjk and len(words) > 4):
+            findings.append(
+                Finding(
+                    "WARN",
+                    start_line,
+                    section,
+                    f"Cover headline too long for 160x90 px readability ('{q}'); distill to 1-4 words (<= 6 Chinese characters).",
+                )
+            )
 
 
 def lint_video_prompt(
