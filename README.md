@@ -11,6 +11,7 @@
 - **Still vs. Video Discipline (`references/still-vs-video-rules.md`)**: Keeps stylized optical choices (`16mm fisheye`, `18mm worm's-eye`) without warping NPC anatomy, enforces 3D transparent-barrier occlusion solidity, prevents phantom prop hallucination, and guides two-phase dynamic camera choreography.
 - **Lip-Sync & Timing Guardrails (`references/lipsync-and-timing.md`)**: Mandarin spoken-syllable timing budget, canvas sizing (`5s` / `6s` / `8s`), `ZERO EARLY-SPEECH` triple lock, and clean AI plate + NLE graphic overlay separation.
 - **Apparel Porcelain-Mannequin Showcase (`references/apparel-mannequin-showcase.md`)**: Minimal node-canvas workflow for Semir (`森马`) & commercial 9:16 apparel showcases (`5 stills → 5 × >=4s action-first I2V + 15s 5-shot Seedance 2.5`, zero BGM), separating womenswear (circular travertine turntable + female BJD) from menswear (static rectangular slate-and-steel plinth + monochrome sculpted male mannequin), enforcing hero-outerwear dominance, non-templated choreography, hair/hem/stand anti-defect locks, and strict `9:16` pixel hygiene.
+- **Viral Meme Discovery & Meme-to-Cinema Pipeline (`references/viral-meme-pipeline.md`)**: Operational workflow for mining `< 15`-day trending memes from live video encyclopedias (`Bilibili` / `YouTube` + non-bypass triangulation for gated platforms), verifying true origins with a time-boxed 3-tier protocol, deconstructing memes across four axes (`lineage`, `audio/BGM`, `derivative taxonomy`, `fatigue`), and translating viral lore into IP-safe deadpan ARRI cinema storyboards with clean-plate NLE overlays.
 - **Automated Verification Scripts (`scripts/`)**:
   - `scripts/inspect_video.py`: FFmpeg/FFprobe diagnostic inspector producing `5fps` overview grids, `10fps` lip/face/custom ROI close-up grids, extracted `audio.mp3`, and exact `0.001s` active sound intervals + `0.1s` RMS dB timeline.
   - `scripts/lint_prompt_doc.py`: Automated Markdown linter validating cinema storyboards (`--mode cinema`), covers, and 9:16 apparel porcelain-mannequin prompt packs (`--mode apparel`, auto-detected by default).
@@ -27,7 +28,8 @@ vidframe/
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
 │   ├── still-vs-video-rules.md
-│   └── lipsync-and-timing.md
+│   ├── lipsync-and-timing.md
+│   └── viral-meme-pipeline.md
 └── scripts/
     ├── inspect_video.py
     └── lint_prompt_doc.py
@@ -73,6 +75,7 @@ python scripts/inspect_video.py path/to/clip.mp4 --out ./inspect_out --preset li
 - **静帧与视频物理纪律（`references/still-vs-video-rules.md`）**：在保留 `16mm 鱼眼`、`18mm 低机位广角` 等风格化镜头的同时避免路人肢体畸变，锁定玻璃等 3D 透明障碍物的遮挡前后关系、禁止凭空捏造道具，并设计两阶段动态运镜。
 - **口型同步与时序护栏（`references/lipsync-and-timing.md`）**：基于中文口语发音音节测算语速预算，合理匹配 `5s` / `6s` / `8s` 画布时长，通过 `ZERO EARLY-SPEECH` 三重锁防止人未张嘴声先出，并分离干净 AI 底片与剪辑软件后期贴片文字。
 - **9:16 服装白瓷人模展示工作流（`references/apparel-mannequin-showcase.md`）**：面向森马（Semir）及商业服装的极简节点画布工作流（`5 张 9:16 静帧首帧图 → 5 条 >=4s 动作优先独立 I2V + 1 条 15s 五镜直出 Seedance 2.5`，零 BGM），严格隔离**女装**（可旋转圆弧米色洞石展台 + 女 BJD 白瓷人模）与**男装**（固定静止的深灰板岩配拉丝不锈钢矩形地台 + 单色雕塑感男白瓷人模），确保中近景以主推外套工艺为核心、拒绝固定五镜模板、防范发丝穿模 / 下摆穿帮 / 衍生零售衣架杆，并严格锁定原生 `9:16` 满画幅像素。
+- **热点梗发掘与爆款转影视工作流（`references/viral-meme-pipeline.md`）**：面向近半个月时效热梗的端到端发掘与二创转化机制——覆盖 B 站 / YouTube 实时“梗百科 / 梗指南 / 迷因百科”精准时间窗检索与登录墙合规交叉溯源、防幻觉防超时的三层验证漏斗、四维热梗拆解框架（起源合流 / 音画节奏 / 二创流派矩阵 / 疲劳周期），以及将抽象网梗升维为低乱码、无版权风险、适配爆款 BGM 卡点的电影级写实 AI 分镜。
 - **自动化验证与诊断脚本（`scripts/`）**：
   - `scripts/inspect_video.py`：基于 FFmpeg/FFprobe 的视频诊断工具，可输出 `5fps` 全景拼图、`10fps` 唇部 / 面部 / 自定义区域（ROI）特写拼图、提取后的 `audio.mp3`，以及 `0.001s` 精度发声区间与 `0.1s` RMS 分贝时间线。
   - `scripts/lint_prompt_doc.py`：Markdown 提示词自动质检脚本，默认自动识别模式，支持校验影视分镜（`--mode cinema`）、封面提示词及 9:16 服装白瓷人模提示词（`--mode apparel`）。
@@ -89,7 +92,8 @@ vidframe/
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
 │   ├── still-vs-video-rules.md
-│   └── lipsync-and-timing.md
+│   ├── lipsync-and-timing.md
+│   └── viral-meme-pipeline.md
 └── scripts/
     ├── inspect_video.py
     └── lint_prompt_doc.py
