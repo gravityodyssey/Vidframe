@@ -11,8 +11,9 @@ Follow this top-to-bottom layout:
 3. `## 全片 XX 秒成片排布总表` (Markdown table: `顺序 | 成片时段 | 成片取值 | 镜头内容 | 素材来源或补镜方式 | 核心衔接与画面要点`)
 4. `## 新增补镜与成片落位对照表` (when producing bridge/insert canvases: canvas timestamp vs edit extract window)
 5. `### 通用基准资产` (character turnaround sheets, local verified clean clips, and where each sheet IS and IS NOT allowed)
-6. One `#` H1 section per generation canvas (`# 第一段｜...（画布设 **6 秒** · 成片取 `X.Xs` · N 镜头）`)
-7. Optional `## 附录：剪辑转场逻辑与干净节点速查`
+6. Optional `### 角色声纹与对白定稿` (when any shot contains spoken dialogue: Character Voiceprints, verbatim Phase 1.5 locked Chinese lines, Motivated Delivery beats, Vocal Profiles, and commercial-info placement)
+7. One `#` H1 section per generation canvas (`# 第一段｜...（画布设 **6 秒** · 成片取 `X.Xs` · N 镜头）`)
+8. Optional `## 附录：剪辑转场逻辑与干净节点速查`
 
 **Separator rule:** Place horizontal rules (`---`) **only** between `#` H1 sections and directly before `## 附录`. Do not scatter `---` between `##` H2 sub-sections inside the same canvas.
 
@@ -56,7 +57,7 @@ SCENE
 <Concise narrative beat overview and hard-cut transition logic.>
 
 CHARACTERS
-<Role name (Shot N): exact match to Image N, physical height/build, wardrobe/material texture, action boundary.>
+<Role name (Shot N): exact match to Image N, physical height/build, wardrobe/material texture, action boundary, and brief attitude/Voiceprint cue if speaking.>
 
 LOCATION
 <Shot 1 / Shot 2 concrete physical environment, spatial regions (`x`/`y` %), props, backdrop depth.>
@@ -68,7 +69,7 @@ LOCKS
 FIRST FRAME AND BLOCKING
 Opens identically on Image 1 (<brief description of exact frame-0 state>).
 
-Shot 1 (0.0–X.Xs): <Timestamped action progression (`0.00s to 0.40s`, `0.40s to ...`) including primary action, secondary/crowd reaction, prop/environment feedback, and ending buffer before hard cut.>
+Shot 1 (0.0–X.Xs): <Timestamped action progression (`0.00s to 0.40s`, `0.40s to ...`) including primary action, motivated vocal delivery if speaking (gaze shift, breath/beat, physical business, or deliberate direct-to-lens look—never unmotivated mannequin recitation), secondary/crowd reaction, prop/environment feedback, and ending buffer before hard cut.>
 Shot 2 (X.X–6.0s): <Timestamped action progression ending with clean hold/buffer cleanly through 6.00s.>
 
 OPTICS / CAMERA
@@ -78,7 +79,7 @@ LIGHTING
 <Key/backlight color temperatures, practical sources, specular vs matte behavior, shadow falloff.>
 
 AUDIO
-<Timestamped dry physical foley, environmental sound, and exact vocal onset/end timestamps if dialogue exists.> Strictly dry natural ambient foley only.
+<Timestamped dry physical foley, environmental sound, and—if dialogue exists—exact vocal onset/end timestamps paired with a character-matched Vocal Profile (e.g., everyday casual, deadpan restrained, flustered/unsteady, documentary-reporter crisp, or deadpan-earnest comedy), natural room acoustics, and explicit zero commercial-announcer cadence.> Strictly dry natural ambient foley only.
 ```
 ```
 

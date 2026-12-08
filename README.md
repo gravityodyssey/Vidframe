@@ -9,7 +9,8 @@
 - **Structured Prompt Spec (`references/prompt-spec.md`)**: Canonical Markdown workflow for Seedance 2.5 & commercial AI video reels—enforcing reference slot assignments, `- **禁连项**：` isolation rules, zero blank lines before prompt blocks, and all 9 uppercase video prompt sections (`GLOBAL STYLE` through `AUDIO`).
 - **Thumbnail & Cover Creative Director (`references/thumbnail-director.md`)**: High-CTR cover framework (MrBeast/Ryan Trahan visual conflict + ARRI photorealism + `160x90 px` readability gate), native `16:9` / `4:3` / `3:4` 3-layer re-blocking, anti-promo-flyer color rules, and `0–4` word copy distillation.
 - **Still vs. Video Discipline (`references/still-vs-video-rules.md`)**: Keeps stylized optical choices (`16mm fisheye`, `18mm worm's-eye`) without warping NPC anatomy, enforces 3D transparent-barrier occlusion solidity, prevents phantom prop hallucination, mandates anti-dead-set 3-layer blocking (seeding background life in stills and driving reactions + environment feedback in video), and guides two-phase dynamic camera choreography.
-- **Lip-Sync & Timing Guardrails (`references/lipsync-and-timing.md`)**: Mandarin spoken-syllable timing budget, canvas sizing (`5s` / `6s` / `8s`), `ZERO EARLY-SPEECH` triple lock, and clean AI plate + NLE graphic overlay separation.
+- **Dialogue Director (`references/dialogue-director.md`)**: Dedicated Phase 1.5 Chinese dialogue workflow—scene/intent analysis, Character Voiceprints, silence-first cuts, commercial prop/NLE decoupling, three-track drafting, 5-question anti-cringe audit, syllable review tiers, and prioritized contrastive anti-cringe examples before Phase 2 English prompting.
+- **Lip-Sync, Vocal Profiles & Timing Guardrails (`references/lipsync-and-timing.md`)**: Mandarin spoken-syllable timing budget, non-uniform beat-and-breath pacing, 5 character Vocal Profiles (anti-announcer system), canvas sizing (`5s` / `6s` / `8s`), `ZERO EARLY-SPEECH` triple lock, proactive native-vs-NLE dubbing matrix, and clean AI plate + NLE graphic separation.
 - **Apparel Porcelain-Mannequin Showcase (`references/apparel-mannequin-showcase.md`)**: Minimal node-canvas workflow for Semir (`森马`) & commercial 9:16 apparel showcases (`5 stills → 5 × >=4s action-first I2V + 15s 5-shot Seedance 2.5`, zero BGM), separating womenswear (circular travertine turntable + female BJD) from menswear (static rectangular slate-and-steel plinth + monochrome sculpted male mannequin), enforcing hero-outerwear dominance, non-templated choreography, hair/hem/stand anti-defect locks, and strict `9:16` pixel hygiene.
 - **Viral Meme Discovery & Meme-to-Cinema Pipeline (`references/viral-meme-pipeline.md`)**: Operational workflow for mining `< 15`-day trending memes from live video encyclopedias (`Bilibili` / `YouTube` + non-bypass triangulation for gated platforms), verifying true origins with a time-boxed 3-tier protocol, deconstructing memes across four axes (`lineage`, `audio/BGM`, `derivative taxonomy`, `fatigue`), and translating viral lore into IP-safe deadpan ARRI cinema storyboards with clean-plate NLE overlays.
 - **Automated Verification Scripts (`scripts/`)**:
@@ -25,6 +26,7 @@ vidframe/
 ├── .gitignore
 ├── references/
 │   ├── prompt-spec.md
+│   ├── dialogue-director.md
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
 │   ├── still-vs-video-rules.md
@@ -77,7 +79,8 @@ python -m unittest discover -s "${SKILL_DIR}/tests" -v
 - **结构化提示词规范（`references/prompt-spec.md`）**：面向 Seedance 2.5 与商业 AI 短片的权威 Markdown 编排标准——强制规范参考图槽位分配、`- **禁连项**：` 防串污染隔离规则、提示词标题下零空行约束，以及 `GLOBAL STYLE` 至 `AUDIO` 共 9 段大写视频提示词区块。
 - **高点击率封面创意指导（`references/thumbnail-director.md`）**：融合头部创作者视觉冲突策略、ARRI 实拍质感与 `160x90 px` 缩略图可读性门禁，支持 `16:9` / `4:3` / `3:4` 原生三层构图重排、反促销牛皮癣配色规范与 `0–4` 词极简文案提炼。
 - **静帧与视频物理纪律（`references/still-vs-video-rules.md`）**：在保留 `16mm 鱼眼`、`18mm 低机位广角` 等风格化镜头的同时避免路人肢体畸变，锁定玻璃等 3D 透明障碍物的遮挡前后关系、禁止凭空捏造道具，强制中远景三层立体调度（首帧冷静预埋次层路人/动物/道具，视频同步驱动次层反应与环境物理反馈防背景变摆设），并设计两阶段动态运镜。
-- **口型同步与时序护栏（`references/lipsync-and-timing.md`）**：基于中文口语发音音节测算语速预算，合理匹配 `5s` / `6s` / `8s` 画布时长，通过 `ZERO EARLY-SPEECH` 三重锁防止人未张嘴声先出，并分离干净 AI 底片与剪辑软件后期贴片文字。
+- **中文台词导演工作流（`references/dialogue-director.md`）**：独立 Phase 1.5 中文对白创作门禁——涵盖情境与动作意图分析、角色声纹表（Voiceprint）、静音优先砍词、商业信息“道具/后期优先且服从 Brief 不擅删”剥离、三声道发散、5 问反尴尬审校、音节分档审查参考，以及按商业反转 / 热梗伪纪实 / 剧情微短剧排序的成对反尬语料库。
+- **口型同步、声线表演与时序护栏（`references/lipsync-and-timing.md`）**：基于中文口语发音音节测算语速预算、非匀速气口停顿、5 档角色化 `Vocal Profile`（反广告播音腔体系）、画布时长匹配（`5s` / `6s` / `8s`）、`ZERO EARLY-SPEECH` 三重锁、原生直出 vs 后期真声分流策略，以及干净 AI 底片与剪辑软件后期贴片分离。
 - **9:16 服装白瓷人模展示工作流（`references/apparel-mannequin-showcase.md`）**：面向森马（Semir）及商业服装的极简节点画布工作流（`5 张 9:16 静帧首帧图 → 5 条 >=4s 动作优先独立 I2V + 1 条 15s 五镜直出 Seedance 2.5`，零 BGM），严格隔离**女装**（可旋转圆弧米色洞石展台 + 女 BJD 白瓷人模）与**男装**（固定静止的深灰板岩配拉丝不锈钢矩形地台 + 单色雕塑感男白瓷人模），确保中近景以主推外套工艺为核心、拒绝固定五镜模板、防范发丝穿模 / 下摆穿帮 / 衍生零售衣架杆，并严格锁定原生 `9:16` 满画幅像素。
 - **热点梗发掘与爆款转影视工作流（`references/viral-meme-pipeline.md`）**：面向近半个月时效热梗的端到端发掘与二创转化机制——覆盖 B 站 / YouTube 实时“梗百科 / 梗指南 / 迷因百科”精准时间窗检索与登录墙合规交叉溯源、防幻觉防超时的三层验证漏斗、四维热梗拆解框架（起源合流 / 音画节奏 / 二创流派矩阵 / 疲劳周期），以及将抽象网梗升维为低乱码、无版权风险、适配爆款 BGM 卡点的电影级写实 AI 分镜。
 - **自动化验证与诊断脚本（`scripts/`）**：
@@ -93,6 +96,7 @@ vidframe/
 ├── .gitignore
 ├── references/
 │   ├── prompt-spec.md
+│   ├── dialogue-director.md
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
 │   ├── still-vs-video-rules.md

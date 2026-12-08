@@ -2,12 +2,13 @@
 name: vidframe
 description: >-
   Use when mining viral "梗百科"/"梗指南"/"迷因百科" memes into AI short-film
-  storyboards, authoring or debugging Seedance 2.5 / I2V cinema prompts,
-  designing video covers (16:9, 4:3, 3:4), creating 9:16 Semir (森马)
-  porcelain-mannequin apparel showcases, or fixing NPC warping, clipping,
-  weak motion, lip-sync desync, 9:16 black bars, or AI text garbling. Also
-  trigger on "Vidframe", "热梗盘点", "白瓷人模", "首帧静态prompt", "封面静态prompt",
-  "视频prompt", or "补镜".
+  storyboards, writing or fixing cringe Chinese dialogue ("台词尴尬"/"对白重写"),
+  authoring or debugging Seedance 2.5 / I2V cinema prompts, designing video
+  covers (16:9, 4:3, 3:4), creating 9:16 Semir (森马) porcelain-mannequin
+  apparel showcases, or fixing NPC warping, clipping, weak motion, lip-sync
+  desync, 9:16 black bars, or AI text garbling. Also trigger on "Vidframe",
+  "热梗盘点", "白瓷人模", "首帧静态prompt", "封面静态prompt", "视频prompt",
+  "台词定稿", or "补镜".
 ---
 
 # Vidframe — AI Cinema Video, Thumbnail & Prompt Director
@@ -25,25 +26,33 @@ Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-
 - **Viral meme mining & Meme-to-Cinema (`"梗百科"` / `"梗指南"` / `"迷因百科"` / `"热梗盘点"`)**: Read **[references/viral-meme-pipeline.md](references/viral-meme-pipeline.md)** first, then execute Cinema Phases 1–3.
 - **Video covers / thumbnails (`16:9`, `4:3`, `3:4`)**: Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first, then run Phase 3 linting before delivery.
 - **Semir (`森马`) / brand apparel 9:16 porcelain-mannequin showcases**: Read **[references/apparel-mannequin-showcase.md](references/apparel-mannequin-showcase.md)** first (overrides 9-block Cinema format), then lint with `python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<doc.md>" --mode apparel`.
-- **Cinema storyboards & I2V videos**: Follow Phases 1–4 below.
+- **Cinema storyboards & I2V videos**: Follow Phases 1 → 1.5 (when dialogue exists) → 2–4 below.
 
 ### Phase 1 — Lock Project Non-Negotiables (Before Writing Any Shot)
 
 Establish or confirm a concise **Project Lock Sheet** with the user:
-- **Commercial red lines**: mandatory product/offer lines, pricing/mechanics, and brand callouts.
+- **Commercial red lines**: mandatory product/offer info, pricing/mechanics, brand callouts, and whether each item must be spoken aloud or can live on physical props / NLE overlays.
 - **Signature beats**: must-keep hook/comedy/hero shots and emotional pacing.
 - **Visual anchors**: aspect ratio (e.g. `9:16` / `16:9`), target video model & canvas durations, master character/location references.
 
 **Hard guardrails:**
-- Never delete mandatory commercial lines or signature beats to solve a technical timing or lip-sync problem—expand canvas duration or tighten lead-in action instead.
+- Never delete mandatory commercial info or signature beats to solve a timing, lip-sync, or dialogue-naturalness problem—default hard prices/counts to physical props or `> **【后期叠加：...】**` when the brief allows, or expand canvas duration when spoken delivery is brief-mandated.
 - When inheriting an older handoff document or timeline, confirm with the user which prior decisions still apply before cutting or rewriting scenes.
+
+### Phase 1.5 — Dialogue Director (Required Whenever Any Shot Has Spoken Lines)
+
+**Read [references/dialogue-director.md](references/dialogue-director.md)** and complete the Chinese dialogue lock pass **before** authoring English video prompts (skip for zero-dialogue reels):
+1. **Scene & Character Analysis**: define speaker state, dramatic verb, visual no-repeat zone, and subtext.
+2. **Character Voiceprint**: lock per-role length/cadence habits, register boundaries, and Vocal Profile (must pass blind-read distinction).
+3. **Silence-First & Commercial Decoupling**: cut lines that repeat visual action; keep every required commercial detail, prioritizing props/NLE overlays unless the brief mandates spoken delivery.
+4. **Three-Track Generation & Anti-Cringe Review**: generate 3 structurally distinct tracks (`Silence/Minimal`, `Subtext/Contrast`, `Everyday Verisimilitude`), audit via the 5-question red-team checklist, and lock verbatim Chinese lines in a `### 角色声纹与对白定稿` table.
 
 ### Phase 2 — Author Storyboard, Still Prompts & Video Prompts
 
 Consult the specialized reference files on demand before drafting:
 - **Always read [references/prompt-spec.md](references/prompt-spec.md)** before writing or editing any prompt document. Enforce the exact Markdown hierarchy, slot assignments, `- **禁连项**：`, zero blank lines under prompt headers, and all 9 uppercase video prompt blocks.
 - **Read [references/still-vs-video-rules.md](references/still-vs-video-rules.md)** when writing still-frame prompts, stylized wide/fisheye optics, 3D physical interactions (doors/glass/props), multi-layer blocking, or high-impact camera choreography.
-- **Read [references/lipsync-and-timing.md](references/lipsync-and-timing.md)** whenever a shot contains spoken dialogue, Mandarin lip-sync, or on-screen graphics/overlays.
+- **Read [references/lipsync-and-timing.md](references/lipsync-and-timing.md)** whenever a shot contains spoken dialogue, Mandarin lip-sync, Vocal Profile direction, or on-screen graphics/overlays. Copy locked Chinese lines from Phase 1.5 **verbatim**—never improvise or pad spoken Chinese inside English prompts.
 
 **Key authoring rules:**
 - **Surgical edits over full rewrites**: When the user likes a shot's framing/lens energy and asks to fix a localized flaw (e.g., background NPC anatomy), preserve the original composition, angle, and stylized lens—patch only the failing detail.
@@ -59,7 +68,7 @@ Before presenting any newly written or edited prompt document to the user, run:
 python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<path-to-prompt-doc.md>"
 ```
 
-Resolve all `[ERROR]` findings (missing blocks, canvas duration mismatch, blank-line violations, missing `禁连项`, lip-sync window overload) and inspect every `[WARN]` item.
+Resolve all `[ERROR]` findings (missing blocks, canvas duration mismatch, blank-line violations, missing `禁连项`, lip-sync window overload) and inspect every `[WARN]` item—including dialogue risk alerts (`DIALOGUE_AI_CLICHE`, `DIALOGUE_PROMO_STUFFING`, `DIALOGUE_LONG_UTTERANCE`, `DIALOGUE_DENSITY_HIGH`, `DIALOGUE_FLAT_VOICE_SPEC`).
 
 ### Phase 4 — Evidence-First Video Diagnosis & Polish
 
@@ -82,6 +91,7 @@ When a user reports defects in a generated clip (lip-sync lag, clipping, flat ca
 | Hand clips through glass / phantom props | Inspect start frame first; lock limbs explicitly to the unobstructed side of transparent surfaces and match exact prop counts. |
 | Anti-clipping fix kills entrance impact | Drive motion further along remaining unobstructed physical travel (`78° -> 102°` outward slam) + two-phase camera choreography (impact tremor -> speed-ramped closing glide). |
 | Audio starts early while mouth stays shut | Calculate Mandarin duration (`~5.5–7.0` syllables/s), size canvas to 6s when needed, and enforce `ZERO EARLY-SPEECH` triple lock across `LOCKS`, `BLOCKING`, and `AUDIO`. |
+| Cringe ad-copy or announcer-style dialogue | Complete Phase 1.5 (`references/dialogue-director.md`) before Phase 2: silence-first cuts, Voiceprints, commercial prop/NLE decoupling, Motivated Delivery, and a character-matched Vocal Profile (zero commercial announcer cadence). |
 | Reference slot cross-contamination | List explicit slot order and `- **禁连项**：` per segment; isolate character sheets, flat angles, old-audio videos, and mismatched visual media styles. |
 | Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
 | Hero acts on a dead/frozen background set | Seed reactive bystanders/patrons/animals & secondary props calmly in frame-0 stills (`distinct separate silhouettes`, safe zones), then trigger all 3 layers in `FIRST FRAME AND BLOCKING` (primary action + live secondary reactions + physical environment feedback; exempt `<= 1.5s` macro/close-ups). |

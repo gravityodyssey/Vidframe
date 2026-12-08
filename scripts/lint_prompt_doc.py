@@ -4,7 +4,8 @@ Vidframe Prompt Document Linter (lint_prompt_doc.py)
 Validates Seedance 2.5 / AI Cinema Markdown prompt documents (`--mode cinema`)
 and 9:16 apparel porcelain-mannequin prompt packs (`--mode apparel`, auto-detected):
   1. Cinema mode: Markdown formatting, 9 mandatory uppercase video blocks, AUDIO tail,
-     canvas duration alignment, still/cover hygiene, and per-window Mandarin lip-sync timing
+     canvas duration alignment, still/cover hygiene, per-window Mandarin lip-sync timing,
+     and WARN-level dialogue risk hints (cliché, promo stuffing, length tiers, density, vocal profile)
   2. Apparel mode: 9:16 aspect locks, >=4s single-I2V floor, zero BGM/audio/engine terms,
      no 38mm in video prompts, medium/close-up floor/podium/plinth/ceiling/stand/pole bans,
      heading-inherited menswear/womenswear isolation, rigidity locks, and shared video checks
@@ -76,6 +77,54 @@ COVER_SLOP_PATTERNS = [
 ]
 
 COVER_HEADING_RE = re.compile(r"(?:封面|thumbnail|cover)", re.IGNORECASE)
+
+# Dialogue risk-radar patterns (strictly WARN-level review hints; context overrides regex)
+DIALOGUE_CLICHE_PATTERNS = [
+    (r"不是[^，。！？\n]{1,12}[，,]?\s*而是", "symmetrical rhetoric (不是……而是)"),
+    (r"你以为[^，。！？\n]{1,14}[？?，,]?\s*(?:其实|错)", "ad-hook rhetoric (你以为……其实/错)"),
+    (r"既然[^，。！？\n]{1,12}[，,]?\s*不如", "essay rhetoric (既然……不如)"),
+    (r"真正的[^，。！？\n]{1,10}(?:从不|才是)", "aphorism cliché"),
+    (r"这才是真正的", "aphorism cliché"),
+    (
+        r"游戏才刚刚开始|奉陪到底|有本事|让我看看你的|后果自负|你确定要",
+        "stage-play/translationese cliché",
+    ),
+    (r"有意思", "potential stage-play cliché (verify context)"),
+    (
+        r"家人们|谁懂啊|直接拉满|性价比拉满|格局打开|狠狠拿捏|绝绝子|DNA动了|冲就完了",
+        "stale livestream/internet slang",
+    ),
+    (r"不仅如此|无疑", "written essay connector"),
+]
+
+DIALOGUE_LITERARY_CONNECTORS_RE = re.compile(r"竟然|仿佛|简直|因此|然而|毕竟|彻底")
+
+DIALOGUE_PRICE_RE = re.compile(
+    r"(?:\d+(?:\.\d+)?\s*[元块折]|(?:[一二三四五六七八九十百千万两]+块[一二三四五六七八九]?)|(?:[一二三四五六七八九十百千万两]+[元折]))"
+)
+DIALOGUE_COUNT_OFFER_RE = re.compile(
+    r"(?:\d+\s*[个件杯币瓶盒次万千]|(?:[一二三四五六七八九十百千万两]+[个件杯币瓶盒次]))"
+)
+DIALOGUE_PROMO_BOOSTER_RE = re.compile(
+    r"(?:双倍|全场|限时|特价|免费|包邮|立减|抢购|优惠|划算|性价比|全部|所有|全抓空|直接拿去|只要|仅需|还怪|有本事|赶紧|快来)"
+)
+
+VOCAL_PROFILE_CUES_RE = re.compile(
+    r"\b(?:"
+    r"conversational|unpolished|casual|offhand|unhurried|matter-of-fact|relaxed\s+natural|"
+    r"everyday\s+(?:voice|tone|speech|cadence|delivery|vocal)|"
+    r"deadpan|restrained|understated|minimal\s+pitch|low-projection|throwaway|monotone|"
+    r"flat\s+(?:restrained|delivery|tone|cadence)|"
+    r"flustered|breathless|unsteady|uneven\s+(?:cadence|rhythm|pacing)|audible\s+breath|"
+    r"stumbling|clipped\s+rhythm|impatient|exasperated|panicked|frustrated|"
+    r"field-?interview|on-duty|reporter|documentary|unscripted|candid\s+(?:street|interview|delivery)|"
+    r"earnest|sincerity|comedic\s+tempo|dry\s+humor|"
+    r"room\s+(?:acoustics|air|reverb)|on-location\s+acoustics|"
+    r"natural\s+(?:outdoor|hallway|interior|room)\s+acoustics|"
+    r"zero\s+(?:commercial-?)?announcer|zero\s+theatrical|zero\s+(?:tv-?ad|ad)\s+announcer|no\s+announcer"
+    r")\b",
+    re.IGNORECASE,
+)
 
 # ---------------------------------------------------------------------------
 # Apparel Track Configuration (isolated at module top for P1/P2 extraction)
@@ -314,12 +363,13 @@ def extract_spoken_chinese_quotes(block_text: str, min_cjk: int = 3) -> list[str
 
 
 def dedupe_quotes(quotes: list[str]) -> list[str]:
-    """Drop shorter duplicate clauses already contained inside a fuller quote."""
-    unique: list[str] = []
-    for q in sorted(dict.fromkeys(quotes), key=len, reverse=True):
-        if not any(q in existing for existing in unique):
-            unique.append(q)
-    return unique
+    """Drop shorter duplicate clauses already contained inside a fuller quote, preserving chronological order."""
+    ordered = list(dict.fromkeys(quotes))
+    kept: set[str] = set()
+    for q in sorted(ordered, key=len, reverse=True):
+        if not any(q in existing for existing in kept):
+            kept.add(q)
+    return [q for q in ordered if q in kept]
 
 
 def parse_heading_canvas_seconds(heading: str) -> float | None:
@@ -494,7 +544,7 @@ def extract_dialogue_windows_for_video(
 def lint_document(path: Path) -> tuple[list[Finding], dict]:
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     findings: list[Finding] = []
-    stats = {"still_prompts": 0, "video_prompts": 0, "node_blocks": 0}
+    stats = {"still_prompts": 0, "video_prompts": 0, "node_blocks": 0, "dialogue_video_prompts": 0}
 
     cur_h1 = "(top)"
     cur_h2 = "(top)"
@@ -650,7 +700,8 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
             else:
                 stats["video_prompts"] += 1
                 expected_sec = cur_h2_sec if cur_h2_sec is not None else cur_h1_sec
-                lint_video_prompt(body, body_lines, code_start + 1, cur_h2, expected_sec, findings)
+                if lint_video_prompt(body, body_lines, code_start + 1, cur_h2, expected_sec, findings):
+                    stats["dialogue_video_prompts"] += 1
 
             i = k + 1
             continue
@@ -697,6 +748,18 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
                 "No valid prompt blocks found (0 still prompts, 0 video prompts).",
             )
         )
+    elif stats["video_prompts"] >= 4:
+        dlg_ratio = stats["dialogue_video_prompts"] / stats["video_prompts"]
+        if dlg_ratio > 0.75:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "DIALOGUE_DENSITY_HIGH",
+                    1,
+                    "(document)",
+                    f"High spoken-dialogue density: {stats['dialogue_video_prompts']}/{stats['video_prompts']} video canvases ({dlg_ratio:.0%}) contain dialogue (> 75%). Review Silence-First cuts to keep visual/foley breathing room.",
+                )
+            )
 
     return findings, stats
 
@@ -788,6 +851,124 @@ def lint_cover_prompt(body: str, start_line: int, section: str, findings: list[F
             )
 
 
+def lint_dialogue_risks(
+    sections: dict[str, str],
+    windows: list[tuple[float, float, list[str], float]],
+    start_line: int,
+    section: str,
+    findings: list[Finding],
+) -> bool:
+    """
+    Emit strictly WARN-level dialogue risk reminders (never hard errors).
+    Returns True if this video prompt contains spoken Chinese dialogue.
+    """
+    audio_text = sections.get("AUDIO", "")
+    utterances: list[tuple[str, float | None, float | None, int]] = []
+
+    if windows:
+        for st, en, quotes, _shot_start in windows:
+            combined = "".join(quotes)
+            syl = sum(estimate_mandarin_syllables(q) for q in quotes)
+            utterances.append((combined, st, en, syl))
+    else:
+        fallback_quotes = dedupe_quotes(extract_spoken_chinese_quotes(audio_text, min_cjk=2))
+        for q in fallback_quotes:
+            utterances.append((q, None, None, estimate_mandarin_syllables(q)))
+
+    if not utterances:
+        return False
+
+    seen_cliche_keys: set[tuple[str, str]] = set()
+    for utterance, st, en, syl in utterances:
+        # 1. Syllable length review tiers (reference checkpoint, not a creative ban)
+        time_tag = f" ({st:.2f}–{en:.2f}s)" if (st is not None and en is not None) else ""
+        if syl > 25:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "DIALOGUE_LONG_UTTERANCE",
+                    start_line,
+                    section,
+                    f"Heavy length review (~{syl} Mandarin syllables > 25{time_tag}): '{utterance}' — evaluate splitting across shots, trimming redundancy, or moving factual details to VO/NLE.",
+                )
+            )
+        elif syl > 15:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "DIALOGUE_LONG_UTTERANCE",
+                    start_line,
+                    section,
+                    f"Extended spoken window (~{syl} Mandarin syllables > 15{time_tag}): '{utterance}' — verify dramatic motivation and check if filler can be trimmed (review tier, not a hard ban).",
+                )
+            )
+
+        # 2. High-risk AI cliché / rhetorical template hints
+        for pat, label in DIALOGUE_CLICHE_PATTERNS:
+            m = re.search(pat, utterance)
+            if m:
+                key = (label, utterance)
+                if key not in seen_cliche_keys:
+                    seen_cliche_keys.add(key)
+                    findings.append(
+                        Finding(
+                            "WARN",
+                            "DIALOGUE_AI_CLICHE",
+                            start_line,
+                            section,
+                            f"Dialogue risk hint ({label}, matched '{m.group(0)}'): '{utterance}' — review in Phase 1.5 Anti-Cringe audit (context overrides regex).",
+                        )
+                    )
+        stacked_connectors = sorted(set(DIALOGUE_LITERARY_CONNECTORS_RE.findall(utterance)))
+        if len(stacked_connectors) >= 2:
+            key = ("stacked_literary", utterance)
+            if key not in seen_cliche_keys:
+                seen_cliche_keys.add(key)
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "DIALOGUE_AI_CLICHE",
+                        start_line,
+                        section,
+                        f"Dialogue risk hint (stacked written connectors: {', '.join(stacked_connectors)}): '{utterance}' — check spoken naturalness.",
+                    )
+                )
+
+        # 3. Promo-flyer stuffing check
+        has_price = bool(DIALOGUE_PRICE_RE.search(utterance))
+        has_count = bool(DIALOGUE_COUNT_OFFER_RE.search(utterance))
+        boosters = list(dict.fromkeys(DIALOGUE_PROMO_BOOSTER_RE.findall(utterance)))
+        has_ad_punct = bool(re.search(r"[？?！!]", utterance))
+        if (
+            (has_price and has_count)
+            or ((has_price or has_count) and len(boosters) >= 1 and (has_ad_punct or len(boosters) >= 2))
+            or len(boosters) >= 3
+        ):
+            findings.append(
+                Finding(
+                    "WARN",
+                    "DIALOGUE_PROMO_STUFFING",
+                    start_line,
+                    section,
+                    f"Possible promo-flyer stuffing in spoken dialogue: '{utterance}' — verify whether exact price/count/promo mechanics can move to a physical prop or NLE overlay per commercial brief.",
+                )
+            )
+
+    # 4. Vocal Profile / anti-announcer acoustic direction check in AUDIO
+    if audio_text and not VOCAL_PROFILE_CUES_RE.search(audio_text):
+        findings.append(
+            Finding(
+                "WARN",
+                "DIALOGUE_FLAT_VOICE_SPEC",
+                start_line,
+                section,
+                "AUDIO section includes spoken dialogue without a Vocal Profile or acoustic acting cue (e.g., everyday casual, deadpan restrained, flustered/uneven, documentary/reporter, natural room acoustics, or zero commercial-announcer cadence).",
+            )
+        )
+
+    return True
+
+
 def lint_video_prompt(
     body: str,
     body_lines: list[str],
@@ -795,7 +976,7 @@ def lint_video_prompt(
     section: str,
     expected_sec: float | None,
     findings: list[Finding],
-) -> None:
+) -> bool:
     # 1. Check all 9 uppercase headers in exact order
     positions: dict[str, int] = {}
     for idx, ln in enumerate(body_lines):
@@ -967,6 +1148,9 @@ def lint_video_prompt(
                 )
             )
 
+    # 7. WARN-level dialogue risk checks (cliché, promo stuffing, length tiers, vocal profile)
+    return lint_dialogue_risks(sections, windows, start_line, section, findings)
+
 
 # ---------------------------------------------------------------------------
 # Document Mode Detection & Apparel Linter
@@ -1132,7 +1316,7 @@ def lint_apparel_document(path: Path) -> tuple[list[Finding], dict]:
     raw = path.read_text(encoding="utf-8-sig")
     lines = raw.splitlines()
     findings: list[Finding] = []
-    stats = {"still_prompts": 0, "video_prompts": 0, "node_blocks": 0}
+    stats = {"still_prompts": 0, "video_prompts": 0, "node_blocks": 0, "dialogue_video_prompts": 0}
 
     track_stack: dict[int, str | None] = {1: None, 2: None, 3: None, 4: None}
     section_long_coat = False
