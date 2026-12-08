@@ -96,7 +96,7 @@ Translate the 4-axis brief into a Vidframe Project Lock Sheet using five positiv
    - **Escalation montage canvases**: Enforce `PURE PHYSICAL ACTION & ZERO DIALOGUE LOCK` with rich timestamped dry physical foley ending in `Strictly dry natural ambient foley only.`, keeping cuts cleanly aligned (`3.0s` / `3.2s`) for NLE BGM beat-drops.
 5. **Mandatory Cinema Spec & Lint Gate**:
    - Author the full prompt pack following `references/prompt-spec.md`, `references/still-vs-video-rules.md`, and `references/lipsync-and-timing.md`, keeping character reference sheets isolated per canvas (`- **禁连项**：`).
-   - Run `python scripts/lint_prompt_doc.py "<path-to-prompt-doc.md>"` and resolve all findings to **0 errors, 0 warnings** before delivery.
+   - Run `python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<path-to-prompt-doc.md>"` (or `py -3 "${SKILL_DIR}/scripts/lint_prompt_doc.py"` on Windows if `python` is unavailable) and resolve all findings to **0 errors, 0 warnings** before delivery.
 
 ---
 

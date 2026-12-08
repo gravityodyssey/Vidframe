@@ -61,6 +61,6 @@ AI video models reliably garble dynamic small typography, timestamps, and scroll
 
 ## 4. Fast NLE Rescue Alternative (Zero Re-Generation)
 
-When an existing clip has clean visuals and accurate mouth opening but wrong/missing audio (verified via `scripts/inspect_video.py`), offer the user both paths transparently:
+When an existing clip has clean visuals and accurate mouth opening but wrong/missing audio (verified via `"${SKILL_DIR}/scripts/inspect_video.py"`), offer the user both paths transparently:
 1. **Native re-generation**: Updated 6s prompt with `ZERO EARLY-SPEECH` lock (clean raw asset).
 2. **Zero-cost NLE dub**: Mute the clip in the NLE and align fresh voiceover directly to the exact frame timestamp where mouth opening begins (e.g., `2.40s` or `2.72s`).

@@ -54,12 +54,16 @@ git clone https://github.com/gravityodyssey/Vidframe.git .agents/skills/vidframe
 Requirements: Python 3.10+ (`ffmpeg` and `ffprobe` on `PATH` for video inspection).
 
 ```bash
+# Resolve SKILL_DIR to the vidframe skill directory first (Windows fallback: use `py -3` if `python` is unavailable)
 # Lint a cinema storyboard or apparel mannequin prompt document (auto-detects mode)
-python scripts/lint_prompt_doc.py path/to/storyboard.md
-python scripts/lint_prompt_doc.py path/to/apparel-prompts.md --mode apparel
+python "${SKILL_DIR}/scripts/lint_prompt_doc.py" path/to/storyboard.md
+python "${SKILL_DIR}/scripts/lint_prompt_doc.py" path/to/apparel-prompts.md --mode apparel
 
-# Inspect a generated video clip (overview + 10fps lip close-up + audio timeline)
-python scripts/inspect_video.py path/to/clip.mp4 --out ./inspect_out --preset lips
+# Inspect a generated video clip (overview + 10fps lip close-up + timestamps + framing/border check + audio timeline)
+python "${SKILL_DIR}/scripts/inspect_video.py" path/to/clip.mp4 --out ./inspect_out --preset lips
+
+# Run unit regression tests (zero third-party dependencies)
+python -m unittest discover -s "${SKILL_DIR}/tests" -v
 ```
 
 ---
@@ -118,10 +122,14 @@ git clone https://github.com/gravityodyssey/Vidframe.git .agents/skills/vidframe
 运行环境：Python 3.10+（使用视频诊断脚本时需在 `PATH` 中安装 `ffmpeg` 和 `ffprobe`）。
 
 ```bash
+# 先将 SKILL_DIR 解析为 vidframe 技能所在绝对目录（Windows 若无 python 命令可改用 py -3）
 # 检查影视分镜或服装白瓷人模提示词文档（默认自动识别模式）
-python scripts/lint_prompt_doc.py path/to/storyboard.md
-python scripts/lint_prompt_doc.py path/to/apparel-prompts.md --mode apparel
+python "${SKILL_DIR}/scripts/lint_prompt_doc.py" path/to/storyboard.md
+python "${SKILL_DIR}/scripts/lint_prompt_doc.py" path/to/apparel-prompts.md --mode apparel
 
-# 诊断已生成的视频片段（全景拼图 + 10fps 唇部特写 + 音频时间线）
-python scripts/inspect_video.py path/to/clip.mp4 --out ./inspect_out --preset lips
+# 诊断已生成的视频片段（全景拼图 + 10fps 唇部特写 + 时间戳水印 + 画幅黑边检测 + 音频时间线）
+python "${SKILL_DIR}/scripts/inspect_video.py" path/to/clip.mp4 --out ./inspect_out --preset lips
+
+# 运行零依赖单元测试回归套件
+python -m unittest discover -s "${SKILL_DIR}/tests" -v
 ```

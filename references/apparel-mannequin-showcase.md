@@ -86,8 +86,10 @@ Never repeat the stale fixed sequence (`01 front wide → 02 rear wide → 03 85
 
 When saving an apparel mannequin prompt pack to Markdown, lint it before handoff:
 
+- Set `SKILL_DIR` to the absolute directory containing `SKILL.md` (and `lint_prompt_doc.py` / `inspect_video.py`). On Windows, if `python` is unavailable, rerun with `py -3`.
+
 ```bash
-python scripts/lint_prompt_doc.py "<path-to-apparel-prompts.md>" --mode apparel
+python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<path-to-apparel-prompts.md>" --mode apparel
 ```
 
 Resolve all `[ERROR]` findings (BGM/audio/engine leaks, `< 4s` single I2V duration, `38mm` in video prompts, `floor/podium/plinth/ceiling/stand` in medium/close-ups, menswear turntable/female leaks, unguarded human motion, missing `9:16` locks) and inspect every `[WARN]` item.
