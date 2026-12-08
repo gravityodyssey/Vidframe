@@ -28,7 +28,7 @@ Follow this top-to-bottom layout:
 
 **首帧静态prompt**
 ```text
-<Single rich photorealistic cinema-still paragraph: camera/lens/grain, exact vertical/horizontal framing with x/y percentage regions, subject pose/proportions/materials, grounded contact shadows, lighting direction, zero text/subtitles/watermarks.>
+<Single rich photorealistic cinema-still paragraph: camera/lens/grain, exact vertical/horizontal framing with x/y percentage regions, subject pose/proportions/materials, secondary background figures/animals/reactive props seeded calmly clear of hero (`distinct separate silhouettes`), grounded contact shadows, lighting direction, zero text/subtitles/watermarks.>
 ```
 ```
 

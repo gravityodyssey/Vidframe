@@ -47,6 +47,7 @@ Consult the specialized reference files on demand before drafting:
 
 **Key authoring rules:**
 - **Surgical edits over full rewrites**: When the user likes a shot's framing/lens energy and asks to fix a localized flaw (e.g., background NPC anatomy), preserve the original composition, angle, and stylized lens—patch only the failing detail.
+- **Anti-dead-set 3-layer blocking**: Never leave `>= 2.0s` medium/wide shots as solo hero acting on a frozen set—seed secondary bystanders/patrons/animals and reactive props calmly in frame-0 stills (`distinct separate silhouettes`), then trigger primary action + live secondary reactions + physical environment feedback together in `FIRST FRAME AND BLOCKING`.
 - **Combined canvas sync**: When multiple shots share one video generation canvas, updating any shot's still prompt requires immediately updating the combined video prompt for that canvas.
 - **Clean AI plates + NLE graphics**: Keep news banners, `LIVE` badges, bodycam timestamps, and price overlays out of AI generation; specify a post-production overlay callout (`> **【后期叠加：...】**`) instead.
 
@@ -83,3 +84,8 @@ When a user reports defects in a generated clip (lip-sync lag, clipping, flat ca
 | Audio starts early while mouth stays shut | Calculate Mandarin duration (`~5.5–7.0` syllables/s), size canvas to 6s when needed, and enforce `ZERO EARLY-SPEECH` triple lock across `LOCKS`, `BLOCKING`, and `AUDIO`. |
 | Reference slot cross-contamination | List explicit slot order and `- **禁连项**：` per segment; isolate character sheets, flat angles, old-audio videos, and mismatched visual media styles. |
 | Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
+| Hero acts on a dead/frozen background set | Seed reactive bystanders/patrons/animals & secondary props calmly in frame-0 stills (`distinct separate silhouettes`, safe zones), then trigger all 3 layers in `FIRST FRAME AND BLOCKING` (primary action + live secondary reactions + physical environment feedback; exempt `<= 1.5s` macro/close-ups). |
+
+## Maintainer Sync
+
+When modifying this skill inside its maintainer repository (`origin` pointing to `gravityodyssey/Vidframe.git`), always run `python -m unittest discover -s "${SKILL_DIR}/tests" -v`, commit the changes cleanly, and run `git push origin main` to sync to GitHub.
