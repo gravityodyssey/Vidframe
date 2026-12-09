@@ -14,6 +14,8 @@
 - 第 1 槽：角色设定图（锁定面容与深灰工装质感）
 - **禁连项**：严禁连入旧穿模参考图或带字幕视频。
 
+**镜头内容简述**：前台定场全景，疲惫店员单手扶在铜币桶后站位清晰，远景两名顾客站在哑光灰地砖上。
+
 **首帧静态prompt**
 ```text
 Vertical 9:16 photorealistic cinema still shot on ARRI Alexa Mini LF with 24mm lens, wide establishing frame keeping natural human body proportions inside the optical safe zone (x 20%-80%), two patrons standing firmly on dry satin-matte grey terrazzo tiles, tired arcade clerk behind counter resting one hand behind a heavy brass coin bucket, clean neutral daylight fill, strictly zero subtitles, zero on-screen text, and zero watermarks.

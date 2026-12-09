@@ -65,6 +65,12 @@ Never conjure reactive background humans or animals out of thin air mid-shot in 
 
 **Restraint & Focus Check**: Match blocking density to shot duration and framing. Exempt tight hero close-ups or `<= 1.5s` shock inserts where background life causes clutter; for `2.0–8.0s` establishing, escalation, or commercial shots, keep secondary reactions physically separated from the hero's silhouette and pair them with a `T4.0` focus lock (`strictly zero rack focus`) so the set feels genuinely alive without stealing focus from the hero.
 
+### In-Scene Eye-Lines & Single-Prop Integrity
+
+- **Reserve direct lens stares strictly for hook openers and comedic/commercial payoffs**: Across middle action and escalation shots, direct characters' gazes strictly toward in-scene opponents, props, or action paths (`eye-line locked on partner/object, ZERO camera stare`). Breaking the fourth wall in every consecutive shot turns I2V action into static mugging.
+- **Avoid phantom prop duplication/merging (`防道具合二为一`)**: Never draw a swinging rope/pendulum log paused at one upper corner in Frame 0 while asking the video prompt to sweep it in from the opposite side—I2V models spawn a second moving prop and merge both mid-shot. Anchor single moving props along an unobstructed existing path or use a grounded solid target instead.
+- **Avoid micro-3% static camera drifts**: Unless holding a deliberate deadpan freeze beat after impact, give action shots measurable camera movement (`10–20%` push-in, `15°–22°` low orbital arc, or push-to-impact snap pull-back recoil) rather than locked tripod security-cam framing.
+
 ## 5. Surface Realism & Optical Focus Control
 
 - **Eliminate greasy/plastic AI sheen**: Specify dry satin-matte flooring (`dry satin-matte dark grey terrazzo tiles with soft diffused sheen, zero wet mirror puddles`), natural neutral-warm skin pores (`free of greasy orange-red specular spill`), matte coarse wool weave, and light-absorbing short-pile velvet.

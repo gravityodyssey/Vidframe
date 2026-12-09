@@ -50,12 +50,13 @@ Establish or confirm a concise **Project Lock Sheet** with the user:
 ### Phase 2 — Author Storyboard, Still Prompts & Video Prompts
 
 Consult the specialized reference files on demand before drafting:
-- **Always read [references/prompt-spec.md](references/prompt-spec.md)** before writing or editing any prompt document. Enforce the exact Markdown hierarchy, slot assignments, `- **禁连项**：`, zero blank lines under prompt headers, and all 9 uppercase video prompt blocks.
+- **Always read [references/prompt-spec.md](references/prompt-spec.md)** before writing or editing any prompt document. Enforce the exact Markdown hierarchy, slot assignments, `- **禁连项**：`, mandatory `**镜头内容简述**：` immediately before every `**首帧静态prompt**`, zero blank lines under prompt headers, and all 9 uppercase video prompt blocks.
 - **Read [references/still-vs-video-rules.md](references/still-vs-video-rules.md)** when writing still-frame prompts, stylized wide/fisheye optics, 3D physical interactions (doors/glass/props), multi-layer blocking, or high-impact camera choreography.
 - **Read [references/lipsync-and-timing.md](references/lipsync-and-timing.md)** whenever a shot contains spoken dialogue, Mandarin lip-sync, Vocal Profile direction, or on-screen graphics/overlays. Copy locked Chinese lines from Phase 1.5 **verbatim**—never improvise or pad spoken Chinese inside English prompts.
 
 **Key authoring rules:**
 - **Surgical edits over full rewrites**: When the user likes a shot's framing/lens energy and asks to fix a localized flaw (e.g., background NPC anatomy), preserve the original composition, angle, and stylized lens—patch only the failing detail.
+- **Mandatory still-shot summary (`镜头内容简述`)**: Immediately before every `**首帧静态prompt**` header (outside the ```text code block), write one concise 1–2 sentence `**镜头内容简述**：...` line describing subject positions, eye-lines, core action, and framing so the shot can be reviewed at a glance.
 - **Anti-dead-set 3-layer blocking**: Never leave `>= 2.0s` medium/wide shots as solo hero acting on a frozen set—seed secondary bystanders/patrons/animals and reactive props calmly in frame-0 stills (`distinct separate silhouettes`), then trigger primary action + live secondary reactions + physical environment feedback together in `FIRST FRAME AND BLOCKING`.
 - **Combined canvas sync**: When multiple shots share one video generation canvas, updating any shot's still prompt requires immediately updating the combined video prompt for that canvas.
 - **Clean AI plates + NLE graphics**: Keep news banners, `LIVE` badges, bodycam timestamps, and price overlays out of AI generation; specify a post-production overlay callout (`> **【后期叠加：...】**`) instead.
@@ -93,6 +94,7 @@ When a user reports defects in a generated clip (lip-sync lag, clipping, flat ca
 | Audio starts early while mouth stays shut | Calculate Mandarin duration (`~5.5–7.0` syllables/s), size canvas to 6s when needed, and enforce `ZERO EARLY-SPEECH` triple lock across `LOCKS`, `BLOCKING`, and `AUDIO`. |
 | Cringe ad-copy or announcer-style dialogue | Complete Phase 1.5 (`references/dialogue-director.md`) before Phase 2: silence-first cuts, Voiceprints, commercial prop/NLE decoupling, Motivated Delivery, and a character-matched Vocal Profile (zero commercial announcer cadence). |
 | Reference slot cross-contamination | List explicit slot order and `- **禁连项**：` per segment; isolate character sheets, flat angles, old-audio videos, and mismatched visual media styles. |
+| Missing shot summary or blank-line break | Always place `**镜头内容简述**：...` right above every `**首帧静态prompt**` (outside ```text) and keep zero blank lines immediately beneath prompt headers. |
 | Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
 | Hero acts on a dead/frozen background set | Seed reactive bystanders/patrons/animals & secondary props calmly in frame-0 stills (`distinct separate silhouettes`, safe zones), then trigger all 3 layers in `FIRST FRAME AND BLOCKING` (primary action + live secondary reactions + physical environment feedback; exempt `<= 1.5s` macro/close-ups). |
 

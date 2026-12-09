@@ -49,6 +49,7 @@ class TestCinemaLinter(unittest.TestCase):
         ids = {f.rule_id for f in findings}
         expected = {
             "MISSING_BAN_SLOT",
+            "STILL_MISSING_SUMMARY",
             "HEADER_BLANK_LINE",
             "FISHEYE_NO_PROPORTION_GUARD",
             "STILL_MISSING_ZERO_TEXT",

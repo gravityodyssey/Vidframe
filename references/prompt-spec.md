@@ -27,14 +27,17 @@ Follow this top-to-bottom layout:
 - <辅助参考图及用途>
 - **禁连项**：<必须排除的参考图、人物三件套、旧穿模/带字幕素材、机位污染源>
 
+**镜头内容简述**：<1–2 句中文简述本镜站位布局、核心物理动作、戏内视线朝向与机位高度，方便核对意图，严禁粘入英文提示词块内。>
+
 **首帧静态prompt**
 ```text
-<Single rich photorealistic cinema-still paragraph: camera/lens/grain, exact vertical/horizontal framing with x/y percentage regions, subject pose/proportions/materials, secondary background figures/animals/reactive props seeded calmly clear of hero (`distinct separate silhouettes`), grounded contact shadows, lighting direction, zero text/subtitles/watermarks.>
+<Single rich photorealistic cinema-still paragraph: camera/lens/grain, exact vertical/horizontal framing with x/y percentage regions, subject pose/proportions/materials, in-scene eye-line direction (`reserve lens stare for hook/payoff only`), secondary background figures/animals/reactive props seeded calmly clear of hero (`distinct separate silhouettes`), grounded contact shadows, lighting direction, zero text/subtitles/watermarks.>
 ```
 ```
 
 **Strict formatting rules:**
 - Zero blank lines between `**推荐连接的节点**` and the first `-` bullet.
+- Every `**首帧静态prompt**` section **must** include a concise `**镜头内容简述**：...` line immediately before the `**首帧静态prompt**` header (outside the ```` ```text ```` block).
 - Zero blank lines between `**首帧静态prompt**` and ```` ```text ````.
 - Every still section must include a `- **禁连项**：` line.
 

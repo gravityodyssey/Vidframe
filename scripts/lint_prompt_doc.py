@@ -78,6 +78,11 @@ COVER_SLOP_PATTERNS = [
 
 COVER_HEADING_RE = re.compile(r"(?:封面|thumbnail|cover)", re.IGNORECASE)
 
+STILL_SUMMARY_RE = re.compile(
+    r"(?:镜头(?:内容)?简[述介]|画面(?:内容)?简[述介]|内容简[述介]|shot\s+summary)(?:\s|\*)*[：:](?:\s|\*)*\S+",
+    re.IGNORECASE,
+)
+
 # Dialogue risk-radar patterns (strictly WARN-level review hints; context overrides regex)
 DIALOGUE_CLICHE_PATTERNS = [
     (r"不是[^，。！？\n]{1,12}[，,]?\s*而是", "symmetrical rhetoric (不是……而是)"),
@@ -550,6 +555,7 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
     cur_h2 = "(top)"
     cur_h1_sec = None
     cur_h2_sec = None
+    cur_section_start = 0
 
     i = 0
     n = len(lines)
@@ -562,12 +568,14 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
             cur_h2 = stripped
             cur_h1_sec = parse_heading_canvas_seconds(cur_h1)
             cur_h2_sec = None
+            cur_section_start = i
             i += 1
             continue
 
         if line.startswith("## "):
             cur_h2 = stripped
             cur_h2_sec = parse_heading_canvas_seconds(cur_h2)
+            cur_section_start = i
             i += 1
             continue
 
@@ -630,11 +638,25 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
                 )
                 is_video = kind_key == "视频"
                 is_cover = kind_key == "封面静态" or bool(COVER_HEADING_RE.search(cur_h2))
+                is_first_frame_still = kind_key == "首帧静态" and not is_cover
             else:
                 is_video = stripped == "**视频prompt**"
                 is_cover = stripped == "**封面静态prompt**" or bool(COVER_HEADING_RE.search(cur_h2))
+                is_first_frame_still = stripped == "**首帧静态prompt**" and not is_cover
 
             header_line = i + 1
+            if is_first_frame_still:
+                pre_text = "\n".join(lines[cur_section_start:i])
+                if not STILL_SUMMARY_RE.search(pre_text):
+                    findings.append(
+                        Finding(
+                            "ERROR",
+                            "STILL_MISSING_SUMMARY",
+                            header_line,
+                            cur_h2,
+                            "Missing short shot description ('**镜头内容简述**：...') before '**首帧静态prompt**'.",
+                        )
+                    )
             j = i + 1
             if j < n and lines[j].strip() == "":
                 findings.append(
