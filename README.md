@@ -8,6 +8,8 @@
 
 - **Structured Prompt Spec (`references/prompt-spec.md`)**: Canonical Markdown workflow for Seedance 2.5 & commercial AI video reels—enforcing reference slot assignments, `- **禁连项**：` isolation rules, mandatory `**镜头内容简述**：` short descriptions before every `**首帧静态prompt**`, zero blank lines before prompt blocks, and all 9 uppercase video prompt sections (`GLOBAL STYLE` through `AUDIO`).
 - **Thumbnail & Cover Creative Director (`references/thumbnail-director.md`)**: High-CTR cover framework (MrBeast/Ryan Trahan visual conflict + ARRI photorealism + `160x90 px` readability gate), native `16:9` / `4:3` / `3:4` 3-layer re-blocking, anti-promo-flyer color rules, and `0–4` word copy distillation.
+- **Creative Direction, Color Script & Rhythm (`references/creative-direction.md`)**: Optional Phase 1.2 director framework for new concepts—Visual Thesis, anti-mediocrity 3-angle divergence, Five Anchors, Three-Jobs & Three-Detail laws (banning lazy adjectives), Walter Murch cut priority, Rhythm Ladders with pre-impact pauses, Micro Color Scripts for `LIGHTING`, and independent 6-point Creative QA.
+- **Camera Language & Move Vocabulary (`references/camera-language.md`)**: AI-executable cinematography guide for `OPTICS / CAMERA`—9 look-alike move distinctions (`pan vs. truck`, `zoom vs. dolly`, etc.), 22-move vocabulary, feeling & scene-task cheat sheets (static-first discipline), sealed `Start → End → Speed → Direction` specs, and `9:16` vs. `16:9` ratio physics.
 - **Still vs. Video Discipline (`references/still-vs-video-rules.md`)**: Keeps stylized optical choices (`16mm fisheye`, `18mm worm's-eye`) without warping NPC anatomy, enforces 3D transparent-barrier occlusion solidity, prevents phantom prop hallucination, mandates anti-dead-set 3-layer blocking (seeding background life in stills and driving reactions + environment feedback in video), and guides two-phase dynamic camera choreography.
 - **Dialogue Director (`references/dialogue-director.md`)**: Dedicated Phase 1.5 Chinese dialogue workflow—scene/intent analysis, Character Voiceprints, silence-first cuts, commercial prop/NLE decoupling, three-track drafting, short-form dramaturgy moves (exposition as ammunition, end-weight punchlines, prop-driven trialogue), 6-question anti-cringe audit, syllable review tiers, and prioritized contrastive anti-cringe examples before Phase 2 English prompting.
 - **Lip-Sync, Vocal Profiles & Timing Guardrails (`references/lipsync-and-timing.md`)**: Mandarin spoken-syllable timing budget, non-uniform beat-and-breath pacing, 5 character Vocal Profiles (anti-announcer system), canvas sizing (`5s` / `6s` / `8s`), `ZERO EARLY-SPEECH` triple lock, proactive native-vs-NLE dubbing matrix, and clean AI plate + NLE graphic separation.
@@ -26,6 +28,8 @@ vidframe/
 ├── .gitignore
 ├── references/
 │   ├── prompt-spec.md
+│   ├── creative-direction.md
+│   ├── camera-language.md
 │   ├── dialogue-director.md
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
@@ -78,6 +82,8 @@ python -m unittest discover -s "${SKILL_DIR}/tests" -v
 
 - **结构化提示词规范（`references/prompt-spec.md`）**：面向 Seedance 2.5 与商业 AI 短片的权威 Markdown 编排标准——强制规范参考图槽位分配、`- **禁连项**：` 防串污染隔离规则、每条 `**首帧静态prompt**` 前必附的 `**镜头内容简述**：` 镜头摘要、提示词标题下零空行约束，以及 `GLOBAL STYLE` 至 `AUDIO` 共 9 段大写视频提示词区块。
 - **高点击率封面创意指导（`references/thumbnail-director.md`）**：融合头部创作者视觉冲突策略、ARRI 实拍质感与 `160x90 px` 缩略图可读性门禁，支持 `16:9` / `4:3` / `3:4` 原生三层构图重排、反促销牛皮癣配色规范与 `0–4` 词极简文案提炼。
+- **视觉导演、色彩脚本与节奏设计（`references/creative-direction.md`）**：面向从零构思新片或创意拔高的可选 Phase 1.2 导演体系——涵盖视觉核心命题（Visual Thesis）、反平庸三方案发散、全片五锚定、单镜三责与三细节法则（禁用空泛形容词）、沃尔特·默奇剪辑六原则、含冲击前停顿的节奏阶梯、直接喂给 `LIGHTING` 的轻量色彩脚本，以及与技术 Linter 严格分离的 6 项独立创意审校。
+- **摄影机语言与运镜词典（`references/camera-language.md`）**：面向 `OPTICS / CAMERA` 区块的 AI 可执行运镜速查——涵盖 9 组易混运镜辨析（如 `Pan vs. Truck`、`Zoom vs. Dolly`）、22 种运镜词典、按情绪与场景任务选镜速查表（坚持“静态优先、有动机才动”）、`Start → End → Speed → Direction` 五要素封装规范，以及 `9:16` 竖屏与 `16:9` 横屏画幅物理适配。
 - **静帧与视频物理纪律（`references/still-vs-video-rules.md`）**：在保留 `16mm 鱼眼`、`18mm 低机位广角` 等风格化镜头的同时避免路人肢体畸变，锁定玻璃等 3D 透明障碍物的遮挡前后关系、禁止凭空捏造道具，强制中远景三层立体调度（首帧冷静预埋次层路人/动物/道具，视频同步驱动次层反应与环境物理反馈防背景变摆设），并设计两阶段动态运镜。
 - **中文台词导演工作流（`references/dialogue-director.md`）**：独立 Phase 1.5 中文对白创作门禁——涵盖情境与动作意图分析、角色声纹表（Voiceprint）、静音优先砍词、商业信息“道具/后期优先且服从 Brief 不擅删”剥离、三声道发散、短片高张力对白技法（解说当武器 / 句尾落点 / 三边对话）、6 问反尴尬审校、音节分档审查参考，以及按商业反转 / 热梗伪纪实 / 剧情微短剧排序的成对反尬语料库。
 - **口型同步、声线表演与时序护栏（`references/lipsync-and-timing.md`）**：基于中文口语发音音节测算语速预算、非匀速气口停顿、5 档角色化 `Vocal Profile`（反广告播音腔体系）、画布时长匹配（`5s` / `6s` / `8s`）、`ZERO EARLY-SPEECH` 三重锁、原生直出 vs 后期真声分流策略，以及干净 AI 底片与剪辑软件后期贴片分离。
@@ -96,6 +102,8 @@ vidframe/
 ├── .gitignore
 ├── references/
 │   ├── prompt-spec.md
+│   ├── creative-direction.md
+│   ├── camera-language.md
 │   ├── dialogue-director.md
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md

@@ -26,7 +26,7 @@ Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-
 - **Viral meme mining & Meme-to-Cinema (`"梗百科"` / `"梗指南"` / `"迷因百科"` / `"热梗盘点"`)**: Read **[references/viral-meme-pipeline.md](references/viral-meme-pipeline.md)** first, then execute Cinema Phases 1–3.
 - **Video covers / thumbnails (`16:9`, `4:3`, `3:4`)**: Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first, then run Phase 3 linting before delivery.
 - **Semir (`森马`) / brand apparel 9:16 porcelain-mannequin showcases**: Read **[references/apparel-mannequin-showcase.md](references/apparel-mannequin-showcase.md)** first (overrides 9-block Cinema format), then lint with `python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<doc.md>" --mode apparel`.
-- **Cinema storyboards & I2V videos**: Follow Phases 1 → 1.5 (when dialogue exists) → 2–4 below.
+- **Cinema storyboards & I2V videos**: Follow Phases 1 → 1.2 (optional creative direction for new concepts) → 1.5 (when dialogue exists) → 2–4 below.
 
 ### Phase 1 — Lock Project Non-Negotiables (Before Writing Any Shot)
 
@@ -38,6 +38,11 @@ Establish or confirm a concise **Project Lock Sheet** with the user:
 **Hard guardrails:**
 - Never delete mandatory commercial info or signature beats to solve a timing, lip-sync, or dialogue-naturalness problem—default hard prices/counts to physical props or `> **【后期叠加：...】**` when the brief allows, or expand canvas duration when spoken delivery is brief-mandated.
 - When inheriting an older handoff document or timeline, confirm with the user which prior decisions still apply before cutting or rewriting scenes.
+
+### Phase 1.2 — Creative Direction & Visual Thesis (Optional — New Concepts / Creative Upgrade)
+
+For fresh concepts or when elevating a generic draft (skip for surgical single-shot edits), **read [references/creative-direction.md](references/creative-direction.md)** before locking the shot list:
+- Pitch 2–3 distinct visual treatments to beat the safest chronological default, lock a 1-sentence **Visual Thesis** + **Five Anchors**, plan the **Rhythm Ladder** (with a pre-impact pause), and map a lightweight 3–5 beat **Micro Color Script** for `LIGHTING`.
 
 ### Phase 1.5 — Dialogue Director (Required Whenever Any Shot Has Spoken Lines)
 
@@ -51,6 +56,7 @@ Establish or confirm a concise **Project Lock Sheet** with the user:
 
 Consult the specialized reference files on demand before drafting:
 - **Always read [references/prompt-spec.md](references/prompt-spec.md)** before writing or editing any prompt document. Enforce the exact Markdown hierarchy, slot assignments, `- **禁连项**：`, mandatory `**镜头内容简述**：` immediately before every `**首帧静态prompt**`, zero blank lines under prompt headers, and all 9 uppercase video prompt blocks.
+- **Read [references/camera-language.md](references/camera-language.md)** when selecting motivated camera moves, avoiding look-alike move confusion (`pan vs. truck`, `zoom vs. dolly`), or authoring sealed `Start → End → Speed → Direction` instructions in `OPTICS / CAMERA`.
 - **Read [references/still-vs-video-rules.md](references/still-vs-video-rules.md)** when writing still-frame prompts, stylized wide/fisheye optics, 3D physical interactions (doors/glass/props), multi-layer blocking, or high-impact camera choreography.
 - **Read [references/lipsync-and-timing.md](references/lipsync-and-timing.md)** whenever a shot contains spoken dialogue, Mandarin lip-sync, Vocal Profile direction, or on-screen graphics/overlays. Copy locked Chinese lines from Phase 1.5 **verbatim**—never improvise or pad spoken Chinese inside English prompts.
 
@@ -69,7 +75,7 @@ Before presenting any newly written or edited prompt document to the user, run:
 python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<path-to-prompt-doc.md>"
 ```
 
-Resolve all `[ERROR]` findings (missing blocks, canvas duration mismatch, blank-line violations, missing `禁连项`, lip-sync window overload) and inspect every `[WARN]` item—including dialogue risk alerts (`DIALOGUE_AI_CLICHE`, `DIALOGUE_PROMO_STUFFING`, `DIALOGUE_LONG_UTTERANCE`, `DIALOGUE_DENSITY_HIGH`, `DIALOGUE_FLAT_VOICE_SPEC`).
+Resolve all `[ERROR]` findings (missing blocks, canvas duration mismatch, blank-line violations, missing `禁连项`, lip-sync window overload) and inspect every `[WARN]` item—including dialogue risk alerts (`DIALOGUE_AI_CLICHE`, `DIALOGUE_PROMO_STUFFING`, `DIALOGUE_LONG_UTTERANCE`, `DIALOGUE_DENSITY_HIGH`, `DIALOGUE_FLAT_VOICE_SPEC`). Keep technical linting strictly separate from Creative QA (`references/creative-direction.md` §5: anti-mediocrity, three-jobs, three-details, motivated camera, rhythm, and color continuity).
 
 ### Phase 4 — Evidence-First Video Diagnosis & Polish
 
