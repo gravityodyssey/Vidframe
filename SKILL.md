@@ -45,7 +45,7 @@ Establish or confirm a concise **Project Lock Sheet** with the user:
 1. **Scene & Character Analysis**: define speaker state, dramatic verb, visual no-repeat zone, and subtext.
 2. **Character Voiceprint**: lock per-role length/cadence habits, register boundaries, and Vocal Profile (must pass blind-read distinction).
 3. **Silence-First & Commercial Decoupling**: cut lines that repeat visual action; keep every required commercial detail, prioritizing props/NLE overlays unless the brief mandates spoken delivery.
-4. **Three-Track Generation & Anti-Cringe Review**: generate 3 structurally distinct tracks (`Silence/Minimal`, `Subtext/Contrast`, `Everyday Verisimilitude`), audit via the 5-question red-team checklist, and lock verbatim Chinese lines in a `### 角色声纹与对白定稿` table.
+4. **Three-Track Generation & Anti-Cringe Review**: generate 3 structurally distinct tracks (`Silence/Minimal`, `Subtext/Contrast`, `Everyday Verisimilitude`), apply short-form dramaturgy moves (exposition as ammunition, end-weight punchlines, prop-driven trialogue, beat escalation), audit via the 6-question red-team checklist, and lock verbatim Chinese lines in a `### 角色声纹与对白定稿` table.
 
 ### Phase 2 — Author Storyboard, Still Prompts & Video Prompts
 

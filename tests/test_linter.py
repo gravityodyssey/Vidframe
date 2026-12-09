@@ -264,6 +264,27 @@ AUDIO
             self.assertEqual(stats["dialogue_video_prompts"], 3)
             self.assertEqual(findings, [])
 
+    def test_filler_opener_warns_without_false_positive_on_everyday_wo_juede(self):
+        audio_desc = "Clerk's casual everyday conversational delivery in natural room acoustics with zero commercial-announcer cadence"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            warn_path = Path(tmpdir) / "filler_opener.md"
+            warn_path.write_text(
+                self._build_single_canvas_doc("你知道吗，今天老板真不开了。", audio_desc),
+                encoding="utf-8",
+            )
+            warn_findings, _ = linter.lint_document(warn_path)
+            self.assertEqual([f.level for f in warn_findings], ["WARN"])
+            self.assertEqual([f.rule_id for f in warn_findings], ["DIALOGUE_AI_CLICHE"])
+            self.assertIn("filler throat-clearing opener", warn_findings[0].message)
+
+            clean_path = Path(tmpdir) / "everyday_wo_juede.md"
+            clean_path.write_text(
+                self._build_single_canvas_doc("我觉得行，放柜台上吧。", audio_desc),
+                encoding="utf-8",
+            )
+            clean_findings, _ = linter.lint_document(clean_path)
+            self.assertEqual(clean_findings, [])
+
 
 class TestApparelLinter(unittest.TestCase):
     def test_valid_womenswear_bilingual_headings(self):

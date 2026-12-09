@@ -100,6 +100,10 @@ DIALOGUE_CLICHE_PATTERNS = [
         "stale livestream/internet slang",
     ),
     (r"不仅如此|无疑", "written essay connector"),
+    (
+        r"^(?:我认为|我觉得吧|你知道吗|听我说|老实说|说实话)[，,、\s]?",
+        "filler throat-clearing opener (verify dramatic need)",
+    ),
 ]
 
 DIALOGUE_LITERARY_CONNECTORS_RE = re.compile(r"竟然|仿佛|简直|因此|然而|毕竟|彻底")
