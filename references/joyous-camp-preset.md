@@ -32,7 +32,7 @@ Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9
 | --- | --- | --- |
 | **Bingo 主图** | `D:\AAA-IP\A娃娃账号\人物\Bingo哥\bingo-studio-reference.png` | Primary identity lock (matte-black plush body, smooth bright-red top knob, yellow oval eyes, thick red lips, charcoal 3-piece suit, **no glasses**) |
 | **Bingo 三视图** | `D:\AAA-IP\A娃娃账号\人物\Bingo哥\bingo-three-view-turnaround.png` | Locks `~115 cm` plush proportions, stubby arms, wide rounded feet |
-| **Bingo 表情板** | `D:\AAA-IP\A娃娃账号\人物\Bingo哥\bingo-expression-sheet.png` | Locks **top-left cell** (`厚亮红唇紧闭死鱼眼平视`) for frame-0, impact, and tail hold |
+| **Bingo 表情板** | `D:\AAA-IP\A娃娃账号\人物\Bingo哥\bingo-expression-sheet.png` | Locks **top-left cell** (`厚亮红唇紧闭、冷感淡定平视`) for frame-0, impact, and tail hold |
 | **实景机台** | `D:\AAA-IP\A娃娃账号\11.23\assets\欢乐营夹娃娃机.png` | Dark-navy lower cabinet, glowing pink `JOYOUS CAMP` marquee, hot-pink white-flower interior, yellow plushies + red-plaid-bandana corgi, yellow-trimmed `{ JOYOUS CAMP }` deck with pink joystick & white round button |
 | **机台四视图** | `D:\AAA-IP\A娃娃账号\11.23\assets\欢乐营抓娃娃机四视图.png` | Multi-angle or outdoor standalone claw machine scenes |
 | **门店浅粉内景** | `D:\AAA-IP\A娃娃账号\11.23\assets\粉彩粉色毛绒玩具店 interior.png` | Optional Slot 5 for pastel blush-pink plush shelves & dry cream-grey terrazzo floor |
