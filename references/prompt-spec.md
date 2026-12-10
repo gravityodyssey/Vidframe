@@ -116,3 +116,4 @@ Prevent style, character, angle, and audio cross-contamination:
    > **【后期叠加：<贴片名称> · `X.XX 秒`】**
    > 在成片 `00:XX.XX–00:XX.XX` 由剪辑软件无损叠加 `<具体文字/角标>`，100% 规避模型生出乱码文字。
    ```
+6. **Aspect-Ratio Slot-1 Anchor (`第 1 槽画幅锁死`)**: Always place a reference image whose native aspect ratio matches the target canvas (`9:16` / `3:4` vertical) in **Slot 1**, and push `16:9` horizontal turnaround sheets to trailing auxiliary slots (plus remind the user to lock the generator's output aspect ratio) so horizontal sheets never pull a vertical generation into `16:9`.

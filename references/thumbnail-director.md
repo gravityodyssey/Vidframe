@@ -64,7 +64,7 @@ Never crop blindly across ratios—re-block spacing natively per deliverable:
 - **Anti-Casino / Anti-Flyer Rule**: Never isolate the hero against an artificial dark void beside metallic brushed-gold numbers, green gambling baize, or piled discount banners—use real environmental negative space (open dusk sky, sunlit street, or clean institutional concrete) so the cover reads like theatrical cinema key art, not spam ads.
 
 ### F. Emotional Truth Over Clickbait Clichés
-- Match facial emotion cleanly to the story (`deadpan humor`, quiet tension, disbelief, cold confidence). **Never** default to exaggerated YouTube open-mouth shock faces unless genuinely warranted.
+- Match facial emotion cleanly to the story (`deadpan humor`, quiet tension, disbelief, cold confidence). **Never** default to exaggerated YouTube open-mouth shock faces unless genuinely warranted. For cheerful/playful mascot IPs, preserve their natural confident/amused expression from official turnarounds rather than overriding with a stern closed-mouth glare that turns plush lips into a gloomy downturned frown.
 
 ---
 

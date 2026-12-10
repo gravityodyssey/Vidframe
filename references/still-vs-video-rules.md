@@ -36,6 +36,10 @@ Before writing an I2V prompt from a fixed start frame, inspect the start-frame i
 3. **Remaining movement headroom (Never dead-freeze props)**:
    - **Anti-pattern**: Start frame shows doors already open `~78°`; prompt overcorrects with *"keep doors completely wide open shifting only a fraction"* and the character passively drops their arm. Result: dead stroll with zero impact.
    - **Positive pattern**: Measure the remaining physical gap (`~78°` open still leaves `15°–25°` before touching flanking cabinets). Drive explosive motion **strictly in the unobstructed outward direction** (`SHOVE both open glass doors violently FURTHER OUTWARD 78° -> 102° until the metal frames slam into the cabinet bumpers with a crisp 2–3° elastic rebound`), while forbidding inward closing across bodies.
+4. **Visible Exit / Cavity Verification (`先验洞口，再写下落`)**:
+   - Never instruct an object to drop *into* or *out of* a sealed container (e.g., a plushie dropping down a claw machine's prize chute) unless an unobstructed drop hole or chute is visibly present in Frame 0. When a cabinet is packed solid with no visible exit, keep the object safely lifted and suspended behind the sealed glass (`strictly behind the front glass, never dropping downward`) so it never clips through glass or console panels.
+5. **Mascot / Short-Limb Frame-0 Pose Respect (`顺应首帧短手体态`)**:
+   - For short-limbed plush mascots (`~115 cm`), never force unnatural mid-motion contortions that contradict Frame 0 (such as swinging straight hanging arms behind the back while running at high speed); keep limbs aligned with Frame 0 or use unobstructed side gestures, and never dip the camera to foot-only close-ups that crop the mascot's head out of frame.
 
 ## 3. High-Impact Two-Phase Camera Choreography
 

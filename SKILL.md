@@ -105,6 +105,8 @@ When a user reports defects in a generated clip (lip-sync lag, clipping, flat ca
 | Missing shot summary or blank-line break | Always place `**镜头内容简述**：...` right above every `**首帧静态prompt**` (outside ```text) and keep zero blank lines immediately beneath prompt headers. |
 | Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
 | Hero acts on a dead/frozen background set | Seed reactive bystanders/patrons/animals & secondary props calmly in frame-0 stills (`distinct separate silhouettes`, safe zones), then trigger all 3 layers in `FIRST FRAME AND BLOCKING` (primary action + live secondary reactions + physical environment feedback; exempt `<= 1.5s` macro/close-ups). |
+| Vertical 9:16/3:4 shot flips to 16:9 | Place a native vertical reference in Slot 1, push `16:9` turnarounds to trailing auxiliary slots, and explicitly lock generator output aspect ratio. |
+| Plushie clips through sealed glass / mascot frown or cropped head | Verify visible exit holes in Frame 0 before writing drops (otherwise lift/hold behind sealed glass); respect Frame-0 short-limb poses, ban coin-stomping foot close-ups, and never use `死鱼眼` or frown-inducing closed-lip overrides. |
 
 ## Maintainer Sync
 

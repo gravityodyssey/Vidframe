@@ -38,6 +38,8 @@ Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9
 | **门店浅粉内景** | `D:\AAA-IP\A娃娃账号\11.23\assets\粉彩粉色毛绒玩具店 interior.png` | Optional Slot 5 for pastel blush-pink plush shelves & dry cream-grey terrazzo floor |
 | **局部特写（按需）** | `D:\AAA-IP\A娃娃账号\11.23\assets\粉彩抓娃娃机控制面板特写.png` / `三视角格纹围巾柯基玩偶展台.png` | Only when shooting dedicated control-panel or corgi-prize close-ups |
 
+- **Vertical-First Slot Anchor**: Always place native vertical assets (`粉彩粉色毛绒玩具店 interior.png` `941×1672`, `bingo-studio-reference.png` `1086×1448`, `欢乐营夹娃娃机.png` `1024×1536`) in Slots 1–3 for `9:16` / `3:4` shots; never place `16:9` `bingo-three-view-turnaround.png` (`1664×936`) or horizontal `欢乐营抓娃娃机四视图.png` in Slot 1 of a vertical generation.
+
 ---
 
 ## 4. Verbatim Bingo 哥 Identity & Vocal Locks
@@ -54,6 +56,10 @@ Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9
   1. `0.00s` to `~2.00–2.35s`: `ZERO EARLY-SPEECH`, thick red plush lips sealed shut during incoming prop impact + deadpan glance + turn back to camera.
   2. Speaking window (`~2.05/2.35s` to `~7.00/7.20s`): Frame-accurate thick-red-lip articulation, matching verbatim Chinese lines with short natural beats (`0.10–0.15s`).
   3. Tail buffer (`>= 0.80s` to `8.00s`): Sealed-lip stone-cold deadpan stare through the final frame.
+
+### Expression, Store Payoff & Occlusion Guardrails
+- **Expression & Anti-Frown Guardrail**: **Never** use `死鱼眼` (`dead-fish eyes`). For covers/thumbnails or when matching the smiling turnaround, preserve Bingo 哥's **bright alert yellow oval eyes, slightly raised black eyebrows, and relaxed playful confident smile**—never force `lips firmly sealed shut` + gloomy `deadpan` over a smiling reference (which warps thick red lips into a sad downturned frown). For pre-speech video silence windows (`0.00–~1.85s`), specify `calm, alert yellow eyes and neutral gently closed red lips` (`冷感淡定平视`, zero downturned frown).
+- **Store Payoff & Sealed-Glass Guardrail**: Never stage Bingo 哥 stomping/kicking coins or dipping the camera to shoe-only close-ups that crop his head; prefer a clean **match-action right-hand console tap** with both feet stationary. Keep the motorized steel claw and plushies **100% sealed inside the front glass** (lift and hold suspended inside upper glass—never drop downward through a non-existent prize chute).
 
 ### Universal `禁连项` (Mandatory in Every Node Block)
 - **Never wire** old GTA-era images (gold-rimmed glasses or orange jumpsuit).

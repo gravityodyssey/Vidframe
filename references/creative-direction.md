@@ -54,6 +54,12 @@ Before writing dialogue or camera moves, establish **power geometry** and **1-se
 - **Power signals**: Standing dominates seated; doorway figure controls exit; character behind glass/reflection is psychologically distant; wide negative space isolates; shared frame without eye contact exposes broken intimacy.
 - **Spatial geography lock**: Always keep left-to-right screen direction, threat/exit vector, and eye-line matches consistent across cuts (`e.g., Customer enters left-to-right; Clerk faces left behind steel counter; Exit door stays frame-left`). Never trade spatial readability for random whip-pans.
 
+### D. Originality, Vertical Subject Budget & Platform/Brand Safety
+
+- **Reference Inspiration ≠ Content Copying (`参考图只取内核，严禁照抄`)**: When the user shares viral reference screenshots or clips, extract only the comedic logic, contrast structure, or rhythm—never copy the reference's specific gag, prop, or scene setup verbatim.
+- **9:16 / 3:4 Vertical Subject Budget (`竖屏前景主体上限`)**: Limit narrow vertical frames to **1 dominant visual conflict and at most 2–3 cleanly separated foreground/midground subjects**; omit secondary mascots or observers whenever a cleaner 1–2 subject composition reads faster and avoids visual clutter.
+- **Platform-Safe & Brand-Safe Escalation**: Avoid gratuitous fistfights or beatings that trigger platform violence throttling, and never stage destructive gags (such as flying projectiles smashing a client storefront or stomping on brand merchandise/tokens).
+
 ---
 
 ## 3. Rhythm Ladder, Edit Priority & Audio Bridges
