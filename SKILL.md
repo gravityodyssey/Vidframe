@@ -5,10 +5,11 @@ description: >-
   storyboards, writing or fixing cringe Chinese dialogue ("台词尴尬"/"对白重写"),
   authoring or debugging Seedance 2.5 / I2V cinema prompts, designing video
   covers (16:9, 4:3, 3:4), creating 9:16 Semir (森马) porcelain-mannequin
-  apparel showcases, or fixing NPC warping, clipping, weak motion, lip-sync
+  apparel showcases, producing Joyous Camp ("娃娃集合营" / "Bingo哥") 9:16
+  commercial shorts, or fixing NPC warping, clipping, weak motion, lip-sync
   desync, 9:16 black bars, or AI text garbling. Also trigger on "Vidframe",
-  "热梗盘点", "白瓷人模", "首帧静态prompt", "封面静态prompt", "视频prompt",
-  "台词定稿", or "补镜".
+  "热梗盘点", "白瓷人模", "娃娃集合营", "Bingo哥", "首帧静态prompt",
+  "封面静态prompt", "视频prompt", "台词定稿", or "补镜".
 ---
 
 # Vidframe — AI Cinema Video, Thumbnail & Prompt Director
@@ -26,6 +27,7 @@ Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-
 - **Viral meme mining & Meme-to-Cinema (`"梗百科"` / `"梗指南"` / `"迷因百科"` / `"热梗盘点"`)**: Read **[references/viral-meme-pipeline.md](references/viral-meme-pipeline.md)** first, then execute Cinema Phases 1–3.
 - **Video covers / thumbnails (`16:9`, `4:3`, `3:4`)**: Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first, then run Phase 3 linting before delivery.
 - **Semir (`森马`) / brand apparel 9:16 porcelain-mannequin showcases**: Read **[references/apparel-mannequin-showcase.md](references/apparel-mannequin-showcase.md)** first (overrides 9-block Cinema format), then lint with `python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<doc.md>" --mode apparel`.
+- **Joyous Camp (`娃娃集合营` / `Bingo哥`) 9:16 shorts**: Read **[references/joyous-camp-preset.md](references/joyous-camp-preset.md)** first (locks official Bingo 哥 identity, vocal profile, local asset paths, offer rules, and Hook-reuse fast track without scanning historical folders), then follow Format A (preset + `prompt-spec.md` + lint) or Format B (full Cinema Phases).
 - **Cinema storyboards & I2V videos**: Follow Phases 1 → 1.2 (optional creative direction for new concepts) → 1.5 (when dialogue exists) → 2–4 below.
 
 ### Phase 1 — Lock Project Non-Negotiables (Before Writing Any Shot)

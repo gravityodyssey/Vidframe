@@ -14,6 +14,7 @@
 - **Dialogue Director (`references/dialogue-director.md`)**: Dedicated Phase 1.5 Chinese dialogue workflow—scene/intent analysis, Character Voiceprints, silence-first cuts, commercial prop/NLE decoupling, three-track drafting, short-form dramaturgy moves (exposition as ammunition, end-weight punchlines, prop-driven trialogue), 6-question anti-cringe audit, syllable review tiers, and prioritized contrastive anti-cringe examples before Phase 2 English prompting.
 - **Lip-Sync, Vocal Profiles & Timing Guardrails (`references/lipsync-and-timing.md`)**: Mandarin spoken-syllable timing budget, non-uniform beat-and-breath pacing, 5 character Vocal Profiles (anti-announcer system), canvas sizing (`5s` / `6s` / `8s`), `ZERO EARLY-SPEECH` triple lock, proactive native-vs-NLE dubbing matrix, and clean AI plate + NLE graphic separation.
 - **Apparel Porcelain-Mannequin Showcase (`references/apparel-mannequin-showcase.md`)**: Minimal node-canvas workflow for Semir (`森马`) & commercial 9:16 apparel showcases (`5 stills → 5 × >=4s action-first I2V + 15s 5-shot Seedance 2.5`, zero BGM), separating womenswear (circular travertine turntable + female BJD) from menswear (static rectangular slate-and-steel plinth + monochrome sculpted male mannequin), enforcing hero-outerwear dominance, non-templated choreography, hair/hem/stand anti-defect locks, and strict `9:16` pixel hygiene.
+- **Joyous Camp Brand Preset (`references/joyous-camp-preset.md`)**: Token-saving fast-track preset for Joyous Camp (`娃娃集合营`) & Bingo 哥 9:16 commercial shorts—locking canonical local asset paths, verbatim Bingo 哥 plush identity & deadpan vocal profile, offer/NLE overlay rules, universal `禁连项` isolation, and a direct 2-shot Hook-reuse blueprint without re-scanning historical project folders.
 - **Viral Meme Discovery & Meme-to-Cinema Pipeline (`references/viral-meme-pipeline.md`)**: Operational workflow for mining `< 15`-day trending memes from live video encyclopedias (`Bilibili` / `YouTube` + non-bypass triangulation for gated platforms), verifying true origins with a time-boxed 3-tier protocol, deconstructing memes across four axes (`lineage`, `audio/BGM`, `derivative taxonomy`, `fatigue`), and translating viral lore into IP-safe deadpan ARRI cinema storyboards with clean-plate NLE overlays.
 - **Automated Verification Scripts (`scripts/`)**:
   - `scripts/inspect_video.py`: FFmpeg/FFprobe diagnostic inspector producing `5fps` overview grids, `10fps` lip/face/custom ROI close-up grids, extracted `audio.mp3`, and exact `0.001s` active sound intervals + `0.1s` RMS dB timeline.
@@ -33,6 +34,7 @@ vidframe/
 │   ├── dialogue-director.md
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
+│   ├── joyous-camp-preset.md
 │   ├── still-vs-video-rules.md
 │   ├── lipsync-and-timing.md
 │   └── viral-meme-pipeline.md
@@ -88,6 +90,7 @@ python -m unittest discover -s "${SKILL_DIR}/tests" -v
 - **中文台词导演工作流（`references/dialogue-director.md`）**：独立 Phase 1.5 中文对白创作门禁——涵盖情境与动作意图分析、角色声纹表（Voiceprint）、静音优先砍词、商业信息“道具/后期优先且服从 Brief 不擅删”剥离、三声道发散、短片高张力对白技法（解说当武器 / 句尾落点 / 三边对话）、6 问反尴尬审校、音节分档审查参考，以及按商业反转 / 热梗伪纪实 / 剧情微短剧排序的成对反尬语料库。
 - **口型同步、声线表演与时序护栏（`references/lipsync-and-timing.md`）**：基于中文口语发音音节测算语速预算、非匀速气口停顿、5 档角色化 `Vocal Profile`（反广告播音腔体系）、画布时长匹配（`5s` / `6s` / `8s`）、`ZERO EARLY-SPEECH` 三重锁、原生直出 vs 后期真声分流策略，以及干净 AI 底片与剪辑软件后期贴片分离。
 - **9:16 服装白瓷人模展示工作流（`references/apparel-mannequin-showcase.md`）**：面向森马（Semir）及商业服装的极简节点画布工作流（`5 张 9:16 静帧首帧图 → 5 条 >=4s 动作优先独立 I2V + 1 条 15s 五镜直出 Seedance 2.5`，零 BGM），严格隔离**女装**（可旋转圆弧米色洞石展台 + 女 BJD 白瓷人模）与**男装**（固定静止的深灰板岩配拉丝不锈钢矩形地台 + 单色雕塑感男白瓷人模），确保中近景以主推外套工艺为核心、拒绝固定五镜模板、防范发丝穿模 / 下摆穿帮 / 衍生零售衣架杆，并严格锁定原生 `9:16` 满画幅像素。
+- **娃娃集合营系列快轨预设（`references/joyous-camp-preset.md`）**：面向「娃娃集合营 / Bingo 哥」9:16 商业短片的省时省 Token 预设——集中锁死官方本地资产路径、Bingo 哥实体毛绒外貌与冷面死鱼眼声纹、`59.9元/1100币` 后期叠加规范、通用 `禁连项` 及 2 镜爆款 Hook 接镜模板，开新片无需反复检索历史项目目录。
 - **热点梗发掘与爆款转影视工作流（`references/viral-meme-pipeline.md`）**：面向近半个月时效热梗的端到端发掘与二创转化机制——覆盖 B 站 / YouTube 实时“梗百科 / 梗指南 / 迷因百科”精准时间窗检索与登录墙合规交叉溯源、防幻觉防超时的三层验证漏斗、四维热梗拆解框架（起源合流 / 音画节奏 / 二创流派矩阵 / 疲劳周期），以及将抽象网梗升维为低乱码、无版权风险、适配爆款 BGM 卡点的电影级写实 AI 分镜。
 - **自动化验证与诊断脚本（`scripts/`）**：
   - `scripts/inspect_video.py`：基于 FFmpeg/FFprobe 的视频诊断工具，可输出 `5fps` 全景拼图、`10fps` 唇部 / 面部 / 自定义区域（ROI）特写拼图、提取后的 `audio.mp3`，以及 `0.001s` 精度发声区间与 `0.1s` RMS 分贝时间线。
@@ -107,6 +110,7 @@ vidframe/
 │   ├── dialogue-director.md
 │   ├── thumbnail-director.md
 │   ├── apparel-mannequin-showcase.md
+│   ├── joyous-camp-preset.md
 │   ├── still-vs-video-rules.md
 │   ├── lipsync-and-timing.md
 │   └── viral-meme-pipeline.md
