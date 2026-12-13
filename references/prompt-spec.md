@@ -19,6 +19,8 @@ Follow this top-to-bottom layout:
 
 ## 2. Still-Frame Section Format
 
+When Midjourney is selected, apply [the MJ still handoff](midjourney-stills.md) inside this format. Put attachment roles in node bullets and the MJ suffix inside the still fence. Rebuild video slots from approved images.
+
 ```markdown
 ## 镜头 1 首帧｜<简明镜头标题>（9:16 · 新生成 / 直接复用）
 

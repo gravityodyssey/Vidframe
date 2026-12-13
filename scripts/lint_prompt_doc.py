@@ -550,6 +550,60 @@ def extract_dialogue_windows_for_video(
 # ---------------------------------------------------------------------------
 
 
+# Midjourney flags belong to the still, never to the downstream Seedance prompt.
+MJ_FLAG = re.compile(
+    r"(?<!\S)--(aspect|ar|version|v|niji|sref|sw|sv|iw|oref|ow|cref|cw|edit|"
+    r"raw|stylize|s|chaos|c|weird|w|seed|profile|p|thinking|quality|q|turbo|"
+    r"draft|tile|hd|sd|fast|relax|no|repeat|r|stealth|public|exp)(?=\s|$)",
+    re.IGNORECASE,
+)
+
+
+def lint_mj_flags(
+    body: str, line: int, section: str, findings: list[Finding], *,
+    video: bool, apparel: bool = False,
+) -> None:
+    """Check explicit MJ suffixes. No inference about unseen UI selections."""
+    matches = list(MJ_FLAG.finditer(body))
+    if not matches:
+        return
+    flags = [m[1].lower() for m in matches]
+    if video:
+        findings.append(Finding(
+            "ERROR", "MJ_VIDEO_FLAGS", line + body[:matches[0].start()].count("\n"),
+            section, f"Move Midjourney flags ({matches[0][0]}) to the still prompt.",
+        ))
+        return
+
+    def error(code: str, message: str) -> None:
+        findings.append(Finding("ERROR", code, line, section, message))
+
+    models = re.findall(r"(?<!\S)--(v|version|niji)\s+(\d+(?:\.\d+)?)(?=\s|$)", body, re.I)
+    if len(models) > 1:
+        error("MJ_MODEL_CONFLICT", "Select a single Midjourney or Niji model.")
+    if any(key.lower() != "niji" and value in {"9", "9.0"} for key, value in models):
+        old = set(flags) & {"quality", "q", "oref", "ow", "cref", "cw", "turbo"}
+        if old:
+            error("MJ_V9_LEGACY", f"V9 does not accept: {', '.join(sorted(old))}.")
+    if "edit" in flags and "tile" in flags:
+        error("MJ_EDIT_TILE", "Run editing and tiling separately.")
+
+    ratios = re.findall(r"(?<!\S)--(?:ar|aspect)\s+([1-9]\d{0,8}):([1-9]\d{0,8})(?=\s|$)", body, re.I)
+    targets = re.findall(r"(?<![\d:])([1-9]\d{0,8})[:：]([1-9]\d{0,8})(?![\d:])", section)
+    target = ("9", "16") if apparel else (targets[0] if len(targets) == 1 else None)
+    if len(ratios) != flags.count("ar") + flags.count("aspect") or len(ratios) > 1:
+        error("MJ_RATIO", "Use one --ar W:H with positive integers.")
+    elif ratios and target:
+        w, h = ratios[0]
+        if int(w) * int(target[1]) != int(h) * int(target[0]):
+            error("MJ_RATIO", f"Requested {w}:{h}, expected {target[0]}:{target[1]}.")
+    elif target and models and not ratios:
+        findings.append(Finding(
+            "WARN", "MJ_RATIO_MISSING", line, section,
+            f"Specify --ar {target[0]}:{target[1]} or verify the selected UI aspect ratio.",
+        ))
+
+
 def lint_document(path: Path) -> tuple[list[Finding], dict]:
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     findings: list[Finding] = []
@@ -717,6 +771,7 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
 
             body_lines = lines[code_start:k]
             body = "\n".join(body_lines)
+            lint_mj_flags(body, code_start + 1, cur_h2, findings, video=is_video)
 
             if not is_video:
                 stats["still_prompts"] += 1
@@ -1413,6 +1468,9 @@ def lint_apparel_document(path: Path) -> tuple[list[Finding], dict]:
                 )
                 and not bool(re.search(r"视频节点|合并|直出", cur_heading))
             )
+
+            if is_still or is_i2v or is_merged:
+                lint_mj_flags(body, line_no, cur_heading, findings, video=not is_still, apparel=True)
 
             if is_still:
                 stats["still_prompts"] += 1

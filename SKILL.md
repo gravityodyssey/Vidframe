@@ -4,7 +4,8 @@ description: >-
   Use when mining viral "梗百科"/"梗指南"/"迷因百科" memes into AI short-film
   storyboards, writing or fixing cringe Chinese dialogue ("台词尴尬"/"对白重写"),
   authoring or debugging Seedance 2.5 / I2V cinema prompts, designing video
-  covers (16:9, 4:3, 3:4), creating 9:16 Semir (森马) porcelain-mannequin
+  covers (16:9, 4:3, 3:4), preparing Midjourney (MJ) stills, references or
+  first frames for these workflows, creating 9:16 Semir (森马) porcelain-mannequin
   apparel showcases, producing Joyous Camp ("娃娃集合营" / "Bingo哥") 9:16
   commercial shorts, or fixing NPC warping, clipping, weak motion, lip-sync
   desync, 9:16 black bars, or AI text garbling. Also trigger on "Vidframe",
@@ -23,6 +24,8 @@ Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-
 **Script Path Convention:** Retain the absolute directory containing this `SKILL.md` as `SKILL_DIR` and invoke all tools as `python "${SKILL_DIR}/scripts/..."` (never assume workspace CWD; on Windows, use `py -3` if `python` is unavailable).
 
 ### Branch Check — Select One Workflow Route
+
+**Optional Midjourney stills (MJ 首帧 / 封面 / 参考图)**: When requested or locked for the project, keep the route below and apply [references/midjourney-stills.md](references/midjourney-stills.md) at the still stage, including covers, apparel and brand presets. Map source roles separately from downstream video slots. Deliver only the requested stages. For a first frame alone, use the still section of [references/prompt-spec.md](references/prompt-spec.md). Keep all MJ flags out of video blocks. Without MJ, preserve the original workflow.
 
 - **Viral meme mining & Meme-to-Cinema (`"梗百科"` / `"梗指南"` / `"迷因百科"` / `"热梗盘点"`)**: Read **[references/viral-meme-pipeline.md](references/viral-meme-pipeline.md)** first, then execute Cinema Phases 1–3.
 - **Video covers / thumbnails (`16:9`, `4:3`, `3:4`)**: Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first, then run Phase 3 linting before delivery.

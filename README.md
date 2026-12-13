@@ -6,6 +6,8 @@
 
 ## Features
 
+- **[Midjourney stills](references/midjourney-stills.md)** for cinema, covers, apparel and brand presets. Keep MJ flags on the image side. The existing linter checks explicit canvas ratios, V9 conflicts and leakage into video prompts. [Worked handoff](references/midjourney-example.md).
+
 - **Structured Prompt Spec (`references/prompt-spec.md`)**: Canonical Markdown workflow for Seedance 2.5 & commercial AI video reels—enforcing reference slot assignments, `- **禁连项**：` isolation rules, mandatory `**镜头内容简述**：` short descriptions before every `**首帧静态prompt**`, zero blank lines before prompt blocks, and all 9 uppercase video prompt sections (`GLOBAL STYLE` through `AUDIO`).
 - **Thumbnail & Cover Creative Director (`references/thumbnail-director.md`)**: High-CTR cover framework (MrBeast/Ryan Trahan visual conflict + ARRI photorealism + `160x90 px` readability gate), native `16:9` / `4:3` / `3:4` 3-layer re-blocking, anti-promo-flyer color rules, and `0–4` word copy distillation.
 - **Creative Direction, Color Script & Rhythm (`references/creative-direction.md`)**: Optional Phase 1.2 director framework for new concepts—Visual Thesis, anti-mediocrity 3-angle divergence, Five Anchors, Three-Jobs & Three-Detail laws (banning lazy adjectives), Walter Murch cut priority, Rhythm Ladders with pre-impact pauses, Micro Color Scripts for `LIGHTING`, and independent 6-point Creative QA.
@@ -29,6 +31,8 @@ vidframe/
 ├── .gitignore
 ├── references/
 │   ├── prompt-spec.md
+│   ├── midjourney-stills.md
+│   ├── midjourney-example.md
 │   ├── creative-direction.md
 │   ├── camera-language.md
 │   ├── dialogue-director.md
@@ -82,6 +86,8 @@ python -m unittest discover -s "${SKILL_DIR}/tests" -v
 
 ### 核心功能
 
+- **[Midjourney 静帧工作流](references/midjourney-stills.md)**。指定 MJ 后沿用原有分支，区分灵感图、风格和编辑附件，仅将验收后的成图接入视频。质检脚本检查画幅、V9 参数冲突与视频块中的 MJ 参数。[查看首帧、视频与封面联动样例](references/midjourney-example.md)。
+
 - **结构化提示词规范（`references/prompt-spec.md`）**：面向 Seedance 2.5 与商业 AI 短片的权威 Markdown 编排标准——强制规范参考图槽位分配、`- **禁连项**：` 防串污染隔离规则、每条 `**首帧静态prompt**` 前必附的 `**镜头内容简述**：` 镜头摘要、提示词标题下零空行约束，以及 `GLOBAL STYLE` 至 `AUDIO` 共 9 段大写视频提示词区块。
 - **高点击率封面创意指导（`references/thumbnail-director.md`）**：融合头部创作者视觉冲突策略、ARRI 实拍质感与 `160x90 px` 缩略图可读性门禁，支持 `16:9` / `4:3` / `3:4` 原生三层构图重排、反促销牛皮癣配色规范与 `0–4` 词极简文案提炼。
 - **视觉导演、色彩脚本与节奏设计（`references/creative-direction.md`）**：面向从零构思新片或创意拔高的可选 Phase 1.2 导演体系——涵盖视觉核心命题（Visual Thesis）、反平庸三方案发散、全片五锚定、单镜三责与三细节法则（禁用空泛形容词）、沃尔特·默奇剪辑六原则、含冲击前停顿的节奏阶梯、直接喂给 `LIGHTING` 的轻量色彩脚本，以及与技术 Linter 严格分离的 6 项独立创意审校。
@@ -105,6 +111,8 @@ vidframe/
 ├── .gitignore
 ├── references/
 │   ├── prompt-spec.md
+│   ├── midjourney-stills.md
+│   ├── midjourney-example.md
 │   ├── creative-direction.md
 │   ├── camera-language.md
 │   ├── dialogue-director.md
