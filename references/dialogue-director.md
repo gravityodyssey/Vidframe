@@ -2,17 +2,17 @@
 
 Independent Chinese dialogue directing workflow for commercial short-form AI films, deadpan meme adaptations, mockumentaries, and narrative micro-dramas.
 
-**Core principle:** Spoken Chinese dialogue is a distinct creative craft, not a string plugged into an English camera prompt. Lock character voiceprints, silence-first cuts, subtext, and anti-cringe review in a dedicated Chinese pass (**Phase 1.5**) before authoring the 9-block English Seedance prompts in Phase 2—separating dramatic writing from cinematography/timing engineering and keeping pre-production revision cheap.
+## 1. 三个独立入口
 
----
+- 写作仅在新写或要求改写时用。先听人物身份、关系和权力如何改变用词，再选下方技巧。普通句直接给一版。
+- 审稿只标具体问题及影响。查广告腔、套话、解释过量、同声同气、人设偏差、重复、表演情绪、卖点堆砌及时间容量。未授权不改定稿。
+- 执行跳过写作和审稿，逐字保留原文及说话人。按 lipsync-and-timing.md 定发声窗口、动机、眼神、呼吸、停顿、嘴型、语气、听者反应与声音远近。
 
-## 1. Phase 1.5 — Six-Step Dialogue Director Pipeline
-
-Run this workflow whenever a project contains spoken dialogue (skip for pure-action or zero-dialogue reels):
+以下步骤可单独选用，表格仅供复杂交付。
 
 ### Step 1 — Scene & Character Analysis (情境与动作意图)
 
-Before drafting a single line, fill this 4-column card for every speaking beat:
+For difficult exchanges, consider this card:
 
 | Field | Requirement | Forbidden Default |
 | --- | --- | --- |
@@ -27,13 +27,13 @@ Add a brief Voiceprint per speaking role in the Project Lock Sheet:
 - **Typical sentence length & cadence**: e.g., terse `4–8` char bursts vs. rambling run-on justifications.
 - **Vocabulary & syntax fingerprint (词汇与语法指印)**: concrete nouns/verbs reveal occupation and domain knowledge (e.g., an arcade clerk says `"清币口"`, `"补币"`, `"下班"` rather than `"收益"`, `"性价比"`); modifiers, active/passive voice, and modals reveal personality and stance.
 - **Register & syntax boundaries**: which phrasing fits their job/age/patience, and what they would *never* say (e.g., a bored clerk never uses rhetorical ad slogans; a deadpan cop states procedure without cracking jokes).
-- **Vocal Profile**: assign one of the 5 profiles in `references/lipsync-and-timing.md` (`Everyday Casual`, `Deadpan Restrained`, `Emotionally Unsteady`, `Documentary / Reporter`, `Deadpan-Earnest Comedy`).
+- **Vocal Profile**: consider one of the 5 profiles in `references/lipsync-and-timing.md` (`Everyday Casual`, `Deadpan Restrained`, `Emotionally Unsteady`, `Documentary / Reporter`, `Deadpan-Earnest Comedy`).
 
 **Blind-Read & Swap-Speaker Gate:** Cover the speaker names and read every line in sequence—if two characters sound interchangeable, rewrite until each voice is immediately distinguishable. Apply the **Swap-Speaker Test (大话互换测试)**: if handing a line to another character still "works", it is generic stock speech rather than character dialogue.
 
 ### Step 3 — Silence-First Audit & Commercial Info Decoupling
 
-1. **Silence-First Gate**: For every planned spoken line, ask: *"If we mute this line and keep only the visual action, foley, and NLE text, does the viewer still understand >= 80% of the beat?"* If **yes**, delete the line and let blocking/sound carry the moment.
+1. 仅当台词重复画面且不承担人设、情绪、关系变化、潜台词、节奏、笑点、误导或必传信息时才优先考虑删句。
 2. **Commercial Red-Line Decoupling (Never Delete Mandatory Client Info)**:
    - **Hard rule**: Never drop any mandatory price, offer mechanic, quantity, or brand requirement from the Project Lock Sheet.
    - **Default channel priority** (subject strictly to the commercial brief):
@@ -42,7 +42,7 @@ Add a brief Voiceprint per speaking role in the Project Lock Sheet:
 
 ### Step 4 — Three-Track Dialogue Generation (三声道发散)
 
-To avoid first-draft mode collapse into ad copy or melodrama, generate **3 structurally distinct candidates** for every key spoken beat (never mere synonym swaps):
+仅重要节点、明确发散或初稿不足时可内部试三条不同路径。
 
 - **Track A — Silence / Minimalist (`0` words or `<= 4` chars)**: tests whether zero speech or a brief reaction works better.
 - **Track B — Subtext / Oblique Contrast**: avoids stating the obvious; lets deadpan restraint, understatement, or irony collide with the visual.

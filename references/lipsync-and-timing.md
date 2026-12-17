@@ -2,6 +2,8 @@
 
 Prevent "audio starts early while lips stay closed", clipped final syllables, flat commercial-announcer recitation, and garbled AI on-screen text.
 
+按声源逐句区分画内、画外、旁白 VO、内心、电话、重叠对白和后配。J-cut 声音先入，L-cut 声音延续，按实际可见嘴部区间同步，电话和配音也按可见性判断。重叠按说话人单算并试听可懂度。非可见也核时间容量。以下闭嘴保护仅针对可见发声且有抢声风险的镜头，停顿与画布表为经验示例。普通话估算超载按生产预算处理，并非生理极限，录音实测优先。
+
 ## 1. Spoken Dialogue Timing Formula (Seedance 2.5)
 
 When a prompt forces too many syllables into a narrow mouth-open window, video models keep visual lips closed until the scripted blocking cue while pushing audio onset earlier into the silent action window.
@@ -12,13 +14,13 @@ Count **spoken Mandarin syllables**, converting digits/prices into how they are 
 - Example: `"59.9元"` → `"五十九块九"` (`5` syllables) or `"五十九点九元"` (`6` syllables).
 - Example: `"1100个游戏币"` → `"一千一百个游戏币"` (`8` syllables).
 - Natural everyday commercial quote: `"五十九块九，够你抓到我下班。"` (`5 + 7` = **12 spoken syllables**, comfortable on a 5s–6s canvas).
-- Natural longer rundown / impatient burst: `"今天搞活动，五十九块九一千一百个币，抓不完别找我退。"` (`5 + 5 + 6 + 7` = **23 spoken syllables**, mandatory 6s canvas with explicit pauses).
+- Natural longer rundown / impatient burst: `"今天搞活动，五十九块九一千一百个币，抓不完别找我退。"` (`5 + 5 + 6 + 7` = **23 spoken syllables**, suggested 6s canvas with explicit pauses).
 
 | Cadence | Rate | Recommended Use |
 | --- | --- | --- |
 | Measured deadpan / restrained | `5.5–6.2` syllables/sec | Understated reactions, deadpan comedy, quiet interrogations |
 | Natural everyday conversational | `6.3–7.2` syllables/sec | Standard clerk/bystander dialogue, natural price quotes, candid interviews |
-| Hard ceiling (overload risk) | `> 7.5` syllables/sec | **Danger zone** — triggers early audio desync or clipped endings |
+| WARN tight / ERROR overload | `> 7.2 to 8.0 / > 8.0` syllables/sec | **Danger zone** — may cause early audio desync or clipped endings |
 
 ### Canvas Duration Sizing Table (Aligned With Phase 1.5 Length Review Tiers)
 

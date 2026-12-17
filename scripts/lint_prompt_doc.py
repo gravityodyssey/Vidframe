@@ -436,7 +436,7 @@ def _extract_timed_clause_windows(section_text: str) -> list[tuple[float, float,
     # Pass B: 2.00-2.75s: "Quote", 2.00-2.75s "Quote", or From 0.60s to 2.00s, Boss speaks "Quote"
     pat_b = re.compile(
         r'(?:from|at|between)?\s*\(?`?(\d+(?:\.\d+)?)\s*s?\s*(?:[–-]|to)\s*(\d+(?:\.\d+)?)\s*s?`?\)?'
-        r'(?:\s*[:：]\s*|[\s,]+[^"“「\n]{0,35}?\b(?:delivers?|delivering|speaks?|speaking|says?|saying|voice|dialogue|line)\b[^"“「\n]{0,35}?\s*|\s+)'
+        r'(?:\s*[:：]\s*|[\s,]+[^"“「\n]{0,35}?\b(?:delivers?|delivering|speaks?|speaking|says?|saying|voice|dialogue|line|VO|旁白|画外音|内心独白|off-screen)\b[^"“「\n]{0,35}?\s*|\s+)'
         r'["“「]([^"”」\n]{2,80})["”」]',
         re.IGNORECASE,
     )
@@ -771,6 +771,8 @@ def lint_document(path: Path) -> tuple[list[Finding], dict]:
 
             body_lines = lines[code_start:k]
             body = "\n".join(body_lines)
+            if not body.strip():
+                findings.append(Finding("ERROR", "EMPTY_PROMPT", code_start + 1, cur_h2, "Empty prompt."))
             lint_mj_flags(body, code_start + 1, cur_h2, findings, video=is_video)
 
             if not is_video:
@@ -1197,28 +1199,37 @@ def lint_video_prompt(
             continue
         total_syllables = sum(estimate_mandarin_syllables(q) for q in quotes)
         rate = total_syllables / dur
+        audio = sections.get("AUDIO", "")
+        clauses = re.split(r"[;\n；]", audio)
+        related = [c for c in clauses if any(q in c for q in quotes)]
+        hidden = bool(related) and all(re.search(
+            r"画外|旁白|内心|无可见嘴型|\b(?:VO|V\.O|voice[- ]?over|off[- ]?screen)\b", c, re.I
+        ) for c in related)
+        if expected_sec is not None and en > expected_sec + .05:
+            findings.append(Finding("ERROR", "SPEECH_OUTSIDE_CANVAS", start_line, section,
+                                    f"Speech ends at {en}s beyond canvas {expected_sec}s."))
         if rate > 8.0:
             rec = total_syllables / 6.8
             findings.append(
                 Finding(
                     "ERROR",
-                    "LIPSYNC_OVERLOAD",
+                    "SPEECH_OVERLOAD" if hidden else "LIPSYNC_OVERLOAD",
                     start_line,
                     section,
-                    f"LIP-SYNC OVERLOAD: ~{total_syllables} Mandarin syllables ({' / '.join(quotes)}) squeezed into {dur:.2f}s ({st:.2f}–{en:.2f}s, {rate:.1f} syl/s > 8.0). Expand window to >= {rec:.2f}s (consider 6s canvas) to avoid early-speech desync.",
+                    f"Speech overload: ~{total_syllables} Mandarin syllables ({' / '.join(quotes)}) squeezed into {dur:.2f}s ({st:.2f}–{en:.2f}s, {rate:.1f} syl/s > 8.0). Expand window to >= {rec:.2f}s or verify recorded timing.",
                 )
             )
         elif rate > 7.2:
             findings.append(
                 Finding(
                     "WARN",
-                    "LIPSYNC_TIGHT",
+                    "SPEECH_TIGHT" if hidden else "LIPSYNC_TIGHT",
                     start_line,
                     section,
-                    f"Tight Mandarin lip-sync pace: ~{total_syllables} syllables in {dur:.2f}s ({rate:.1f} syl/s). Verify natural pacing.",
+                    f"Tight Mandarin speech pace: ~{total_syllables} syllables in {dur:.2f}s ({rate:.1f} syl/s). Verify natural pacing.",
                 )
             )
-        if (st - shot_start) >= 0.50 and not has_silence_lock:
+        if not hidden and (st - shot_start) >= 0.50 and not has_silence_lock:
             findings.append(
                 Finding(
                     "WARN",
@@ -1687,6 +1698,104 @@ def lint_apparel_document(path: Path) -> tuple[list[Finding], dict]:
     return findings, stats
 
 
+FORMAT_RULES = {
+    "HEADER_BLANK_LINE", "NODE_BLANK_LINE", "NON_TEXT_FENCE",
+    "VIDEO_SECTION_ORDER", "LOCKS_FORMAT", "NEAR_MISS_HEADER",
+}
+ADVISORY = {
+    "MISSING_BAN_SLOT", "STILL_MISSING_SUMMARY", "STILL_MISSING_ZERO_TEXT",
+    "FFB_OPENING", "FFB_MISSING_SHOT", "AUDIO_TAIL_MISMATCH", "STILL_RISKY_TERM",
+}
+
+
+def check_agreements(text, findings):
+    """Compare explicit declarations by stable ID only, independent of order."""
+    prices, approved, executed = {}, {}, {}
+    for line, raw in enumerate(text.splitlines(), 1):
+        price = re.fullmatch(r"(?:定稿价格|执行价格|价格)(?:\[(.+?)\])?[:：]\s*[¥￥]?(\d+(?:\.\d+)?)元?", raw.strip())
+        if price:
+            key, value = price.groups()
+            if prices.setdefault(key, float(value)) != float(value):
+                findings.append(Finding("ERROR", "PRICE_CONFLICT", line, key or "价格", raw))
+        cue = re.fullmatch(r"(定稿对白|AUDIO)\[([^]]+)\]\s*([^:：]+)[:：]\s*(.+)", raw.strip())
+        if cue:
+            kind, key, name, words = cue.groups()
+            target = approved if kind == "定稿对白" else executed
+            target.setdefault(key, []).append((line, name.strip(), words.strip('“”"')))
+    for key, rows in approved.items():
+        _, speaker, words = rows[0]
+        for line, name, actual in rows[1:] + executed.get(key, []):
+            if speaker != name:
+                findings.append(Finding("ERROR", "SPEAKER_CONFLICT", line, key, f"{speaker} / {name}"))
+            if words != actual:
+                findings.append(Finding("ERROR", "DIALOGUE_CONFLICT", line, key, f"{words} / {actual}"))
+        if key not in executed:
+            findings.append(Finding("WARN", "VERIFY_AUDIO", rows[0][0], key, "Check execution manually."))
+
+
+def validate(path, mode):
+    text = path.read_text(encoding="utf-8-sig")
+    automatic = mode == "auto"
+    if automatic:
+        mode = detect_document_mode(text)
+        if mode == "cinema" and not re.search(r"(?m)^(?:#|[*]{2}|```)", text):
+            mode = "compact"
+        elif mode == "cinema":
+            mode = "standard"
+    if mode == "apparel":
+        findings, stats = lint_apparel_document(path)
+    else:
+        findings, stats = lint_document(path)
+        if mode in ("compact", "standard", "cover", "extended") and not (
+            stats["still_prompts"] or stats["video_prompts"]
+        ) and not re.search(r"(?m)^[*]{2}.*prompt", text, re.I):
+            findings = [f for f in findings if f.rule_id not in ("EMPTY_DOC", "UNRECOGNIZED_CODE_BLOCK")]
+            body = text.strip()
+            if body.startswith("```") and body.endswith("```"):
+                body = "\n".join(body.splitlines()[1:-1]).strip()
+            outline = automatic and mode == "standard" and body.startswith("#") and "```" not in body
+            if outline or not body or text.count("```") % 2:
+                findings.append(Finding("ERROR", "EMPTY_DOC", 1, mode, "Missing content or unclosed fence."))
+            else:
+                video = mode == "extended" or bool(set(body.splitlines()).intersection(REQUIRED_VIDEO_SECTIONS))
+                stats["video_prompts" if video else "still_prompts"] = 1
+                lint_mj_flags(body, 1, mode, findings, video=video)
+                if mode == "cover":
+                    lint_cover_prompt(body, 1, mode, findings)
+                if video:
+                    lint_video_prompt(body, body.splitlines(), 1, mode, parse_heading_canvas_seconds(body), findings)
+        if mode in ("compact", "standard"):
+            findings = [f for f in findings if f.rule_id != "VIDEO_MISSING_SECTIONS"]
+        if mode not in ("legacy", "cinema"):
+            for finding in findings:
+                if mode in ("compact", "standard") and finding.rule_id == "AUDIO_TAIL_MISMATCH":
+                    finding.level = "FORMAT"
+                elif finding.rule_id in FORMAT_RULES:
+                    finding.level = "FORMAT"
+                elif finding.rule_id in ADVISORY:
+                    finding.level = "WARN"
+    check_agreements(text, findings)
+    return findings, stats
+
+
+def fix_spacing(text):
+    """Only remove empty lines between a known prompt header and text fence."""
+    lines = text.splitlines(keepends=True)
+    result = []
+    fenced = False
+    for line in lines:
+        if line.strip() == "```text" and not fenced:
+            i = len(result)
+            while i and not result[i-1].strip():
+                i -= 1
+            if i and re.fullmatch(r"[*]{2}(首帧静态|视频|封面静态)prompt[*]{2}", result[i-1].strip()):
+                del result[i:]
+        if line.strip().startswith("```"):
+            fenced = not fenced
+        result.append(line)
+    return "".join(result)
+
+
 def main():
     _configure_stdio()
     parser = argparse.ArgumentParser(
@@ -1695,7 +1804,7 @@ def main():
     parser.add_argument("file", help="Path to Markdown prompt document")
     parser.add_argument(
         "--mode",
-        choices=("auto", "cinema", "apparel"),
+        choices=("auto", "cinema", "apparel", "compact", "standard", "extended", "cover", "legacy"),
         default="auto",
         help="Validation mode (default: auto-detect from headings)",
     )
@@ -1704,6 +1813,7 @@ def main():
         action="store_true",
         help="Treat WARN findings as non-zero exit failures as well",
     )
+    parser.add_argument("--fix", metavar="NEW_FILE", help="Write spacing fixes to a new copy")
     args = parser.parse_args()
 
     doc_path = Path(args.file).resolve()
@@ -1711,12 +1821,16 @@ def main():
         print(f"[ERROR] File not found: {doc_path}", file=sys.stderr)
         sys.exit(2)
 
-    raw_text = doc_path.read_text(encoding="utf-8-sig")
-    mode = detect_document_mode(raw_text) if args.mode == "auto" else args.mode
-    if mode == "apparel":
-        findings, stats = lint_apparel_document(doc_path)
-    else:
-        findings, stats = lint_document(doc_path)
+    mode = args.mode
+    if args.fix:
+        original = doc_path.read_bytes().decode("utf-8")
+        doc_path = Path(args.fix)
+        try:
+            with doc_path.open("xb") as out:
+                out.write(fix_spacing(original).encode("utf-8"))
+        except OSError as exc:
+            parser.error(str(exc))
+    findings, stats = validate(doc_path, mode)
     errors = [f for f in findings if f.level == "ERROR"]
     warns = [f for f in findings if f.level == "WARN"]
 
@@ -1731,8 +1845,8 @@ def main():
     for f in findings:
         print(f"[{f.level}] [{f.rule_id}] L{f.line} | {f.section}\n        {f.message}")
 
-    print(f"\nSummary: {len(errors)} error(s), {len(warns)} warning(s)")
-    if errors or (args.strict and warns):
+    print(f"\nSummary: {len(errors)} error(s), {len(warns)} warning(s), {len(findings)-len(errors)-len(warns)} format")
+    if errors or (args.strict and findings):
         sys.exit(1)
     sys.exit(0)
 

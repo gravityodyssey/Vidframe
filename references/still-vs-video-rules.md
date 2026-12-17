@@ -54,7 +54,7 @@ A constant-speed level dolly matching subject walking speed neutralizes scale ch
 
 ## 4. Multi-Layer Cinematic Blocking (With Restraint)
 
-Never let a `>= 2.0s` medium or wide shot degrade into **dead-set solo acting**—where the hero performs alone in front of frozen cardboard scenery or statue-like bystanders. Think like a film director blocking **three active layers simultaneously**, synchronized across still and video prompts:
+仅在场景需要活跃背景时选用下述调度。按叙事选择主体、已有配角反应、环境、道具反馈或静止，不按秒数加人。
 
 1. **Primary action**: Hero movement, weight transfer, decisive prop interaction.
 2. **Secondary/group reaction (human, patron, or animal)**: Nearby bystanders stepping clear or ducking, background store patrons spinning around wide-eyed / spilling items / raising phones to film, onlookers sipping tea unfazed for deadpan contrast, livestock/birds/dogs scattering or alerting.
@@ -65,9 +65,9 @@ Never let a `>= 2.0s` medium or wide shot degrade into **dead-set solo acting**�
 Never conjure reactive background humans or animals out of thin air mid-shot in a video prompt, and never leave seeded background life static:
 1. **Seed in Frame 0 (`首帧静态prompt`)**: Place every reactive bystander, store patron, animal, or secondary prop explicitly inside the start frame—in **calm grounded poses**, `natural human body proportions`, and `distinct separate silhouettes` tucked cleanly in mid/background zones clear of the hero's head, face, and extreme edge stretch.
 2. **Trigger in Video (`FIRST FRAME AND BLOCKING`)**: Give each seeded secondary layer an explicit **timestamped reaction** synced to the hero's peak action/impact (`e.g., 0.55–1.80s background patrons spin around wide-eyed and step back while the clerk drops a coin cup`) plus physical environment feedback (`dust ring, flickering marquee, scattering birds`).
-3. **Dead-Set Shot Audit (`一镜一检`)**: Before delivering any storyboard, scan every `>= 2.0s` medium or wide shot—if only the primary subject moves while background people, animals, or props sit completely inert, patch both the still frame (seeding) and video blocking (reactions + environment feedback) before linting.
+3. 对本应反应却冻结的元素核对首帧与动作。
 
-**Restraint & Focus Check**: Match blocking density to shot duration and framing. Exempt tight hero close-ups or `<= 1.5s` shock inserts where background life causes clutter; for `2.0–8.0s` establishing, escalation, or commercial shots, keep secondary reactions physically separated from the hero's silhouette and pair them with a `T4.0` focus lock (`strictly zero rack focus`) so the set feels genuinely alive without stealing focus from the hero.
+根据构图分离轮廓。仅需防焦点漂移时考虑 T4 固焦。
 
 ### In-Scene Eye-Lines & Single-Prop Integrity
 

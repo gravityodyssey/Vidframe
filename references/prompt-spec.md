@@ -1,6 +1,8 @@
 # Vidframe Prompt Specification (Seedance 2.5 / AI Cinema Markdown)
 
-Authoritative structural and formatting standard for multi-segment AI video production documents.
+以下完整模板适用 Extended 与历史 Cinema。Compact 可直接写正文，Standard 按需取段。沿用历史标题便于自动识别，严格排版用 legacy。服装按独立规范。
+
+[Seedance 2.5 官方介绍](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5) 描述单次最长 30 秒，具体入口以实际可选画幅、时长、参考类型为准。以下槽序、画布示例、防漂措辞来自制作经验，运镜为导演建议。未知权重、容量、身份保证均不推断。I2V 先核首帧物理余量，写动作起止与速度，尾帧可用时再指定终态。
 
 ## 1. Document-Level Hierarchy
 

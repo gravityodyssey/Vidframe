@@ -1,7 +1,7 @@
 ---
 name: vidframe
 description: >-
-  Use when mining viral "梗百科"/"梗指南"/"迷因百科" memes into AI short-film
+  Use for AI 剧情短剧、连载、产品展示、企业与校园宣传、角色一致性、分镜局改 or when mining viral "梗百科"/"梗指南"/"迷因百科" memes into AI short-film
   storyboards, writing or fixing cringe Chinese dialogue ("台词尴尬"/"对白重写"),
   authoring or debugging Seedance 2.5 / I2V cinema prompts, designing video
   covers (16:9, 4:3, 3:4), preparing Midjourney (MJ) stills, references or
@@ -13,103 +13,39 @@ description: >-
   "封面静态prompt", "视频prompt", "台词定稿", or "补镜".
 ---
 
-# Vidframe — AI Cinema Video, Thumbnail & Prompt Director
+# Vidframe
 
-Direct commercial short-form AI films (Seedance 2.5 and I2V workflows) and high-CTR video covers/thumbnails with cinema blocking, still-vs-video discipline, World-Class Thumbnail creative strategy, objective frame/audio diagnosis, and automated prompt linting.
+面向专业团队，默认中文沟通，生成指令用自然英文，台词保留原语言。直接交付当前需要的结果。把本文件所在绝对目录记作 SKILL_DIR，命令不依赖工作目录，Windows 可用 py -3。
 
-**Core principle:** Static stills, high-CTR covers, and I2V motion are distinct craft disciplines; strategize one dominant visual conflict first, enforce clean format specs, and diagnose clips with extracted frames and audio timestamps before editing prompts.
+## 先判断交付边界
 
-## Workflow
+从本轮动词、已有资产与上下文同时判断范围、内容类型、阶段、模型、品牌和交付物。可叠加，例如连载 IP 喜剧只补一镜。无需用户选模式。沿用最新确认文件的相关段落，不重读未变资料、不扫历史目录。只有缺口实质影响结果且无法推断才问。
 
-**Script Path Convention:** Retain the absolute directory containing this `SKILL.md` as `SKILL_DIR` and invoke all tools as `python "${SKILL_DIR}/scripts/..."` (never assume workspace CWD; on Windows, use `py -3` if `python` is unavailable).
+- Explore 构思、拆解、讨论可行性或套路。针对问题指出具体段落、观众预期及可改变的选择。停在分析或选题，不自动写分镜。
+- Quick 一图、一镜、运镜、单句。直接给一版，可用下文完成就不打开其他文件。跳过锁定表、发散和生产流程。
+- Production 完整项目先在内部核对时长画幅、客户必留信息及载体、关键节拍、角色场地和目标模型。按需从创意、剧本、对白、分镜、静帧、视频到质检，已有定稿直接接续，只做指定阶段。区分成片时长与各生成画布，检查剪接后的总长。
+- Revision 以确认稿为底，只输出变化处。按镜号查实际引用，例改第三镜机位高度，保留焦段、表演和其他镜头，仅同步引用旧高度的首帧及合并画布，检查切点视线。首帧改变须核对使用它的视频指令。改服装或道具追到下一次换装或交接，状态不再变化即停止。支持遮罩时保护未改区域、解剖、光位和空间。
+- Diagnosis 先比对成片、参考图、真实首帧、原指令和参数。必要时运行 `python "${SKILL_DIR}/scripts/inspect_video.py" clip.mp4 --out scratch --preset lips`，按 --help 调 crop、fps 或 noise-db。看总览与局部连续帧，听 audio.mp3，对照 audio_timeline.txt。记录可见口型起点与实际语音起点，非静音可能是环境声。区分观察和假设，无素材不声称看过。每次只修一个具体失败因素，按同一时间点复核。
 
-### Branch Check — Select One Workflow Route
+## 冲突处理
 
-**Optional Midjourney stills (MJ 首帧 / 封面 / 参考图)**: When requested or locked for the project, keep the route below and apply [references/midjourney-stills.md](references/midjourney-stills.md) at the still stage, including covers, apparel and brand presets. Map source roles separately from downstream video slots. Deliver only the requested stages. For a first frame alone, use the still section of [references/prompt-spec.md](references/prompt-spec.md). Keep all MJ flags out of video blocks. Without MJ, preserve the original workflow.
+1. 硬约束优先。遵守最新明确修改、有效客户要求、商业事实、定稿台词及说话人、身份、商品结构、约定空间、规格和已核实的技术限制。冲突无法同时满足时指出具体取舍。不可为塞进时长删必说信息。价格、活动先核本期适用范围，历史值不能补作现价。
+2. 情境默认值可换。按目的选写实电影、广告、纪实、手机、时装、超现实、动画或 CGI 混合风格。ARRI、胶片颗粒、T4、自然肤色和常规语速仅供匹配项目时采用。
+3. 导演手法自由选用。以下资料中旧阶段编号、必须执行的创作模板和示例仅在选用该方案时作参考。三案、五锚点、三细节、节奏梯度、色彩脚本、三层调度、沉默和反转均无配额。允许空镜、独处、固定长停顿、静背景、负空间、克制或刻意僵硬、主观视角、移焦、非对称、暂时遮脸、跳剪和有动机的越轴。尊重人数，不因时长添加群众、动物或道具。
 
-- **Viral meme mining & Meme-to-Cinema (`"梗百科"` / `"梗指南"` / `"迷因百科"` / `"热梗盘点"`)**: Read **[references/viral-meme-pipeline.md](references/viral-meme-pipeline.md)** first, then execute Cinema Phases 1–3.
-- **Video covers / thumbnails (`16:9`, `4:3`, `3:4`)**: Read **[references/thumbnail-director.md](references/thumbnail-director.md)** first, then run Phase 3 linting before delivery.
-- **Semir (`森马`) / brand apparel 9:16 porcelain-mannequin showcases**: Read **[references/apparel-mannequin-showcase.md](references/apparel-mannequin-showcase.md)** first (overrides 9-block Cinema format), then lint with `python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<doc.md>" --mode apparel`.
-- **Joyous Camp (`娃娃集合营` / `Bingo哥`) 9:16 shorts**: Read **[references/joyous-camp-preset.md](references/joyous-camp-preset.md)** first (locks official Bingo 哥 identity, vocal profile, local asset paths, offer rules, and Hook-reuse fast track without scanning historical folders), then follow Format A (preset + `prompt-spec.md` + lint) or Format B (full Cinema Phases).
-- **Cinema storyboards & I2V videos**: Follow Phases 1 → 1.2 (optional creative direction for new concepts) → 1.5 (when dialogue exists) → 2–4 below.
+## 按需读取 references/ 下对应段落
 
-### Phase 1 — Lock Project Non-Negotiables (Before Writing Any Shot)
+- 硬广优先商品证据、利益点和行动。剧情软广让商品影响人物选择。产品展示看真实结构、尺度和接触。企业与校园片用真实人物行动贯穿空间。剧情、连载、悬疑、喜剧及视觉开发用 [creative-direction](references/creative-direction.md)，逐切比对上一镜末态和下一镜初态。
+- 热梗溯源或移植用 [viral-meme-pipeline](references/viral-meme-pipeline.md)，止于所需阶段。封面用 [thumbnail-director](references/thumbnail-director.md) 检查移动端识别。森马白瓷人模用 [apparel-mannequin-showcase](references/apparel-mannequin-showcase.md) 的男女装分轨及专用交付。娃娃集合营或 Bingo 哥只取 [joyous-camp-preset](references/joyous-camp-preset.md) 相关资产与适用条款。
+- 新写或审稿按需取 [dialogue-director](references/dialogue-director.md)。定稿直接逐字执行，用 [lipsync-and-timing](references/lipsync-and-timing.md) 处理发声、表演和后期。单句改写只改该句。
+- 按观众需要看见什么选择景别、高度、透视、焦点、光线和调度。复杂运动查 [camera-language](references/camera-language.md)。广角人体、玻璃遮挡、道具与群演查 [still-vs-video-rules](references/still-vs-video-rules.md)。
+- 静帧只写瞬间。人物图在可复制段前写是否需参考、文件或建议视角、锁定项和禁带项。新人物可无需参考。已确认身份优先同景别正面、45°、纯侧或背面单图；全身锁比例，服装锁剪裁，表情只借情绪。无对应视角用确认图推导并复核，勿整张接多视图拼图。场地、产品、风格、前镜确认帧各司其职，首尾帧分别控制起止。仅接必要素材，明确槽位与排除项，核输出画幅。MJ 专用语法查 [midjourney-stills](references/midjourney-stills.md)，参数不进视频。
 
-Establish or confirm a concise **Project Lock Sheet** with the user:
-- **Commercial red lines**: mandatory product/offer info, pricing/mechanics, brand callouts, and whether each item must be spoken aloud or can live on physical props / NLE overlays.
-- **Signature beats**: must-keep hook/comedy/hero shots and emotional pacing.
-- **Visual anchors**: aspect ratio (e.g. `9:16` / `16:9`), target video model & canvas durations, master character/location references.
+## 交付与验证
 
-**Hard guardrails:**
-- Never delete mandatory commercial info or signature beats to solve a timing, lip-sync, or dialogue-naturalness problem—default hard prices/counts to physical props or `> **【后期叠加：...】**` when the brief allows, or expand canvas duration when spoken delivery is brief-mandated.
-- When inheriting an older handoff document or timeline, confirm with the user which prior decisions still apply before cutting or rewriting scenes.
+Compact 用一段或少量分段交付单图、简单镜头或局改。已有首帧的 I2V 先写变化、动作顺序、接触面、停止位置和必要身份保护。Standard 常规分镜按需选区块，无空栏。Extended 复杂画布、多角色、严格交付按 [prompt-spec](references/prompt-spec.md) 九段式。保留旧稿格式。避免同义否定堆叠，仅针对观察到的故障追加保护。精确图文可交后期。
 
-### Phase 1.2 — Creative Direction & Visual Thesis (Optional — New Concepts / Creative Upgrade)
-
-For fresh concepts or when elevating a generic draft (skip for surgical single-shot edits), **read [references/creative-direction.md](references/creative-direction.md)** before locking the shot list:
-- Pitch 2–3 distinct visual treatments to beat the safest chronological default, lock a 1-sentence **Visual Thesis** + **Five Anchors**, plan the **Rhythm Ladder** (with a pre-impact pause), and map a lightweight 3–5 beat **Micro Color Script** for `LIGHTING`.
-
-### Phase 1.5 — Dialogue Director (Required Whenever Any Shot Has Spoken Lines)
-
-**Read [references/dialogue-director.md](references/dialogue-director.md)** and complete the Chinese dialogue lock pass **before** authoring English video prompts (skip for zero-dialogue reels):
-1. **Scene & Character Analysis**: define speaker state, dramatic verb, visual no-repeat zone, and subtext.
-2. **Character Voiceprint**: lock per-role length/cadence habits, register boundaries, and Vocal Profile (must pass blind-read distinction).
-3. **Silence-First & Commercial Decoupling**: cut lines that repeat visual action; keep every required commercial detail, prioritizing props/NLE overlays unless the brief mandates spoken delivery.
-4. **Three-Track Generation & Anti-Cringe Review**: generate 3 structurally distinct tracks (`Silence/Minimal`, `Subtext/Contrast`, `Everyday Verisimilitude`), apply short-form dramaturgy moves (exposition as ammunition, end-weight punchlines, prop-driven trialogue, beat escalation), audit via the 6-question red-team checklist, and lock verbatim Chinese lines in a `### 角色声纹与对白定稿` table.
-
-### Phase 2 — Author Storyboard, Still Prompts & Video Prompts
-
-Consult the specialized reference files on demand before drafting:
-- **Always read [references/prompt-spec.md](references/prompt-spec.md)** before writing or editing any prompt document. Enforce the exact Markdown hierarchy, slot assignments, `- **禁连项**：`, mandatory `**镜头内容简述**：` immediately before every `**首帧静态prompt**`, zero blank lines under prompt headers, and all 9 uppercase video prompt blocks.
-- **Read [references/camera-language.md](references/camera-language.md)** when selecting motivated camera moves, avoiding look-alike move confusion (`pan vs. truck`, `zoom vs. dolly`), or authoring sealed `Start → End → Speed → Direction` instructions in `OPTICS / CAMERA`.
-- **Read [references/still-vs-video-rules.md](references/still-vs-video-rules.md)** when writing still-frame prompts, stylized wide/fisheye optics, 3D physical interactions (doors/glass/props), multi-layer blocking, or high-impact camera choreography.
-- **Read [references/lipsync-and-timing.md](references/lipsync-and-timing.md)** whenever a shot contains spoken dialogue, Mandarin lip-sync, Vocal Profile direction, or on-screen graphics/overlays. Copy locked Chinese lines from Phase 1.5 **verbatim**—never improvise or pad spoken Chinese inside English prompts.
-
-**Key authoring rules:**
-- **Surgical edits over full rewrites**: When the user likes a shot's framing/lens energy and asks to fix a localized flaw (e.g., background NPC anatomy), preserve the original composition, angle, and stylized lens—patch only the failing detail.
-- **Mandatory still-shot summary (`镜头内容简述`)**: Immediately before every `**首帧静态prompt**` header (outside the ```text code block), write one concise 1–2 sentence `**镜头内容简述**：...` line describing subject positions, eye-lines, core action, and framing so the shot can be reviewed at a glance.
-- **Anti-dead-set 3-layer blocking**: Never leave `>= 2.0s` medium/wide shots as solo hero acting on a frozen set—seed secondary bystanders/patrons/animals and reactive props calmly in frame-0 stills (`distinct separate silhouettes`), then trigger primary action + live secondary reactions + physical environment feedback together in `FIRST FRAME AND BLOCKING`.
-- **Combined canvas sync**: When multiple shots share one video generation canvas, updating any shot's still prompt requires immediately updating the combined video prompt for that canvas.
-- **Clean AI plates + NLE graphics**: Keep news banners, `LIVE` badges, bodycam timestamps, and price overlays out of AI generation; specify a post-production overlay callout (`> **【后期叠加：...】**`) instead.
-
-### Phase 3 — Pre-Delivery Lint Gate
-
-Before presenting any newly written or edited prompt document to the user, run:
-
-```bash
-python "${SKILL_DIR}/scripts/lint_prompt_doc.py" "<path-to-prompt-doc.md>"
-```
-
-Resolve all `[ERROR]` findings (missing blocks, canvas duration mismatch, blank-line violations, missing `禁连项`, lip-sync window overload) and inspect every `[WARN]` item—including dialogue risk alerts (`DIALOGUE_AI_CLICHE`, `DIALOGUE_PROMO_STUFFING`, `DIALOGUE_LONG_UTTERANCE`, `DIALOGUE_DENSITY_HIGH`, `DIALOGUE_FLAT_VOICE_SPEC`). Keep technical linting strictly separate from Creative QA (`references/creative-direction.md` §5: anti-mediocrity, three-jobs, three-details, motivated camera, rhythm, and color continuity).
-
-### Phase 4 — Evidence-First Video Diagnosis & Polish
-
-When a user reports defects in a generated clip (lip-sync lag, clipping, flat camera, frozen props), **do not guess from text** and **do not fan out concurrent multi-agent rewrites on the same shot**:
-
-1. Inspect the generated clip objectively with `"${SKILL_DIR}/scripts/inspect_video.py"`:
-   ```bash
-   python "${SKILL_DIR}/scripts/inspect_video.py" "<clip.mp4>" --out "<scratch-dir>" --preset lips
-   ```
-   (Run with `--help` for custom `--crop`, `--fps`, `--noise-db`, and `--preset` options; on Windows, use `py -3` if `python` is unavailable.)
-2. Visually examine the generated overview and close-up contact sheets and listen to/read the extracted `audio.mp3` plus `audio_timeline.txt` to pinpoint exact timestamps and physical causes.
-3. Inspect the actual start-frame image before editing I2V prompts: verify 3D occlusion sides (e.g., which side of glass a hand occupies), exact existing prop counts (never invent phantom handles/props), and remaining physical movement headroom.
-4. Apply the targeted prompt fix, then re-run `python "${SKILL_DIR}/scripts/lint_prompt_doc.py"` to verify zero regressions.
-
-## Quick Reference — Iron Guardrails
-
-| Failure Mode | Positive Rule to Enforce |
-| --- | --- |
-| NPC limbs warp in still frames | Write grounded, balanced still poses inside optical safe zones; ban `distortion` in stills while preserving stylized lenses (`16mm fisheye`, `18mm`) paired with natural human proportion locks. |
-| Hand clips through glass / phantom props | Inspect start frame first; lock limbs explicitly to the unobstructed side of transparent surfaces and match exact prop counts. |
-| Anti-clipping fix kills entrance impact | Drive motion further along remaining unobstructed physical travel (`78° -> 102°` outward slam) + two-phase camera choreography (impact tremor -> speed-ramped closing glide). |
-| Audio starts early while mouth stays shut | Calculate Mandarin duration (`~5.5–7.0` syllables/s), size canvas to 6s when needed, and enforce `ZERO EARLY-SPEECH` triple lock across `LOCKS`, `BLOCKING`, and `AUDIO`. |
-| Cringe ad-copy or announcer-style dialogue | Complete Phase 1.5 (`references/dialogue-director.md`) before Phase 2: silence-first cuts, Voiceprints, commercial prop/NLE decoupling, Motivated Delivery, and a character-matched Vocal Profile (zero commercial announcer cadence). |
-| Reference slot cross-contamination | List explicit slot order and `- **禁连项**：` per segment; isolate character sheets, flat angles, old-audio videos, and mismatched visual media styles. |
-| Missing shot summary or blank-line break | Always place `**镜头内容简述**：...` right above every `**首帧静态prompt**` (outside ```text) and keep zero blank lines immediately beneath prompt headers. |
-| Foreground focus hunting / greasy glare | Lock subject eyes/lips at `T4.0` (`zero rack focus`) and specify dry satin-matte surfaces with clean neutral-warm skin fill. |
-| Hero acts on a dead/frozen background set | Seed reactive bystanders/patrons/animals & secondary props calmly in frame-0 stills (`distinct separate silhouettes`, safe zones), then trigger all 3 layers in `FIRST FRAME AND BLOCKING` (primary action + live secondary reactions + physical environment feedback; exempt `<= 1.5s` macro/close-ups). |
-| Vertical 9:16/3:4 shot flips to 16:9 | Place a native vertical reference in Slot 1, push `16:9` turnarounds to trailing auxiliary slots, and explicitly lock generator output aspect ratio. |
-| Plushie clips through sealed glass / mascot frown or cropped head | Verify visible exit holes in Frame 0 before writing drops (otherwise lift/hold behind sealed glass); respect Frame-0 short-limb poses, ban coin-stomping foot close-ups, and never use `死鱼眼` or frown-inducing closed-lip overrides. |
+文件交付运行 `python "${SKILL_DIR}/scripts/lint_prompt_doc.py" doc.md --mode standard`，按交付换 compact、extended、cover、apparel 或 legacy。修 ERROR，审核 WARN，FORMAT 仅排版，严格验收用 --strict。另核对创意、真实附件与连续性。聊天短答无需建文件或展示检查表。
 
 ## Maintainer Sync
 

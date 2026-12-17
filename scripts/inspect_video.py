@@ -493,6 +493,8 @@ def main():
         help="Disable timestamp overlay on contact sheets",
     )
     args = parser.parse_args()
+    if not all(0 < fps < float("inf") for fps in (args.fps, args.closeup_fps)):
+        parser.error("Sampling rates must be finite and positive.")
 
     for tool in ("ffmpeg", "ffprobe"):
         if not shutil.which(tool):

@@ -1,10 +1,14 @@
 # Vidframe Creative Direction, Color Script & Rhythm Guide
 
-Visual storytelling, anti-mediocrity divergence, edit rhythm, micro color script, and independent creative QA for short-form AI cinema (`5s–30s` commercial reversals, deadpan meme adaptations, mockumentaries, and narrative micro-dramas).
+## 剧情与连载
 
-**Core principle:** *Creative divergence happens before prompt authoring, and creative QA stays strictly independent from technical linting.* A pretty shot without a dramatic job is wallpaper; `scripts/lint_prompt_doc.py` guards structural/physical compliance, while this guide guards visual storytelling, originality, and edit rhythm.
+先找人物在这场戏里想从谁那里得到什么、为何现在行动、关系和障碍使哪种选择有代价。把“接着发生”换成“因为他这样选，对方只好……”。升级可来自失去退路或关系变化。用动作、回避与潜台词显示情绪转折。开场可用人物习惯、异常细节、气氛或视觉吸引，无固定秒数、幕数、高潮或反转。
 
----
+悬疑分开记录观众和双方何时得知线索。观众先知产生戏剧反讽，后知要有回看成立的伏笔。例如甲说没来过，却顺手抬起卡住的门把；乙只看到门开，下一场不能直接指认。双人戏可先同框建立轴线，再由听者反应改变权力。荒诞喜剧让角色认真维护错误前提，生活流或情感戏可停在未回答的动作。伪纪录片考虑拍摄者能否在场。非线性剪辑分开事件顺序与揭示顺序，转场用动作、声音或视线接力。商业剧情用商品改变解决办法，移去商品再看因果是否成立。
+
+逐切复用已批分镜，核对末态 → 变化依据 → 初态。脸、发型、体型、衣着、声线，人物关系、知情范围与情绪余量，物件归属、位置与开合，轴线、屏幕方向、视线、动作相位、时间光位。交接时确认哪只手何时松开。刻意断裂要让观众读懂意图。续集回查前集事实、未兑现承诺与角色设定，只在有下集动力时留扣。多人多时线难以追踪时才增表，按镜号记变化与依据。
+
+以下广告发散、节奏和 QA 是可选工具，只用与本片目标有关的条目。
 
 ## 1. Optional Phase 1.2 — Visual Thesis & Anti-Mediocrity Divergence
 
@@ -12,7 +16,7 @@ Visual storytelling, anti-mediocrity divergence, edit rhythm, micro color script
 
 ### A. Anti-Mediocrity 3-Angle Divergence (Before Locking the Shot List)
 
-Never accept the AI's safest chronological first instinct (e.g., wide establishing → talking medium → product close-up). Before committing to shots, sketch **2–3 distinct visual treatments** of the same brief and pick the strongest:
+When a brief needs divergence, compare two or three treatments:
 
 1. **Observational Deadpan / Mockumentary**: Static or bodycam/CCTV framing; characters take absurd stakes dead seriously while environment details carry the irony.
 2. **Claustrophobic Subjective / Pressure POV**: Tight framing, foreground occlusion, rack focus, or low-angle proximity locking the viewer inside the character's tension.
@@ -36,7 +40,7 @@ Lock one concise **Visual Thesis** (how camera, staging, and color express the p
 
 ### A. The Three-Jobs Rule (每镜三责门禁)
 
-Every shot in the storyboard must perform **at least one** dramatic job—if it performs none (`"pretty establishing shot"` or `"generic product spin"`), cut or merge it:
+When tightening a commercial, try giving each shot **at least one** dramatic job—if it performs none (`"pretty establishing shot"` or `"generic product spin"`), cut or merge it:
 1. **Change emotion** (shift in character, viewer, or power between two speakers).
 2. **Advance action / information** (new physical event, discovery, or irreversible choice).
 3. **Increase pressure** (stakes rise, deadline tightens, space narrows, witness arrives).
@@ -52,7 +56,7 @@ Ban empty placeholder words inside prompts (`"cinematic"`, `"epic"`, `"stunning"
 
 Before writing dialogue or camera moves, establish **power geometry** and **1-sentence spatial geography**:
 - **Power signals**: Standing dominates seated; doorway figure controls exit; character behind glass/reflection is psychologically distant; wide negative space isolates; shared frame without eye contact exposes broken intimacy.
-- **Spatial geography lock**: Always keep left-to-right screen direction, threat/exit vector, and eye-line matches consistent across cuts (`e.g., Customer enters left-to-right; Clerk faces left behind steel counter; Exit door stays frame-left`). Never trade spatial readability for random whip-pans.
+- **Spatial geography lock**: For classical coverage keep left-to-right screen direction, threat/exit vector, and eye-line matches consistent across cuts (`e.g., Customer enters left-to-right; Clerk faces left behind steel counter; Exit door stays frame-left`). Never trade spatial readability for random whip-pans.
 
 ### D. Originality, Vertical Subject Budget & Platform/Brand Safety
 

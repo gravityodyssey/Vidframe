@@ -2,6 +2,8 @@
 
 Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9:16` AI commercial shorts featuring mascot **Bingo 哥** on **Seedance 2.5**.
 
+本期简报优先。以下锁定限对应活动，A/B 为可选模板，软广、群戏、IP 连载和宣传片可仅继承形象与资产。无现成 Hook 不假设素材可用。
+
 **Token-Saving Zero-Search Rule:** Everything canonical about Bingo 哥's appearance, vocal profile, store/claw-machine assets, commercial offer, slot wiring, and 2-shot Hook-reuse structure is locked below. **Do NOT scan `D:\AAA-IP\A娃娃账号\` or historical `scratch/joyous-camp-*` folders** to rediscover brand settings. Only inspect a new user-provided Hook `.mp4` (via `scripts/inspect_video.py`) or new guest character reference when explicitly supplied.
 
 ---
@@ -11,14 +13,14 @@ Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9
 - **Format A — Viral Hook-Reuse 2-Shot Ad (`爆款 Hook 接镜抽象硬广` · Default, `~9–10.5s`)**:
   Read **this file + `references/prompt-spec.md`** only (skip `creative-direction.md` and `camera-language.md`; read `dialogue-director.md` / `lipsync-and-timing.md` only if writing complex multi-beat dialogue). Run `scripts/lint_prompt_doc.py` before delivery.
 - **Format B — Multi-Shot Narrative / Parody Film (`多镜剧情/武侠/热点二创` · `15–45s`)**:
-  Apply this preset's character/asset/offer locks alongside standard Cinema Phases 1 → 1.5 → 2 → 3. Generate a `16:9` `#D8D8D8` 3-view turnaround (`镜头 0 首帧`) first whenever introducing a new guest character.
+  Apply this preset's character/asset/offer locks alongside the requested Production stages. If needed, prepare a `16:9` `#D8D8D8` 3-view turnaround (`镜头 0 首帧`) first whenever introducing a new guest character.
 
 ---
 
 ## 2. Commercial Non-Negotiables & Clean-Plate Rules
 
 - **Brand**: `娃娃集合营` (`JOYOUS CAMP`)
-- **Default Offer (unless user overrides)**: `59.9元` / `59块9` + `1100个币` / `1100个游戏币` + `空手/抓空兜底`（如“空手走算我的”“抓空算我的”）. Vary opening hook phrasing per video so scripts never feel copy-pasted.
+- **Historical offer (only if confirmed for current campaign)**: `59.9元` / `59块9` + `1100个币` / `1100个游戏币` + `空手/抓空兜底`（如“空手走算我的”“抓空算我的”）. Vary opening hook phrasing per video so scripts never feel copy-pasted.
 - **Clean AI Plates + NLE Overlays**: Never render Chinese subtitles, price tags, QR codes, or brand banners in AI generation. Always place a `> **【后期叠加：...】**` block directly after the video prompt specifying:
   1. Bottom safe-zone high-contrast subtitles synced to Bingo's speaking start timestamp.
   2. Top/margin clean price bar **`娃娃集合营 · 59.9元 = 1100个游戏币`** appearing when the offer is spoken.
