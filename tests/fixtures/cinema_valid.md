@@ -6,7 +6,7 @@
 
 | 镜头/段 | 说话人 | 声纹与 Vocal Profile | 定稿台词（Phase 2 原样引用） | 表演动机（Motivated Delivery） | 商业信息落位 |
 | --- | --- | --- | --- | --- | --- |
-| Shot 1 | 店员 | 日常自然（懒散随口报价，不用反问和广告腔） | `"五十九块九，够你抓到我下班。"` | 推完币桶抬眼看顾客半秒随口报价，停顿 `0.30s` 补完后半句 | 价格口播 + 后期净字 `1100币` |
+| Shot 1 | 店员 | 计时测试（5 + 7 音节） | `"五十九块九，第二段计时样本。"` | 推完币桶抬眼看顾客半秒随口报价，停顿 `0.30s` 补完后半句 | 价格口播 + 后期净字 `1100币` |
 
 ## 镜头 1 首帧｜柜台定场（9:16 · 新生成）
 
@@ -47,12 +47,12 @@ Arcade redemption counter, dry grey terrazzo floor, glass divider separating cus
 LOCKS
 - EXACT IMAGE-TO-SHOT ASSIGNMENT LOCK: Assign Image 1 strictly to Shot 1 (0.0-5.20s) and Image 2 strictly to Shot 2 (5.20-6.0s) with one clean hard cut at 5.20s.
 - T4.0 SUBJECT FOCUS LOCK: Keep crisp focus locked on the Clerk's eyes and lips at T4.0, strictly zero rack focus.
-- ZERO EARLY-SPEECH & EXACT 2.00S-4.55S FULL-LINE LIP-SYNC LOCK: From 0.00s through 1.95s, enforce strictly ZERO voice, ZERO speech, and ZERO dialogue while Clerk's lips remain cleanly sealed shut during the coin push. ONLY starting at 2.00s does speech audio begin in natural, frame-accurate lip synchronization: "五十九块九，" (2.00-2.80s), brief 0.30s silent pause (2.80-3.10s), and "够你抓到我下班。" (3.10-4.55s). From 4.55s through 6.00s, silent hold with lips closed.
+- ZERO EARLY-SPEECH & EXACT 2.00S-4.55S FULL-LINE LIP-SYNC LOCK: From 0.00s through 1.95s, enforce strictly ZERO voice, ZERO speech, and ZERO dialogue while Clerk's lips remain cleanly sealed shut during the coin push. ONLY starting at 2.00s does speech audio begin in natural, frame-accurate lip synchronization: "五十九块九，" (2.00-2.80s), brief 0.30s silent pause (2.80-3.10s), and "第二段计时样本。" (3.10-4.55s). From 4.55s through 6.00s, silent hold with lips closed.
 
 FIRST FRAME AND BLOCKING
 Opens identically on Image 1 with the Clerk's hand resting behind the brass coin bucket.
 
-Shot 1 (0.0-5.20s): 0.00s to 1.95s Clerk slides the brass bucket smoothly toward the glass window (lips tightly sealed, zero speech). 2.00s to 2.80s Clerk glances up briefly with unhurried everyday indifference and says "五十九块九，", holds a natural 0.30s gaze beat (2.80-3.10s), then drops his eyes back to the counter while delivering "够你抓到我下班。" (3.10-4.55s), holding cleanly with lips closed through 5.20s.
+Shot 1 (0.0-5.20s): 0.00s to 1.95s Clerk slides the brass bucket smoothly toward the glass window (lips tightly sealed, zero speech). 2.00s to 2.80s Clerk glances up briefly with unhurried everyday indifference and says "五十九块九，", holds a natural 0.30s gaze beat (2.80-3.10s), then drops his eyes back to the counter while delivering "第二段计时样本。" (3.10-4.55s), holding cleanly with lips closed through 5.20s.
 Shot 2 (5.20-6.0s): Cut to tight patron reaction hold staring down at the overflowing coin bucket with lips cleanly closed through 6.00s.
 
 OPTICS / CAMERA
@@ -62,7 +62,7 @@ LIGHTING
 Clean overhead diffused daylight mixed with warm counter tungsten fill, natural skin texture without specular glare.
 
 AUDIO
-0.00s-1.95s crisp metallic bucket slide across stone counter—with strictly ZERO speech or voice before 2.00s—then Clerk's unpolished everyday conversational tone in natural room acoustics starting precisely at 2.00s ("五十九块九，" 2.00-2.80s, brief 0.30s pause, "够你抓到我下班。" 3.10-4.55s), casual unhurried delivery with strictly zero commercial-announcer cadence, followed by quiet arcade ambient tone from 4.55s to 6.00s. Strictly dry natural ambient foley only.
+0.00s-1.95s crisp metallic bucket slide across stone counter—with strictly ZERO speech or voice before 2.00s—then Clerk's unpolished everyday conversational tone in natural room acoustics starting precisely at 2.00s ("五十九块九，" 2.00-2.80s, brief 0.30s pause, "第二段计时样本。" 3.10-4.55s), casual unhurried delivery with strictly zero commercial-announcer cadence, followed by quiet arcade ambient tone from 4.55s to 6.00s. Strictly dry natural ambient foley only.
 ```
 
 > **【后期叠加：优惠角标 · `2.00–5.20 秒`】**

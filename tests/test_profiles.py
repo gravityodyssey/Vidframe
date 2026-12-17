@@ -52,6 +52,25 @@ class Profiles(unittest.TestCase):
         self.assertFalse(any(k.startswith("LIPSYNC") for k in result))
         self.assertIn("LIPSYNC_MISSING_SILENCE_LOCK", self.check(text.replace("VO", "Lead says")))
 
+    def test_conversation_uses_speaking_window(self):
+        for line in ("我觉得吧", "说实话", "你确定要两杯吗？", "甲乙丙丁" * 7):
+            text = f'AUDIO\n0.00s-6.00s Lead says "{line}" in a casual voice. Strictly dry natural ambient foley only.'
+            with self.subTest(line=line):
+                for mode in ("auto", "compact", "standard"):
+                    self.assertEqual(self.check(text, mode), {})
+                self.assertIn("LIPSYNC_OVERLOAD", self.check(text.replace("6.00s", "0.20s")))
+
+    def test_style_warnings_are_legacy_only(self):
+        doc = (Path(__file__).parent / "fixtures/cinema_dialogue_risks.md").read_text("utf8")
+        style = {"DIALOGUE_DENSITY_HIGH", "DIALOGUE_AI_CLICHE", "DIALOGUE_LONG_UTTERANCE"}
+        for mode in ("legacy", "cinema"):
+            self.assertTrue(style.issubset(self.check(doc, mode)))
+        for mode in ("auto", "standard", "extended"):
+            findings = self.check(doc, mode)
+            self.assertTrue(style.isdisjoint(findings))
+            self.assertEqual(findings["DIALOGUE_PROMO_STUFFING"], "WARN")
+            self.assertEqual(findings["DIALOGUE_FLAT_VOICE_SPEC"], "WARN")
+
     def test_inspection_rate(self):
         script = Path(lint.__file__).with_name("inspect_video.py")
         result = subprocess.run([sys.executable, str(script), "x", "--out", ".", "--fps", "nan"],

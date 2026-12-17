@@ -2,7 +2,7 @@
 
 Prevent "audio starts early while lips stay closed", clipped final syllables, flat commercial-announcer recitation, and garbled AI on-screen text.
 
-按声源逐句区分画内、画外、旁白 VO、内心、电话、重叠对白和后配。J-cut 声音先入，L-cut 声音延续，按实际可见嘴部区间同步，电话和配音也按可见性判断。重叠按说话人单算并试听可懂度。非可见也核时间容量。以下闭嘴保护仅针对可见发声且有抢声风险的镜头，停顿与画布表为经验示例。普通话估算超载按生产预算处理，并非生理极限，录音实测优先。
+按声源逐句区分画内、画外、旁白 VO、内心、电话、重叠对白和后配。J-cut 声音先入，L-cut 声音延续，按实际可见嘴部区间同步，电话和配音也按可见性判断。重叠按说话人单算并试听可懂度。非可见也核时间容量。以下闭嘴保护仅针对可见发声且有抢声风险的镜头，停顿与画布时长按实录或试读安排。普通话估算超载按生产预算处理，并非生理极限，录音实测优先。
 
 ## 1. Spoken Dialogue Timing Formula (Seedance 2.5)
 
@@ -13,8 +13,6 @@ When a prompt forces too many syllables into a narrow mouth-open window, video m
 Count **spoken Mandarin syllables**, converting digits/prices into how they are read aloud:
 - Example: `"59.9元"` → `"五十九块九"` (`5` syllables) or `"五十九点九元"` (`6` syllables).
 - Example: `"1100个游戏币"` → `"一千一百个游戏币"` (`8` syllables).
-- Natural everyday commercial quote: `"五十九块九，够你抓到我下班。"` (`5 + 7` = **12 spoken syllables**, comfortable on a 5s–6s canvas).
-- Natural longer rundown / impatient burst: `"今天搞活动，五十九块九一千一百个币，抓不完别找我退。"` (`5 + 5 + 6 + 7` = **23 spoken syllables**, suggested 6s canvas with explicit pauses).
 
 | Cadence | Rate | Recommended Use |
 | --- | --- | --- |
@@ -22,28 +20,15 @@ Count **spoken Mandarin syllables**, converting digits/prices into how they are 
 | Natural everyday conversational | `6.3–7.2` syllables/sec | Standard clerk/bystander dialogue, natural price quotes, candid interviews |
 | WARN tight / ERROR overload | `> 7.2 to 8.0 / > 8.0` syllables/sec | **Danger zone** — may cause early audio desync or clipped endings |
 
-### Canvas Duration Sizing Table (Aligned With Phase 1.5 Length Review Tiers)
+### 画布与发声预算
 
-Total canvas time = `Lead-in Silent Action` + `Spoken Window` + `Closed-Lip Hold (≥ 0.60s)`:
+先按定稿试读。有录音时按实际音轨确定起止点。没有录音时，用口读音节数除以适合角色的语速估算净发声时间，另计实际停顿、动作留白和尾部剪辑余量。重叠声源分别计算，合并时避免重复计算重叠时间。句长和对白镜头比例均不决定文风。
 
-| Spoken Syllables | Phase 1.5 Review Tier | Minimum Speech Window | Recommended Lead-In | Recommended Hold | Canvas Setting |
-| --- | --- | --- | --- | --- | --- |
-| `3–10` syllables | Preferred concise range | `1.30–1.90s` | `1.80–2.40s` | `0.70–0.90s` | **5 seconds** |
-| `11–15` syllables | Normal conversational range | `1.90–2.60s` | `1.50–2.00s` | `0.60–0.85s` | **5–6 seconds** (prefer **6s** if lead-in > 1.8s) |
-| `16–25` syllables | Review trigger (verify dramatic motivation) | `2.60–3.60s` | `1.40–1.95s` | `0.65–0.85s` | **6 seconds** (mandatory) |
-| `> 25` syllables | Heavy review (consider split or VO) | `> 3.60s` | Split across shots or trim lead-in | `≥ 0.60s` | **8 seconds** or split |
-
-**Non-negotiable rule:** Never delete a mandatory business offer/price detail required by the client brief just to squeeze into a 5-second canvas. Default hard numbers/mechanics to physical props or clean NLE overlays when the brief permits (`references/dialogue-director.md`); when spoken delivery IS brief-mandated, bump the canvas to **6 seconds**, trim idle lead-in, and trim head/tail buffer cleanly in the NLE.
-
-### 1.5 Non-Uniform Beat-and-Breath Pacing (Anti-Metronome Rule)
-
-Splitting a line into evenly spaced syllable chunks teaches video models to read Mandarin like a textbook metronome. Preserve real spoken asymmetry:
-- Keep single short clauses (`3–10` syllables) inside one unbroken breath rather than artificially slicing every 3 characters.
-- Whenever a line pivots in attitude or lands a deadpan beat (e.g., `"抓不完……别走。"` or `"五十九块九，够你抓到我下班。"`), carve an explicit `0.25–0.45s` **silent beat** (`brief pause / subtle eye shift`) between clauses so speech bursts unevenly like real conversation.
+根据完整气口和对方反应分段。停顿发生在语意或表演需要的位置，时长随情境而定。若现有画布放不下，先协调动作和剪点，再考虑延长画布或跨镜延续声音。保留[对白定稿及必传商业信息](dialogue-director.md)。
 
 ## 2. The `ZERO EARLY-SPEECH` Triple Lock
 
-Whenever silent physical action precedes speech (e.g., sliding coins or turning around before speaking), synchronize the silence boundary in **three separate blocks**:
+For visible speech at risk of starting too early in an Extended prompt, align the silent action across the three blocks. Replace the illustrative timings below with the actual performance windows.
 
 1. **In `LOCKS`**:
    ```text

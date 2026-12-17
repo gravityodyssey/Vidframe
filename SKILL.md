@@ -37,7 +37,7 @@ description: >-
 
 - 硬广优先商品证据、利益点和行动。剧情软广让商品影响人物选择。产品展示看真实结构、尺度和接触。企业与校园片用真实人物行动贯穿空间。剧情、连载、悬疑、喜剧及视觉开发用 [creative-direction](references/creative-direction.md)，逐切比对上一镜末态和下一镜初态。
 - 热梗溯源或移植用 [viral-meme-pipeline](references/viral-meme-pipeline.md)，止于所需阶段。封面用 [thumbnail-director](references/thumbnail-director.md) 检查移动端识别。森马白瓷人模用 [apparel-mannequin-showcase](references/apparel-mannequin-showcase.md) 的男女装分轨及专用交付。娃娃集合营或 Bingo 哥只取 [joyous-camp-preset](references/joyous-camp-preset.md) 相关资产与适用条款。
-- 新写或审稿按需取 [dialogue-director](references/dialogue-director.md)。定稿直接逐字执行，用 [lipsync-and-timing](references/lipsync-and-timing.md) 处理发声、表演和后期。单句改写只改该句。
+- 新写时先看对方刚说了什么、两人什么关系，让人物自然接话，保留有用的重复和长句。勿套用示例台词或统一冷幽默。新写或审稿按需取 [dialogue-director](references/dialogue-director.md)。定稿直接逐字执行，用 [lipsync-and-timing](references/lipsync-and-timing.md) 处理发声、表演和后期。单句改写只改该句。
 - 按观众需要看见什么选择景别、高度、透视、焦点、光线和调度。复杂运动查 [camera-language](references/camera-language.md)。广角人体、玻璃遮挡、道具与群演查 [still-vs-video-rules](references/still-vs-video-rules.md)。
 - 静帧只写瞬间。人物图在可复制段前写是否需参考、文件或建议视角、锁定项和禁带项。新人物可无需参考。已确认身份优先同景别正面、45°、纯侧或背面单图；全身锁比例，服装锁剪裁，表情只借情绪。无对应视角用确认图推导并复核，勿整张接多视图拼图。场地、产品、风格、前镜确认帧各司其职，首尾帧分别控制起止。仅接必要素材，明确槽位与排除项，核输出画幅。MJ 专用语法查 [midjourney-stills](references/midjourney-stills.md)，参数不进视频。
 

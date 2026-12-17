@@ -28,9 +28,9 @@ class TestMandarinSyllables(unittest.TestCase):
             "1000": 2,          # 一千
             "1005": 4,          # 一千零五
             "1100": 4,          # 一千一百
-            "五十九块九，够你抓到我下班。": 12,  # 5 + 7
-            "今天搞活动，五十九块九一千一百个币，抓不完别找我退。": 23,  # 5 + 5 + 6 + 7
-            "还怪手气差？59.9元，1100个游戏币——有本事全抓空。": 24,  # 5 + 5 + 4 + 4 + 6 (boundary math coverage)
+            "五十九块九，第二段计时样本。": 12,  # 5 + 7
+            "第一段测试，五十九块九一千一百个币，末段共七个音节。": 23,  # 5 + 5 + 6 + 7
+            "第一段测试，59.9元，1100个游戏币——最后六个音节。": 24,  # 5 + 5 + 4 + 4 + 6 (boundary math coverage)
         }
         for expr, expected in cases.items():
             with self.subTest(expr=expr):
@@ -159,7 +159,7 @@ AUDIO
         self.assertIn("不是……而是", all_messages)
         self.assertIn("stale livestream/internet slang", all_messages)
         self.assertIn("stacked written connectors", all_messages)
-        self.assertIn("今天所有游戏币全部双倍直接拿去抓完它", all_messages)
+        self.assertIn("所有测试项目全部双倍限时优惠信息校验", all_messages)
         self.assertIn("Heavy length review", all_messages)
 
         # CLI returns 0 by default (WARN-only) and 1 under --strict
@@ -191,7 +191,7 @@ AUDIO
             for name, audio_desc in profiles.items():
                 doc_path = Path(tmpdir) / f"{name}.md"
                 doc_path.write_text(
-                    self._build_single_canvas_doc("抓不完，别走。", audio_desc),
+                    self._build_single_canvas_doc("五音节样本", audio_desc),
                     encoding="utf-8",
                 )
                 findings, _ = linter.lint_document(doc_path)
@@ -201,21 +201,21 @@ AUDIO
             # Bare "dry voice" + generic post-speech "quiet room tone" must still warn
             bare_path = Path(tmpdir) / "bare_voice.md"
             bare_path.write_text(
-                self._build_single_canvas_doc("抓不完，别走。", "Boss's dry voice"),
+                self._build_single_canvas_doc("五音节样本", "Boss's dry voice"),
                 encoding="utf-8",
             )
             bare_findings, _ = linter.lint_document(bare_path)
             self.assertEqual([f.rule_id for f in bare_findings], ["DIALOGUE_FLAT_VOICE_SPEC"])
 
-    def test_natural_lines_and_short_multi_canvas_do_not_false_positive(self):
-        natural_lines = [
-            "五十九块九，够你抓到我下班。",
-            "九块九，别指望拉花，豆子是真的。",
-            "他竟然真来了，先把门带上。",
+    def test_short_multi_canvas_do_not_false_positive(self):
+        sample_lines = [
+            "五十九块九，第二段计时样本。",
+            "九块九，第二组计数样本。",
+            "单个连接词竟然仅出现一次。",
         ]
         # 3-canvas doc with 100% dialogue must NOT trigger DIALOGUE_DENSITY_HIGH (threshold requires >= 4 canvases)
         sections = []
-        for idx, line_text in enumerate(natural_lines, start=1):
+        for idx, line_text in enumerate(sample_lines, start=1):
             sections.append(
                 f"""# 第 {idx} 段（画布设 **5 秒** · 1 镜头）
 
@@ -229,7 +229,7 @@ GLOBAL STYLE
 One 5.00-second photorealistic vertical 9:16 cinema reel, zero subtitles or watermarks.
 
 SCENE
-Natural dialogue beat {idx}.
+Timing sample {idx}.
 
 CHARACTERS
 Speaker {idx} (Shot 1): Matches Image 1 cleanly.
@@ -257,7 +257,7 @@ AUDIO
 """
             )
         with tempfile.TemporaryDirectory() as tmpdir:
-            doc_path = Path(tmpdir) / "natural_three_canvas.md"
+            doc_path = Path(tmpdir) / "three_canvas.md"
             doc_path.write_text("\n---\n\n".join(sections), encoding="utf-8")
             findings, stats = linter.lint_document(doc_path)
             self.assertEqual(stats["video_prompts"], 3)
@@ -269,7 +269,7 @@ AUDIO
         with tempfile.TemporaryDirectory() as tmpdir:
             warn_path = Path(tmpdir) / "filler_opener.md"
             warn_path.write_text(
-                self._build_single_canvas_doc("你知道吗，今天老板真不开了。", audio_desc),
+                self._build_single_canvas_doc("你知道吗，起始词检测样本。", audio_desc),
                 encoding="utf-8",
             )
             warn_findings, _ = linter.lint_document(warn_path)
@@ -279,7 +279,7 @@ AUDIO
 
             clean_path = Path(tmpdir) / "everyday_wo_juede.md"
             clean_path.write_text(
-                self._build_single_canvas_doc("我觉得行，放柜台上吧。", audio_desc),
+                self._build_single_canvas_doc("我觉得，近似词检测样本。", audio_desc),
                 encoding="utf-8",
             )
             clean_findings, _ = linter.lint_document(clean_path)

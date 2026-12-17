@@ -83,7 +83,12 @@ STILL_SUMMARY_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Dialogue risk-radar patterns (strictly WARN-level review hints; context overrides regex)
+# Keep the historical style heuristics available to legacy callers.
+# Current profiles check the actual speaking window instead of targeting a sentence length.
+LEGACY_DIALOGUE_STYLE = frozenset({
+    "DIALOGUE_AI_CLICHE", "DIALOGUE_LONG_UTTERANCE", "DIALOGUE_DENSITY_HIGH",
+})
+
 DIALOGUE_CLICHE_PATTERNS = [
     (r"不是[^，。！？\n]{1,12}[，,]?\s*而是", "symmetrical rhetoric (不是……而是)"),
     (r"你以为[^，。！？\n]{1,14}[？?，,]?\s*(?:其实|错)", "ad-hook rhetoric (你以为……其实/错)"),
@@ -999,7 +1004,7 @@ def lint_dialogue_risks(
                             "DIALOGUE_AI_CLICHE",
                             start_line,
                             section,
-                            f"Dialogue risk hint ({label}, matched '{m.group(0)}'): '{utterance}' — review in Phase 1.5 Anti-Cringe audit (context overrides regex).",
+                            f"Dialogue risk hint ({label}, matched '{m.group(0)}'): '{utterance}' — review the surrounding conversation before editing.",
                         )
                     )
         stacked_connectors = sorted(set(DIALOGUE_LITERARY_CONNECTORS_RE.findall(utterance)))
@@ -1767,6 +1772,7 @@ def validate(path, mode):
         if mode in ("compact", "standard"):
             findings = [f for f in findings if f.rule_id != "VIDEO_MISSING_SECTIONS"]
         if mode not in ("legacy", "cinema"):
+            findings = [f for f in findings if f.rule_id not in LEGACY_DIALOGUE_STYLE]
             for finding in findings:
                 if mode in ("compact", "standard") and finding.rule_id == "AUDIO_TAIL_MISMATCH":
                     finding.level = "FORMAT"

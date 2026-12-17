@@ -23,12 +23,12 @@ LOCATION
 Arcade counter.
 
 LOCKS
-- ZERO EARLY-SPEECH & EXACT 1.20S-5.20S LOCK: Lips remain sealed 0.00-1.15s; speech runs 1.20-5.20s ("还怪手气差？" 1.20-2.10s, "59.9元，1100个游戏币——" 2.10-3.90s, "有本事全抓空。" 3.90-5.20s); hold 5.20-6.00s.
+- ZERO EARLY-SPEECH & EXACT 1.20S-5.20S LOCK: Lips remain sealed 0.00-1.15s; speech runs 1.20-5.20s ("第一段测试，" 1.20-2.10s, "59.9元，1100个游戏币——" 2.10-3.90s, "最后六个音节。" 3.90-5.20s); hold 5.20-6.00s.
 
 FIRST FRAME AND BLOCKING
 Opens identically on Image 1.
 
-Shot 1 (0.0-6.0s): 0.00s to 1.15s Boss slides bucket (lips sealed, zero speech). 1.20s to 5.20s Boss says "还怪手气差？" (1.20-2.10s), "59.9元，1100个游戏币——" (2.10-3.90s), "有本事全抓空。" (3.90-5.20s), holds through 6.00s.
+Shot 1 (0.0-6.0s): 0.00s to 1.15s Boss slides bucket (lips sealed, zero speech). 1.20s to 5.20s Boss says "第一段测试，" (1.20-2.10s), "59.9元，1100个游戏币——" (2.10-3.90s), "最后六个音节。" (3.90-5.20s), holds through 6.00s.
 
 OPTICS / CAMERA
 28mm prime at T4.0 locked tripod.
@@ -37,7 +37,7 @@ LIGHTING
 Diffused interior daylight.
 
 AUDIO
-0.00s-1.15s bucket slide; 1.20s-5.20s Boss's dry voice ("还怪手气差？" 1.20-2.10s, "59.9元，1100个游戏币——" 2.10-3.90s, "有本事全抓空。" 3.90-5.20s), followed by quiet room tone through 6.00s. Strictly dry natural ambient foley only.
+0.00s-1.15s bucket slide; 1.20s-5.20s Boss's dry voice ("第一段测试，" 1.20-2.10s, "59.9元，1100个游戏币——" 2.10-3.90s, "最后六个音节。" 3.90-5.20s), followed by quiet room tone through 6.00s. Strictly dry natural ambient foley only.
 ```
 
 ---
@@ -69,8 +69,8 @@ LOCKS
 FIRST FRAME AND BLOCKING
 Opens identically on Image 1.
 
-Shot 1 (0.0-3.3s): 0.00s to 0.55s Manager sighs silently (lips sealed). 0.60s to 3.20s Manager speaks "不是我不想帮你，" (0.60-1.70s) and "而是规矩不能破。" (1.75-3.20s).
-Shot 2 (3.3-6.0s): 3.30s to 3.85s Bystander raises phone silently. 3.90s to 5.50s Bystander exclaims "家人们谁懂啊，直接拉满！", holds through 6.00s.
+Shot 1 (0.0-3.3s): 0.00s to 0.55s Manager sighs silently (lips sealed). 0.60s to 3.20s Manager speaks "不是甲类样本，" (0.60-1.70s) and "而是乙类样本。" (1.75-3.20s).
+Shot 2 (3.3-6.0s): 3.30s to 3.85s Bystander raises phone silently. 3.90s to 5.50s Bystander exclaims "家人们，口头词测试。", holds through 6.00s.
 
 OPTICS / CAMERA
 35mm handheld at T2.8.
@@ -79,7 +79,7 @@ LIGHTING
 Natural storefront daylight.
 
 AUDIO
-0.00s-0.55s quiet room air; 0.60s-3.20s Manager's flat restrained deadpan delivery in natural room acoustics ("不是我不想帮你，" 0.60-1.70s, "而是规矩不能破。" 1.75-3.20s); 3.90s-5.50s Bystander's casual conversational delivery ("家人们谁懂啊，直接拉满！" 3.90-5.50s). Strictly dry natural ambient foley only.
+0.00s-0.55s quiet room air; 0.60s-3.20s Manager's flat restrained deadpan delivery in natural room acoustics ("不是甲类样本，" 0.60-1.70s, "而是乙类样本。" 1.75-3.20s); 3.90s-5.50s Bystander's casual conversational delivery ("家人们，口头词测试。" 3.90-5.50s). Strictly dry natural ambient foley only.
 ```
 
 ---
@@ -111,8 +111,8 @@ LOCKS
 FIRST FRAME AND BLOCKING
 Opens identically on Image 1.
 
-Shot 1 (0.0-3.5s): 0.00s to 0.50s Clerk gestures silently. 0.55s to 3.40s Clerk speaks "今天所有游戏币全部双倍直接拿去抓完它".
-Shot 2 (3.5-6.0s): 3.50s to 3.95s Witness stares silently. 4.00s to 5.70s Witness says "事情竟然仿佛彻底失控了", holds through 6.00s.
+Shot 1 (0.0-3.5s): 0.00s to 0.50s Clerk gestures silently. 0.55s to 3.40s Clerk speaks "所有测试项目全部双倍限时优惠信息校验".
+Shot 2 (3.5-6.0s): 3.50s to 3.95s Witness stares silently. 4.00s to 5.70s Witness says "连接词竟然仿佛共同出现", holds through 6.00s.
 
 OPTICS / CAMERA
 28mm prime at T4.0.
@@ -121,7 +121,7 @@ LIGHTING
 Overcast street daylight.
 
 AUDIO
-0.55s-3.40s Clerk's everyday conversational voice in natural outdoor acoustics ("今天所有游戏币全部双倍直接拿去抓完它" 0.55-3.40s); 4.00s-5.70s Witness's field-interview unscripted delivery ("事情竟然仿佛彻底失控了" 4.00-5.70s). Strictly dry natural ambient foley only.
+0.55s-3.40s Clerk's everyday conversational voice in natural outdoor acoustics ("所有测试项目全部双倍限时优惠信息校验" 0.55-3.40s); 4.00s-5.70s Witness's field-interview unscripted delivery ("连接词竟然仿佛共同出现" 4.00-5.70s). Strictly dry natural ambient foley only.
 ```
 
 ---
@@ -152,7 +152,7 @@ LOCKS
 FIRST FRAME AND BLOCKING
 Opens identically on Image 1.
 
-Shot 1 (0.0-6.0s): 0.00s to 0.55s Clerk looks up silently. 0.60s to 5.10s Clerk delivers "你先把小票放桌上，等我把后面两台机器的币补完再给你开单子。", holds through 6.00s.
+Shot 1 (0.0-6.0s): 0.00s to 0.55s Clerk looks up silently. 0.60s to 5.10s Clerk delivers "长度测试使用超过二十五个音节的连续文本来校验旧版的提示规则。", holds through 6.00s.
 
 OPTICS / CAMERA
 35mm prime at T4.0.
@@ -161,5 +161,5 @@ LIGHTING
 Clean overhead daylight.
 
 AUDIO
-0.60s-5.10s Clerk's unhurried everyday conversational delivery in natural room acoustics with zero commercial-announcer cadence ("你先把小票放桌上，等我把后面两台机器的币补完再给你开单子。" 0.60-5.10s). Strictly dry natural ambient foley only.
+0.60s-5.10s Clerk's unhurried everyday conversational delivery in natural room acoustics with zero commercial-announcer cadence ("长度测试使用超过二十五个音节的连续文本来校验旧版的提示规则。" 0.60-5.10s). Strictly dry natural ambient foley only.
 ```

@@ -20,7 +20,7 @@ Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9
 ## 2. Commercial Non-Negotiables & Clean-Plate Rules
 
 - **Brand**: `娃娃集合营` (`JOYOUS CAMP`)
-- **Historical offer (only if confirmed for current campaign)**: `59.9元` / `59块9` + `1100个币` / `1100个游戏币` + `空手/抓空兜底`（如“空手走算我的”“抓空算我的”）. Vary opening hook phrasing per video so scripts never feel copy-pasted.
+- **Historical offer (only if confirmed for current campaign)**: `59.9元` / `59块9` + `1100个币` / `1100个游戏币` + `空手/抓空兜底`. Use the confirmed campaign terms and any approved verbatim wording. Write new dialogue from the current scene.
 - **Clean AI Plates + NLE Overlays**: Never render Chinese subtitles, price tags, QR codes, or brand banners in AI generation. Always place a `> **【后期叠加：...】**` block directly after the video prompt specifying:
   1. Bottom safe-zone high-contrast subtitles synced to Bingo's speaking start timestamp.
   2. Top/margin clean price bar **`娃娃集合营 · 59.9元 = 1100个游戏币`** appearing when the offer is spoken.
@@ -80,4 +80,4 @@ Fast-track production preset for **Joyous Camp (`娃娃集合营`)** vertical `9
      - **Shot 2 Still**: Slot 1 `bingo-studio-reference.png` · Slot 2 `bingo-expression-sheet.png` · Slot 3 `bingo-three-view-turnaround.png` · Slot 4 `欢乐营夹娃娃机.png` · Optional Slot 5 `粉彩粉色毛绒玩具店 interior.png`.
      - **Shot 2 Video**: Slot 1 Generated Shot 2 Still (`0.00s` lock) · Slot 2 `bingo-studio-reference.png` · Slot 3 `bingo-expression-sheet.png` · Slot 4 `欢乐营夹娃娃机.png`.
    - **Optics & Lighting Baseline**: `ARRI Alexa Mini LF`, `28mm cinema prime at T4.0` (focus pinned strictly on Bingo's yellow eyes & thick red lips, zero rack focus), subtle `35mm` film grain, `~95 cm` eye-to-chest height handheld-stabilized rig, brief impact micro-tremor synced to prop hit + slow subtle `~6%` forward push-in as Bingo turns back into lens; `4200K` neutral-warm bright store ceiling light, dry satin-matte cream-grey terrazzo floor (`zero wet mirror puddles`, `zero plastic CG gloss`).
-   - **Delivery Extras**: Always include the `**镜头内容简述**：` line directly above `**首帧静态prompt**`, a `> **【后期叠加：...】**` callout, and a brief appendix with 2–3 drop-in alternative Chinese offer phrasing variants (`5.2–6.0 syl/s`) so the creator can swap lines without regenerating blocking.
+   - **Delivery Extras**: Always include the `**镜头内容简述**：` line directly above `**首帧静态prompt**`, a `> **【后期叠加：...】**` callout, and the confirmed offer as required. Provide alternative wording only on request and recheck each speaking window.
