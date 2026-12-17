@@ -2,6 +2,8 @@
 
 Executable cinematography and camera-movement guide for Seedance 2.5 and AI I2V `OPTICS / CAMERA` blocks.
 
+Use this vocabulary after deciding what the viewer needs to see. The detailed move fields below apply to executable video prompts. A concise shooting script may describe a static frame or a change in framing without filling every field.
+
 **Core principle:** *An adjective makes the model guess; a sealed camera instruction tells it what to do.* Never write vague filler (`"cinematic gliding camera"`, `"dynamic movement"`). Always seal every camera choice with exact physical parameters: `Move Type + Direction + Start → End + Speed + Trigger + What Stays Still`.
 
 > **Scope boundary:** This guide governs **motivated move selection and camera grammar**. For optical safe zones, fisheye proportion locks, 3D transparent-barrier occlusion, anti-clipping headroom, and 3-layer blocking, read [`references/still-vs-video-rules.md`](still-vs-video-rules.md).

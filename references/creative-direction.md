@@ -1,5 +1,13 @@
 # Vidframe Creative Direction, Color Script & Rhythm Guide
 
+## 摄影构思
+
+从本片要留下的印象出发，选取能改变观众理解的观察位置。草稿已经写出镜号时也先区分必留内容与暂拟拍法。若有多种拍法，内部比较它们让观众看见、误判或错过什么，选最合适的一种。无需固定风格选单或向用户展示推演。
+
+- 品牌 TVC 先找品牌与事件的联系。时装片对照商品图和上身图，找出穿着后最值得看的轮廓、材质或结构。让身体动作、光线和背景使它可读，核对关键瞬间是否被遮挡、裁掉或一闪而过。替换商品仍无差别时，调整动作或构图。保留客户要求的商品证据与落版时间。
+- 剧情看观众与角色各自何时知情。决定信息在镜内变化、切后揭示还是由画外声带入。切换前后比较注意力、空间关系、情绪或节奏的变化。道具出现不自动获得特写。
+- 复核时试删一镜，判断会失去什么。无损可合并或删除，锁定镜头保留。若沿用草稿的全部切点，确认每次切换仍有作用。检查合并后的动作时长、视线、方向和总时长。简稿只写影响执行的选择。
+
 ## 剧情与连载
 
 先找人物在这场戏里想从谁那里得到什么、为何现在行动、关系和障碍使哪种选择有代价。把“接着发生”换成“因为他这样选，对方只好……”。升级可来自失去退路或关系变化。用动作、回避与潜台词显示情绪转折。开场可用人物习惯、异常细节、气氛或视觉吸引，无固定秒数、幕数、高潮或反转。
@@ -14,13 +22,9 @@
 
 **When to run:** Fresh storyboard concepts from scratch, or whenever the user wants to elevate a flat/predictable draft. **Skip** for surgical single-shot edits, mechanical defect fixes, or `apparel` showcase mode.
 
-### A. Anti-Mediocrity 3-Angle Divergence (Before Locking the Shot List)
+### A. Compare treatments when useful
 
-When a brief needs divergence, compare two or three treatments:
-
-1. **Observational Deadpan / Mockumentary**: Static or bodycam/CCTV framing; characters take absurd stakes dead seriously while environment details carry the irony.
-2. **Claustrophobic Subjective / Pressure POV**: Tight framing, foreground occlusion, rack focus, or low-angle proximity locking the viewer inside the character's tension.
-3. **Power-Contrast Staging**: Wide negative space vs. doorway dominance, warm/cool color split, or sudden rhythmic pause right before the payoff cut.
+Use the perspective and timing decisions in 摄影构思. Derive alternatives from this brief and its constraints.
 
 ### B. One-Sentence Visual Thesis & Five Anchors (全片五锚定)
 
