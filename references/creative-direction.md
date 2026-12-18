@@ -14,9 +14,27 @@
 
 悬疑分开记录观众和双方何时得知线索。观众先知产生戏剧反讽，后知要有回看成立的伏笔。例如甲说没来过，却顺手抬起卡住的门把；乙只看到门开，下一场不能直接指认。双人戏可先同框建立轴线，再由听者反应改变权力。荒诞喜剧让角色认真维护错误前提，生活流或情感戏可停在未回答的动作。伪纪录片考虑拍摄者能否在场。非线性剪辑分开事件顺序与揭示顺序，转场用动作、声音或视线接力。商业剧情用商品改变解决办法，移去商品再看因果是否成立。
 
-逐切复用已批分镜，核对末态 → 变化依据 → 初态。脸、发型、体型、衣着、声线，人物关系、知情范围与情绪余量，物件归属、位置与开合，轴线、屏幕方向、视线、动作相位、时间光位。交接时确认哪只手何时松开。刻意断裂要让观众读懂意图。续集回查前集事实、未兑现承诺与角色设定，只在有下集动力时留扣。多人多时线难以追踪时才增表，按镜号记变化与依据。
+## 跨镜状态追踪与双向修改传播（内部机制）
 
-以下广告发散、节奏和 QA 是可选工具，只用与本片目标有关的条目。
+单镜修改或多镜串联时，在内部逐镜追踪以下 **10 项末态状态**（与前镜衔接核对 `末态 → 变化依据 → 下镜初态`；续集同步回查前集事实与未兑现承诺；仅在多人多时线难以追踪时才输出对照表）：
+1. **角色位置**（含知情范围与交接物体时哪只手何时松开）
+2. **角色朝向**（含屏幕运动方向、轴线与视线）
+3. **角色服装**（含脸、发型、体型、声线与战损/状态）
+4. **道具持有与消耗状态**（归属、位置、开合、已触发或已销毁）
+5. **对手存在与行动状态**（在场、被困、退场或追击矢量）
+6. **环境变化**（破坏痕迹、地形段位、天气或路径改变）
+7. **运动速度**（静止、缓行、冲刺、腾空、急停等动作相位）
+8. **情绪状态**（含情绪余量与人物关系变化）
+9. **光影条件**（时间段、色温、主光方向与天气氛围）
+10. **尾帧构图**（景别、焦点落点与出画方向）
+
+**双向修改传播规则**：任意镜头改动时，内部先分析上下游影响再动笔：
+- **向前检查**：补齐或修正必要的铺垫、起因、道具来源与入画衔接（避免下游出现无源头的变化）。
+- **向后检查**：沿时间线逐镜向下核查，直到该状态被下一次明确事件（如换装、对手退场、切场）覆盖为止。
+- **同步清单**：将受影响项同步更新至脚本、分镜表、资产引用（含禁连项）、首尾帧 Prompt、视频 Prompt 及生成节点依赖关系。
+- **严禁无故重写未受影响的镜头**；刻意剪辑断裂须让观众读懂意图。
+
+以下广告发散、节奏和 QA 是可选工具，按任务复杂度启用，只用与本片目标有关的条目。
 
 ## 1. Optional Phase 1.2 — Visual Thesis & Anti-Mediocrity Divergence
 
@@ -96,6 +114,22 @@ Default to clean **straight hard cuts**. Use specialized bridges only when motiv
 - **L-Cut (Audio trails picture)**: Reaction shot enters silently while the speaker's final word finishes off-screen (`check lip-sync safety in canvas isolation`).
 - **Match / Action Cut**: Cut mid-gesture (door shove, cup slam) or across matching geometry; never rely on flash frames or generic whooshes.
 
+### D. Action Complexity & Three-Layer Duration Budget (动作复杂度与三层时长预算)
+
+Never conflate how long a shot runs in the final edit with how much physical time an AI video generator needs to execute clean physics. Manage three durations independently:
+
+1. **AI Generation Duration (`AI 生成画布时长`)**: The raw clip length requested from the generator (e.g., `5s`, `6s`, `8s`, `10s`), sized for clean acceleration, inertia, and tail settle.
+2. **Usable Action Duration (`有效动作时长`)**: The clean core window inside the generated clip where action, lip-sync, or camera geometry holds without early-start artifacts or tail drift.
+3. **Final Editorial Duration (`成片剪辑时长`)**: The trimmed duration placed on the NLE timeline (e.g., cutting `2.8s` of peak action out of a `6s` generation, or speed-ramping in post).
+
+**Feasibility check (internal):** Before locking a shot's generation duration, weigh 6 complexity drivers: **action count**, **active subject count**, **state transitions** (e.g., prop trigger, costume swap, trap), **camera trajectory complexity**, **physical interactions/collisions**, and **intentional pause / dead-stop holds**.
+
+**Over-budget resolution (never mechanically cram all beats into a fixed short clip):**
+- **Extend AI Generation Duration** (e.g., `5s → 6s–8s`) so beats breathe and NLE trims the best window.
+- **Split into two shots** when one clip tries to carry two distinct climaxes or contradictory camera geometries.
+- **Drop lower-priority `P2–P4` beats** (`references/still-vs-video-rules.md §4`) to protect `P0`/`P1`.
+- **Defer speed-ramps, impact flashes, or tight whip-cuts to NLE post-production** rather than forcing fragile micro-timings inside a single I2V pass.
+
 ---
 
 ## 4. Micro Color Script (轻量情绪色彩脚本)
@@ -120,9 +154,9 @@ Run this 6-point director audit **separately** from `scripts/lint_prompt_doc.py`
 1. **Anti-Mediocrity**: Did we reject the generic chronological default in favor of a sharper visual thesis?
 2. **Three-Jobs Test**: Does every single shot change emotion, advance information, or raise pressure?
 3. **Three-Detail Grounding**: Does each key shot carry concrete environmental pressure + body micro-action + sound/motif anchor (zero `"cinematic"` / `"stunning"` filler)?
-4. **Motivated Camera (`references/camera-language.md`)**: Does every camera move answer *"what changed?"*—or stay intentionally locked off?
-5. **Rhythm & Pause**: Do shot lengths step smoothly with a clear breath/pause before peak payoff and zero consecutive redundant beats?
-6. **Color & Spatial Continuity**: Do screen direction, eye-trace, and the micro color script hold coherently across every cut?
+4. **Motivated & Differentiated Camera (`references/camera-language.md §4–5`)**: Does every camera move translate complex maneuvers into executable geometry, avoid unmotivated composition/action repetition across the film, and serve the scene's genre/emotion (including staying locked off when stillness serves the beat)?
+5. **Rhythm, Pause & Duration Budget**: Do shot lengths step smoothly with a clear breath/pause before peak payoff, realistic three-layer duration budgets (`AI Generation / Usable Action / Final Editorial`), and zero mechanically crammed beats?
+6. **Cross-Shot State & Color Continuity**: Do all 10 end-of-shot states, bidirectional revision propagation, eye-trace, and the micro color script hold coherently across every cut?
 
 ---
 

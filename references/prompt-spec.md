@@ -9,8 +9,8 @@
 Follow this top-to-bottom layout:
 
 1. `# <Project Title>（<Total Duration> <Style Tag>）`
-2. `> **规格总览**：...` (aspect ratio, final edit length, shot count, target model, canvas budget, asset summary)
-3. `## 全片 XX 秒成片排布总表` (Markdown table: `顺序 | 成片时段 | 成片取值 | 镜头内容 | 素材来源或补镜方式 | 核心衔接与画面要点`)
+2. `> **规格总览**：...` (aspect ratio, final editorial length, shot count, target model, AI generation canvas budget vs. usable/editorial trim plan, asset summary)
+3. `## 全片 XX 秒成片排布总表` (Markdown table: `顺序 | 成片时段 | 成片取值 | 镜头内容 | 素材来源或补镜方式 | 核心衔接与画面要点`; keep **AI Generation Duration**, **Usable Action Duration**, and **Final Editorial Duration** distinct whenever raw clips exceed the edited cut length)
 4. `## 新增补镜与成片落位对照表` (when producing bridge/insert canvases: canvas timestamp vs edit extract window)
 5. `### 通用基准资产` (character turnaround sheets, local verified clean clips, and where each sheet IS and IS NOT allowed)
 6. Optional `### 角色声纹与对白定稿` (when any shot contains spoken dialogue: Character Voiceprints, verbatim Phase 1.5 locked Chinese lines, Motivated Delivery beats, Vocal Profiles, and commercial-info placement)
@@ -22,6 +22,8 @@ Follow this top-to-bottom layout:
 ## 2. Still-Frame Section Format
 
 When Midjourney is selected, apply [the MJ still handoff](midjourney-stills.md) inside this format. Put attachment roles in node bullets and the MJ suffix inside the still fence. Rebuild video slots from approved images.
+
+**Time-state boundary:** Every start-frame still strictly depicts `t = 0.00s` (**Initial State** only—see [still-vs-video-rules.md](still-vs-video-rules.md) §1); never paste the full shot/storyboard action summary into the still prompt or spoil unoccurred impacts, prop triggers, swaps, or late entrances. When a shot uses dual start+end-frame control, author the optional end-frame still cleanly as **Final State** (`t = end`) under its own still block.
 
 ```markdown
 ## 镜头 1 首帧｜<简明镜头标题>（9:16 · 新生成 / 直接复用）

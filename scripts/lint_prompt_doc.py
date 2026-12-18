@@ -83,6 +83,51 @@ STILL_SUMMARY_RE = re.compile(
     re.IGNORECASE,
 )
 
+STILL_TIMELINE_LEAK_RE = re.compile(
+    r"\b(?:"
+    r"Shot\s+\d+\s*\(\s*\d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?s\s*\)|"
+    r"\d{1,2}\.\d+\s*s\s*(?:to|[–-])\s*\d{1,2}(?:\.\d+)?\s*s|"
+    r"\d{1,2}\s*s\s*(?:to|[–-])\s*\d{1,2}\.\d+\s*s|"
+    r"(?:from|between)\s+\d{1,2}(?:\.\d+)?\s*s\s*(?:to|and|[–-])\s*\d{1,2}(?:\.\d+)?\s*s"
+    r")\b",
+    re.IGNORECASE,
+)
+
+NAMED_CAMERA_JARGON_RE = re.compile(
+    r"\b(?:"
+    r"MRMC\s+Bolt|Bolt\s+(?:high-?speed|robotic|arm|rig|crane)|"
+    r"Technocrane|Russian\s+Arm|U-Crane|"
+    r"Kendrick\s+Lamar|HUMBLE\.?|"
+    r"Wes\s+Anderson|Tarantino|Spielberg|Michael\s+Bay|Wong\s+Kar-?wai|"
+    r"Christopher\s+Nolan|Edgar\s+Wright|David\s+Fincher|Stanley\s+Kubrick"
+    r")\b",
+    re.IGNORECASE,
+)
+
+CAMERA_EXECUTABLE_CUES = (
+    re.compile(
+        r"\b(?:\d{1,3}mm|wide-?angle|telephoto|fisheye|macro|focal\s+length|zoom(?:s|ing)?|rack\s+focus|shallow\s+depth|deep\s+focus)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:eye-?level|low-?angle|high-?angle|overhead|top-?down|ground-?level|chest-?height|waist-?height|shoulder-?height|dutch\s+angle|pitched|angled\s+(?:up|down)|mounted\s+at|\d+\s*(?:cm|m)\s+above)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:dolly|track(?:s|ing)|orbit(?:s|ing)|whip-?pan|arc(?:s|ing)|push(?:es|ing)\s+in|pull(?:s|ing)\s+back|boom(?:s|ing)|crane(?:s|ing)|sweep(?:s|ing)|tilts?|pans?|parallax|foreground|background|horizon|pivots?|locks?\s+off|static\s+tripod|stationary)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:\d+(?:\.\d+)?s|decelerat|accelerat|snap(?:s|ping)?\s+to\s+a\s+(?:dead\s+)?stop|dead\s+stop|hold(?:s|ing)?|pause|settl(?:es|ing)|ramping|slow-?motion|constant\s+speed)\b",
+        re.IGNORECASE,
+    ),
+)
+
+VIDEO_BEAT_RANGE_RE = re.compile(
+    r"(?<!\()\b\d{1,2}(?:\.\d+)?\s*s?\s*(?:to|[–-])\s*\d{1,2}(?:\.\d+)?\s*s\b(?!\):)",
+    re.IGNORECASE,
+)
+
 # Keep the historical style heuristics available to legacy callers.
 # Current profiles check the actual speaking window instead of targeting a sentence length.
 LEGACY_DIALOGUE_STYLE = frozenset({
@@ -894,6 +939,18 @@ def lint_still_prompt(body: str, start_line: int, section: str, findings: list[F
             )
         )
 
+    m_tl = STILL_TIMELINE_LEAK_RE.search(body)
+    if m_tl:
+        findings.append(
+            Finding(
+                "WARN",
+                "STILL_TIMELINE_LEAK",
+                start_line,
+                section,
+                f"Still-frame prompt contains video timeline progression '{m_tl.group(0)}'; first-frame stills must depict t=0.00s Initial State only.",
+            )
+        )
+
 
 def lint_cover_prompt(body: str, start_line: int, section: str, findings: list[Finding]) -> None:
     for pat, label in COVER_SLOP_PATTERNS:
@@ -1242,6 +1299,42 @@ def lint_video_prompt(
                     start_line,
                     section,
                     f"Spoken dialogue starts at {st:.2f}s (shot start {shot_start:.2f}s) without an explicit ZERO EARLY-SPEECH / sealed-lips silence lock.",
+                )
+            )
+
+    # 6.5. Executable camera translation & per-shot action density checks (WARN-only)
+    optics_text = sections.get("OPTICS / CAMERA", "")
+    if optics_text:
+        m_jargon = NAMED_CAMERA_JARGON_RE.search(optics_text)
+        if m_jargon:
+            cue_hits = sum(1 for rx in CAMERA_EXECUTABLE_CUES if rx.search(optics_text))
+            if cue_hits < 2:
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "VIDEO_UNTRANSLATED_RIG_JARGON",
+                        start_line + positions["OPTICS / CAMERA"],
+                        section,
+                        f"OPTICS / CAMERA relies on named rig/director/MV shorthand ('{m_jargon.group(0)}') without concrete executable geometry (focal length, start position, trajectory, subject motion/parallax, or speed/settle).",
+                    )
+                )
+
+    for shot_st, shot_en, shot_body in shot_ranges:
+        shot_dur = shot_en - shot_st
+        if shot_dur <= 0:
+            continue
+        # Strip the leading "Shot N (a-bs):" header before counting inner action beats.
+        inner_body = re.sub(r"^Shot\s+\d+\s*\([^)]+\)\s*:", "", shot_body, count=1)
+        beat_ranges = VIDEO_BEAT_RANGE_RE.findall(inner_body)
+        beat_count = len(beat_ranges)
+        if (shot_dur <= 4.0 and beat_count >= 5) or (beat_count >= 6 and (shot_dur / beat_count) < 0.70):
+            findings.append(
+                Finding(
+                    "WARN",
+                    "VIDEO_ACTION_OVERPACKED",
+                    start_line + positions["FIRST FRAME AND BLOCKING"],
+                    section,
+                    f"Shot ({shot_st:g}–{shot_en:g}s, {shot_dur:.1f}s) packs {beat_count} distinct timestamped beats ({shot_dur / beat_count:.2f}s/beat); evaluate extending AI Generation Duration, splitting shots, dropping P2-P4 details, or deferring fast cuts to NLE.",
                 )
             )
 

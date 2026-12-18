@@ -104,18 +104,48 @@ Never pick a camera move because it "looks cool." Choose strictly from what chan
 
 ---
 
-## 4. Sealed Move Spec & Aspect-Ratio Physics (封装规范与画幅适配)
+## 4. Translating Terminology into Executable Visual Instructions (摄影术语 → 可执行视觉指令)
 
-1. **One main move per shot** (two at most, joined by an explicit physical trigger such as *"the moment the coin bucket hits the counter, transition from micro-recoil into..."*).
-2. **Always write the 5-part Move Seal** inside `OPTICS / CAMERA`:
-   - **Lens & T-stop** (e.g., `28mm prime at T4.0`, `zero rack focus` for dialogue lip clarity)
-   - **Mount height & pitch** (e.g., `chest-height 1.2m, level`)
-   - **Move & direction** (e.g., `slow physical dolly push-in` / `strictly static locked tripod`)
-   - **Start → End framing & speed** (e.g., `from medium wide to tight chest-up MCU at steady 0.25x crawl over 0.60–3.20s`)
-   - **Holds / What stays fixed** (e.g., `horizon strictly level, zero lateral pan, settles completely still 3.20–5.00s`)
-3. **Aspect-ratio physics (`9:16` vs. `16:9`)**:
-   - **Vertical `9:16`**: Vertical travel (**Tilt, Pedestal, Crane**) and Z-depth moves (**Dolly Push-In / Pull-Out**) read powerfully; lateral Pans/Trucks feel cramped unless staged cleanly around center-safe action (`y 20%–75%`, clear of top/bottom UI & NLE overlays).
-   - **Horizontal `16:9` / `4:3`**: Lateral **Truck**, **Orbit**, and wide-angle **Pull-Outs** maximize horizontal blocking and multi-layer parallax.
+Keep standard cinematography terminology and rig references as concise shorthand, **but never rely solely on equipment brands, director names, film titles, or music-video references** (`e.g., "MRMC Bolt", "Technocrane", "Spielberg oner", "HUMBLE. crane"`) to communicate complex motion—AI video models cannot reliably translate brand/title shorthand into exact pixel motion on their own.
+
+### 8-Parameter Executable Expansion (For Complex Moves)
+Whenever a shot requires complex movement, translate the move into concrete physical & optical facts inside `OPTICS / CAMERA` and `FIRST FRAME AND BLOCKING`:
+1. **Starting composition (`起始构图`)**: Initial shot size, subject placement, horizon pitch.
+2. **Camera initial position (`摄影机初始位置`)**: Mounting height, distance, and side relative to subject.
+3. **Actual camera trajectory (`摄影机实际运动轨迹`)**: Physical 3D path (`dive`, `135° rising circular arc`, `lateral truck`, `forward push`), direction, and obstacle clearance.
+4. **Subject screen-position change (`主体在画面中的位置变化`)**: Whether subject stays mathematically pinned dead-center, swells from wide to MCU, or exits a specific frame edge.
+5. **Background parallax & perspective shift (`背景视差与透视变化`)**: How foreground/background planes slide, stretch, compress, or whip-blur around the subject.
+6. **Acceleration, deceleration & dead-stop holds (`加速度、减速度与停顿`)**: Exact timestamps of bursts, speed-ramps, and zero-overshoot static holds.
+7. **Focal-length change (`焦距变化`)**: Fixed prime vs. optical zoom range (`e.g., 135mm -> 24mm` counter-zoom, `24mm -> 85mm` snap-zoom).
+8. **Final composition (`最终构图`)**: Ending shot size, horizon state, and focus plane.
+
+### Simple-Shot Sealed Baseline & Optional Multi-Phase Moves
+- For straightforward shots, keep `OPTICS / CAMERA` lean: **Lens & T-stop + Mount height/pitch + Move & direction + Start -> End framing + Holds/Fixed elements**.
+- **Optional two-phase kinetic move** *(use only when genre/beat calls for impact burst—never as a default)*: pair a brief real-time impact recoil/burst (`0.00–0.55s`) with a motivated speed-ramped closing glide or orbital arc that changes subject scale meaningfully instead of matching subject speed passively.
+- **Aspect-ratio physics (`9:16` vs. `16:9`)**:
+  - **Vertical `9:16`**: Vertical travel (**Tilt, Pedestal, Crane**) and Z-depth moves (**Dolly Push-In / Pull-Out**) read strongly; lateral trucks need center-safe blocking clear of top/bottom UI overlays.
+  - **Horizontal `16:9` / `4:3`**: Lateral **Truck**, **Orbit**, wide **Pull-Outs**, and deep **Dolly Zooms** maximize horizontal parallax.
+
+---
+
+## 5. Film-Wide Shot Differentiation & Style Neutrality (全片镜头差异化与审美中立)
+
+For multi-shot films, audit the shot list internally across **10 differentiation axes**:
+1. **Shot size (`景别`)**
+2. **Focal length (`焦段`)**
+3. **Camera height (`机位高度`)**
+4. **Viewing direction (`观察方向`)**
+5. **Subject composition placement (`主体构图位置`)**
+6. **Camera trajectory (`摄影机运动轨迹`)**
+7. **Speed change (`镜头速度变化`)**
+8. **Action type (`动作类型`)**
+9. **Visual climax (`视觉高潮`)**
+10. **Narrative function (`镜头叙事功能`)**
+
+### Differentiation & Restraint Rules
+- **Eliminate unmotivated repetition**: Flag consecutive or cross-scene shots that accidentally recycle the exact same viewing angle, diagonal slope/entry vector, framing template, or action climax without dramatic purpose.
+- **Protect intentional repetition**: Explicitly **allow** motivated visual motifs, symmetrical bookends, rhythmic parallel cuts, deadpan repetition, and static locked-off shots whenever they serve emotion, theme, or rhythm.
+- **Anti-default aesthetic law**: Never treat high-speed FPV, heavy orbits, wide-angle distortion, Dutch angles, rapid crash-zooms, or any single signature technique as default quality. Quiet static minimalism in an emotional drama, restrained editorial glides in a fashion film, and kinetic wide-angle moves in extreme sports are equally valid—**camera language obeys genre, character emotion, narrative intent, and visual style**.
 
 ---
 

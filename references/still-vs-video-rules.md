@@ -1,81 +1,93 @@
-# Still vs. Video Rules, Physical Solidity & Dynamic Camera Design
+# Still vs. Video Rules, Time-State, 3D Logic & Hybrid Asset Protection
 
-Rules distilled from real I2V production failures so first frames generate cleanly and video motion carries genuine cinematic weight.
+Internal pre-generation verification rules distilled from real AI image/video failures. Run internally scaled to task complexity—skip heavy multi-layer checks on simple single-beat requests and never dump raw checklists onto the user.
 
-## 1. Still-Frame vs. Video Prompt Split
+---
 
-Never copy-paste video-motion language into a still-frame prompt.
+## 1. Shot Time-State Management (五段镜头时间状态管理)
 
-| Dimension | Still-Frame Prompt (`首帧静态prompt`) | Video Prompt (`视频prompt`) |
+Before writing a start frame, video prompt, or optional end frame, separate the shot internally into five time states:
+
+1. **Initial State (`t = 0.00s`)** — Exact starting posture, spacing, environment, and already-present cues.
+2. **Action Initiation** — First physical trigger or camera start.
+3. **Action Development** — Travel, interaction, escalation, or state transition.
+4. **Climax** — Peak physical impact, transformation, reveal, or emotional turn.
+5. **Final State** — Ending posture, changed environment/prop state, and closing composition (maps to optional End Frame).
+
+### Non-Negotiable First-Frame Law
+- **First frame = `Initial State (t = 0.00s)` ONLY.**
+- **Forbid premature spoilers**: Never write unoccurred actions, collisions, destruction, explosions, prop triggers, costume swaps, late character/object entrances, or event outcomes into Frame 0.
+- **Allow present foreshadowing**: Already-existing hazards, environmental clues, distant threats, and physical runway/clear space for upcoming action belong in Frame 0.
+- **Never copy storyboard prose verbatim into a still prompt**: A storyboard summarizes `Initial -> Climax -> Final`; a still prompt must freeze ONLY `t = 0.00s`.
+
+### Still-Frame vs. Video Split
+
+| Dimension | Still-Frame Prompt (`首帧静态prompt` · `t = 0.00s`) | Video Prompt (`视频prompt` · `0.00s -> End`) |
 | --- | --- | --- |
-| **Pose & gravity** | Planted feet, balanced weight, clear hand grips, distinct separate silhouettes | Kicks, lunges, collapses, door slams, swift arm releases, avalanches |
-| **Crowd & NPCs** | Well-spaced candid figures in natural proportions (`distinct separate silhouettes`), kept clear of extreme corner stretch | Coordinated multi-layer crowd reactions (filming on phones, stepping back, traffic creeping) |
-| **Optical language** | Keep stylized lenses (`16mm fisheye`, `18mm ultra-wide`) when creatively required, paired with explicit natural human proportion locks inside the optical safe zone (`x 15%–85%`) | Add camera shake, recoil tremor, speed-ramp, crane/dolly arcs, rotor vibration, exposure auto-gain |
-| **Forbidden/risky terms** | Avoid `distortion`, `warped`, `chaotic crowd`, `mid-air flying limb`, `motion-blurred people` | Avoid freezing interactive props completely static in frame 0 just to avoid clipping |
+| **Time scope** | Single frozen instant (`Initial State`); optional End Frame freezes `Final State` | `Action Initiation -> Development -> Climax -> Final State` |
+| **Pose & gravity** | Grounded weight or poised starting stance, clear contact shadows, distinct separate silhouettes | Launches, impacts, collapses, prop triggers, transformations, door slams |
+| **Crowd & NPCs** | Well-spaced calm figures in natural proportions clear of extreme edge stretch | Coordinated multi-layer reactions synced to hero peak beats |
+| **Optical language** | Stylized lenses (`16mm`, `14mm`, `fisheye`) paired with proportion locks inside safe zone (`x 15%–85%`) | Recoil tremor, speed-ramp, crane/orbital arcs, rack focus, optical zoom shifts |
+| **Avoid** | Video timestamps (`0.00s to 2.00s`), `distortion`, `warped`, `chaotic crowd`, `mid-air flying limb`, `motion-blurred people` | Dead-freezing interactive props at frame 0 just to avoid clipping |
 
-### Preserving Stylized Lenses Without Breaking NPC Anatomy
+### Preserving Stylized Lenses & Surgical Revisions
+- **Do not strip stylized lenses** when fixing edge warping: remove warp-inviting words (`distortion`, `warped`), constrain lens curvature to architecture/terrain, and place subjects inside the optical safe zone with explicit natural proportion locks.
+- **Surgical revision**: When framing/lens feel works and only one entity fails, keep camera angle, focal length, lighting, and layout verbatim; patch only the failing entity.
 
-Do **not** strip stylized lens choices (`fisheye`, `ultra-wide`) when fixing distorted humans. Instead:
-1. Remove trigger words that invite anatomical warping (`distortion`, `heavy barrel warp across people`).
-2. Keep the stylized lens (`16mm ultra-wide fisheye chest-mounted body-worn camera`) and constrain curvature to architecture (`showing subtle curved corridor walls and doorframe edges while keeping natural human body proportions`).
-3. Place human subjects explicitly inside the optical safe zone (`x 16%–44%, y 20%–92%`, `both feet planted firmly on the concrete floor`).
+---
 
-### Surgical Revision Protocol
+## 2. 3D Space, Gravity & Motion Logic Verification (三维空间与运动逻辑核验)
 
-When the user says a first version had great lens feel/framing and only wants localized fixes (e.g., deformed background NPCs):
-- Keep the exact camera angle, focal length, lighting, and hero layout verbatim from the preferred draft.
-- Patch only the failing entities (spacing, stance, grounded contact, clear silhouettes).
-- Never delete background life entirely or change lens angle unless the user requests a new composition.
+Before authoring an action, chase, interaction, or complex spatial shot, verify 9 physical facts internally:
 
-## 2. 3D Physical Occlusion & Unobstructed Momentum
+1. **Terrain elevation & gravity vector**: Which side is uphill vs. downhill? Enforce authentic gravity (never let a downhill rider spawn in a valley and slide uphill toward camera).
+2. **Subject start & target positions**: Where does the subject begin at `t = 0.00s` and where must they end?
+3. **Body orientation & eye-line direction**: Where do torso and gaze point at `t = 0.00s`?
+4. **Actual travel vector**: Does travel direction match body/board/vehicle heading and slope gravity?
+5. **Vehicle & equipment heading**: Do wheels, skis, boards, or props point cleanly along the travel path?
+6. **Opponents & secondary moving subjects**: Are pursuer and pursued moving along coherent vectors (no accidental opposite-direction head-on collision when staging a chase)?
+7. **Camera position, optical axis & travel direction**: If camera rides ahead looking back uphill at a chase, both pursuer and pursued face toward camera downhill—never mix a front-facing pursuer with a rear-facing fleeing hero.
+8. **Screen projection & spatial depth**: Do midground/background terrain cues (peaks, cliffs, corridor walls, street depth) prevent unintended flat-plain compression at ultra-low camera heights?
+9. **Composition headroom for upcoming motion**: Does Frame 0 leave enough runway, limb clearance, and top/side headroom for the planned gesture, entrance, or camera sweep?
 
-Before writing an I2V prompt from a fixed start frame, inspect the start-frame image for three physical facts:
+### 3D Physical Solidity & Occlusion
+- **Transparent-barrier occlusion**: For glass doors/windows/cabinets, state explicitly which 3D side limbs and props remain on.
+- **Exact prop inventory**: Count real handles/props visible in Frame 0; never invent phantom handles or duplicate a moving prop across opposite frame corners (`防道具合二为一`).
+- **Remaining movement headroom**: Measure unobstructed travel gap before driving motion (e.g., push an already-open door further outward toward bumpers rather than dead-freezing it or clipping inward across bodies).
+- **Visible exit cavity (`先验洞口，再写下落`)**: Never drop objects through sealed glass/containers unless an open chute/exit is visibly present in Frame 0.
 
-1. **Transparent-barrier occlusion**: If hands interact with glass doors, windows, or display cabinets, state explicitly which 3D side the forearm and hand stay on (`right forearm and hand remain strictly on the interior aisle side of the left glass pane`).
-2. **Exact prop inventory**: Count real handles, bars, and props visible in the start frame. Never invent extra handles (e.g., spawning a second low door handle for a short character when the door only has one adult-height pull bar—describe the character pushing the solid lower metal stile instead).
-3. **Remaining movement headroom (Never dead-freeze props)**:
-   - **Anti-pattern**: Start frame shows doors already open `~78°`; prompt overcorrects with *"keep doors completely wide open shifting only a fraction"* and the character passively drops their arm. Result: dead stroll with zero impact.
-   - **Positive pattern**: Measure the remaining physical gap (`~78°` open still leaves `15°–25°` before touching flanking cabinets). Drive explosive motion **strictly in the unobstructed outward direction** (`SHOVE both open glass doors violently FURTHER OUTWARD 78° -> 102° until the metal frames slam into the cabinet bumpers with a crisp 2–3° elastic rebound`), while forbidding inward closing across bodies.
-4. **Visible Exit / Cavity Verification (`先验洞口，再写下落`)**:
-   - Never instruct an object to drop *into* or *out of* a sealed container (e.g., a plushie dropping down a claw machine's prize chute) unless an unobstructed drop hole or chute is visibly present in Frame 0. When a cabinet is packed solid with no visible exit, keep the object safely lifted and suspended behind the sealed glass (`strictly behind the front glass, never dropping downward`) so it never clips through glass or console panels.
-5. **Mascot / Short-Limb Frame-0 Pose Respect (`顺应首帧短手体态`)**:
-   - For short-limbed plush mascots (`~115 cm`), never force unnatural mid-motion contortions that contradict Frame 0 (such as swinging straight hanging arms behind the back while running at high speed); keep limbs aligned with Frame 0 or use unobstructed side gestures, and never dip the camera to foot-only close-ups that crop the mascot's head out of frame.
+---
 
-## 3. High-Impact Two-Phase Camera Choreography
+## 3. Hybrid Visual Style & Character Asset Protection (混合视觉风格与角色资产保护)
 
-A constant-speed level dolly matching subject walking speed neutralizes scale change and kills visual punch. For heroic entrances or peak beats, design a **two-phase camera move**:
+When blending live-action/photorealistic environments with stylized, mascot, animated, or non-human characters, manage **six visual layers independently**:
 
-- **Phase 1 — Impact Burst (`0.00–0.55s`, real-time cadence)**:
-  - Mount a wide prime low (`24mm–28mm` at `40–50 cm` height tilted slightly upward).
-  - Sync a brief shockwave micro-tremor and crisp backward snap-recoil directly to the physical impact (door slam into stops, heavy boot stomp, twilight flare sweep, shaking dust motes).
-- **Phase 2 — Speed-Ramped Closing Glide (`0.55–5.00s`, commanding slow-motion swagger)**:
-  - Speed-ramp smoothly from burst into muscular slow motion.
-  - Track backward along a subtle rising arc (`45 cm -> 70 cm` height with `~6°` upward pitch) **slightly slower than the subjects' forward stride** so they actively close distance on the wide-angle lens—swelling from doorway full-body scale into an imposing cowboy-shot two-shot while foreground props (e.g., heavy buckets) heft sharply higher.
+1. **Environment realism** (authentic terrain, architecture, atmosphere, weather)
+2. **Character design** (silhouette, facial geometry, stylized anatomy, signature markings)
+3. **Character proportions** (height ratio, head-to-body ratio, compact/stylized limbs)
+4. **Material rendering** (plush, matte vinyl, painted metal, coarse weave, scarred CG hide vs. skin)
+5. **Lighting integration** (shared key direction, rim light, bounce fill, grounded contact shadows)
+6. **Motion physics** (weight, inertia, recoil, secondary cloth/particle response)
 
-## 4. Multi-Layer Cinematic Blocking (With Restraint)
+### Asset-Fidelity Rules
+- **Photorealistic environments must NEVER overwrite stylized character design**: Explicitly anchor defining stylized silhouettes, contours, facial markings, materials, and wardrobe details—and guard against realistic biological drift when needed (e.g., preventing a stylized creature from reverting to generic realistic wildlife).
+- **View-matched reference selection**: Match each shot's camera angle to the most informative reference view (front, 3/4, pure profile, rear). When a character's core identity lives in profile or 3/4 silhouette, avoid forcing an unanchored extreme angle that erases signature contours; never wire whole multi-view turnarounds blindly into incompatible framing without specifying which view/features lock.
+- **Non-standard body proportion assessment**: For short-limbed, chibi, plush, or non-human proportions, evaluate whether tight cropping, occlusion, or extreme wide perspective will cause the model to hallucinate standard adult human limbs/legs. Keep proportion anchors visible when drift risk is high—while **preserving full creative freedom** to use close-ups, partial framing, or stylized angles whenever intentionally designed and protected.
+- **Surface realism & focus control**: Counter greasy/plastic AI sheen with explicit dry matte/fabric/material finishes; when foreground particles or props rush past a key subject, lock aperture and focus explicitly (`e.g., T4.0 pinned on subject eyes/face, zero autofocus hunting`).
 
-仅在场景需要活跃背景时选用下述调度。按叙事选择主体、已有配角反应、环境、道具反馈或静止，不按秒数加人。
+---
 
-1. **Primary action**: Hero movement, weight transfer, decisive prop interaction.
-2. **Secondary/group reaction (human, patron, or animal)**: Nearby bystanders stepping clear or ducking, background store patrons spinning around wide-eyed / spilling items / raising phones to film, onlookers sipping tea unfazed for deadpan contrast, livestock/birds/dogs scattering or alerting.
-3. **Environment/prop feedback**: Radial dust shockwaves, rattling carts/firewood/benches, swaying branches/banners/poles, brief marquee/signage voltage flicker, concentric water waves, falling leaves or straw, glass reflection flashes.
+## 4. Visual Information Priority (P0–P4) & Multi-Layer Seeding
 
-### Still-to-Video Seeding Rule (先埋入、再驱动)
+For complex shots, rank elements internally before writing prompts:
+- **P0 — Core narrative event**: The irreversible beat or reveal that justifies the shot.
+- **P1 — Primary subject & essential interaction**: Unmistakable hero/opponent identity, contact, and spatial clarity.
+- **P2 — Supporting action**: Secondary gestures, follow-through, minor reactions.
+- **P3 — Environmental & physical feedback**: Snow plumes, dust rings, reflections, wind flutter, light flicker.
+- **P4 — Decorative detail**: Extra atmospheric motes, distant background polish.
 
-Never conjure reactive background humans or animals out of thin air mid-shot in a video prompt, and never leave seeded background life static:
-1. **Seed in Frame 0 (`首帧静态prompt`)**: Place every reactive bystander, store patron, animal, or secondary prop explicitly inside the start frame—in **calm grounded poses**, `natural human body proportions`, and `distinct separate silhouettes` tucked cleanly in mid/background zones clear of the hero's head, face, and extreme edge stretch.
-2. **Trigger in Video (`FIRST FRAME AND BLOCKING`)**: Give each seeded secondary layer an explicit **timestamped reaction** synced to the hero's peak action/impact (`e.g., 0.55–1.80s background patrons spin around wide-eyed and step back while the clerk drops a coin cup`) plus physical environment feedback (`dust ring, flickering marquee, scattering birds`).
-3. 对本应反应却冻结的元素核对首帧与动作。
+**Budget triage rule:** Whenever model capacity, slot count, or shot duration is tight, cut or simplify from `P4 -> P3 -> P2` first—**never sacrifice `P0` or `P1`**.
 
-根据构图分离轮廓。仅需防焦点漂移时考虑 T4 固焦。
-
-### In-Scene Eye-Lines & Single-Prop Integrity
-
-- **Reserve direct lens stares strictly for hook openers and comedic/commercial payoffs**: Across middle action and escalation shots, direct characters' gazes strictly toward in-scene opponents, props, or action paths (`eye-line locked on partner/object, ZERO camera stare`). Breaking the fourth wall in every consecutive shot turns I2V action into static mugging.
-- **Avoid phantom prop duplication/merging (`防道具合二为一`)**: Never draw a swinging rope/pendulum log paused at one upper corner in Frame 0 while asking the video prompt to sweep it in from the opposite side—I2V models spawn a second moving prop and merge both mid-shot. Anchor single moving props along an unobstructed existing path or use a grounded solid target instead.
-- **Avoid micro-3% static camera drifts**: Unless holding a deliberate deadpan freeze beat after impact, give action shots measurable camera movement (`10–20%` push-in, `15°–22°` low orbital arc, or push-to-impact snap pull-back recoil) rather than locked tripod security-cam framing.
-
-## 5. Surface Realism & Optical Focus Control
-
-- **Eliminate greasy/plastic AI sheen**: Specify dry satin-matte flooring (`dry satin-matte dark grey terrazzo tiles with soft diffused sheen, zero wet mirror puddles`), natural neutral-warm skin pores (`free of greasy orange-red specular spill`), matte coarse wool weave, and light-absorbing short-pile velvet.
-- **Prevent foreground autofocus hunting**: Whenever props rush toward camera in front of a speaking/staring hero (e.g., coins sliding down a table), stop down to `T4.0` and write an explicit `- T4.0 SUBJECT FOCUS LOCK:` pinning focus strictly on the hero's eyes and lips while keeping foreground moving props softly readable (`strictly zero rack focus, zero autofocus hunting`).
+### Seeding & Eye-Line Discipline
+- **Seed only `t = 0.00s` layers**: Place already-present reactive bystanders, props, or background life calmly inside Frame 0 with separated silhouettes, then trigger timestamped reactions in video. Do not conjure late-entering props into Frame 0 (let late entrances arrive cleanly on-time in video).
+- **In-scene eye-lines**: Reserve direct-to-lens stares for motivated hooks, complicity, or payoffs; keep mid-action gazes locked on in-scene targets, paths, or partners.

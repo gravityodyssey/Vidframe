@@ -6,7 +6,7 @@
 
 ## Features
 
-One entry point chooses Explore, Quick, Production, Revision or Diagnosis alongside content, model and delivery scope. See [SKILL.md](SKILL.md) for the routing index. Use the original Cinema contract with `--mode legacy`. Existing Python lint_document callers retain historical checks.
+One entry point chooses Explore, Quick, Production, Revision or Diagnosis alongside content, model and delivery scope, with internal complexity-scaled gates for shot time-state (`t=0.00s` still separation), 3D space/motion logic, hybrid-style asset protection, 10-axis shot differentiation, executable camera translation, 3-layer duration budgeting, and bidirectional cross-shot state propagation. See [SKILL.md](SKILL.md) for the routing index. Use the original Cinema contract with `--mode legacy`. Existing Python lint_document callers retain historical checks.
 
 ## Directory Structure
 
@@ -72,7 +72,7 @@ python -m unittest discover -s "${SKILL_DIR}/tests" -v
 
 ### 核心功能
 
-入口按本轮交付选阶段。剧情检查人物知情范围、末态与下镜初态，定稿对白直接执行。局改只同步实际引用。品牌活动需核对当期适用范围。专业示例和镜头技术见 [入口索引](SKILL.md)。
+入口按本轮交付与任务复杂度按需启用阶段和内部自检：包含五段镜头时间状态管理（首帧严格 `t=0.00s`）、三维空间与运动逻辑核验、混合风格与角色资产保护、全片十维镜头差异化判断、摄影术语到可执行视觉指令转换、三层时长预算（AI 生成/有效动作/成片剪辑）、视觉信息优先级（`P0–P4`）与十项跨镜状态双向修改传播。剧情检查人物知情范围、末态与下镜初态，定稿对白直接执行。局改只同步实际受影响镜头。品牌活动需核对当期适用范围。专业示例和镜头技术见 [入口索引](SKILL.md)。
 
 ### 校验约定
 
